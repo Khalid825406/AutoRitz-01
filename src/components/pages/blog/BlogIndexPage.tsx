@@ -73,7 +73,7 @@ export default function BlogIndexPage() {
                 </>
               );
               const cls =
-                "group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-20px_rgba(14, 17, 22,0.3)]";
+                "group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-20px_rgba(14,17,22,0.3)]";
               return (
                 <motion.li key={p.slug} variants={fadeUp}>
                   {ready ? (

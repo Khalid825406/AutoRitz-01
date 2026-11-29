@@ -80,7 +80,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
       whileInView={{ opacity: 1, y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={{ duration: 0.6, ease: EASE }}
-      className="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-28px_rgba(14, 17, 22,0.25)] lg:grid lg:grid-cols-[300px_minmax(0,1fr)]"
+      className="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-28px_rgba(14,17,22,0.25)] lg:grid lg:grid-cols-[300px_minmax(0,1fr)]"
     >
       {/* ============ REGION LIST ============ */}
       <nav aria-label="Regions" className="border-b border-slate-200/80 bg-[#F7FAFD] p-3 lg:border-b-0 lg:border-r lg:p-5">
@@ -105,7 +105,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                     <motion.span
                       layoutId="area-region-active"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-[0_8px_20px_-10px_rgba(14, 17, 22,0.35)] ring-1 ring-slate-200/80"
+                      className="absolute inset-0 rounded-xl bg-white shadow-[0_8px_20px_-10px_rgba(14,17,22,0.35)] ring-1 ring-slate-200/80"
                     />
                   )}
                   <span

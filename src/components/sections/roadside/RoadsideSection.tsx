@@ -50,7 +50,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
             initial="hidden"
             whileInView="show"
             viewport={REVEAL_VIEWPORT}
-            className="relative isolate overflow-hidden rounded-3xl bg-[#07090C] shadow-[0_30px_60px_-20px_rgba(14, 17, 22,0.5)]"
+            className="relative isolate overflow-hidden rounded-3xl bg-[#07090C] shadow-[0_30px_60px_-20px_rgba(14,17,22,0.5)]"
           >
             {/* background photo (optional) + overlays */}
             <SafeImage
@@ -187,7 +187,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                 <motion.li
                   key={s.id}
                   variants={fadeUp}
-                  className="group relative grid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14, 17, 22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14, 17, 22,0.18)] sm:grid-cols-[42%_1fr]"
+                  className="group relative grid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)] sm:grid-cols-[42%_1fr]"
                 >
                   {/* image */}
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#0E1116] sm:aspect-auto sm:min-h-[220px]">

@@ -96,7 +96,7 @@ export default function AppointmentSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={{ duration: 0.7, ease: EASE }}
-          className="grid overflow-hidden rounded-3xl border border-slate-200/80 shadow-[0_30px_60px_-30px_rgba(14, 17, 22,0.3)] lg:grid-cols-[0.85fr_1.15fr]"
+          className="grid overflow-hidden rounded-3xl border border-slate-200/80 shadow-[0_30px_60px_-30px_rgba(14,17,22,0.3)] lg:grid-cols-[0.85fr_1.15fr]"
         >
           {/* left: info */}
           <div className="relative isolate overflow-hidden bg-[#0E1116] p-8 text-white sm:p-10 lg:p-12">

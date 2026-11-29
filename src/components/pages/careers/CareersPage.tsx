@@ -78,7 +78,7 @@ export default function CareersPage() {
               ))}
             </ul>
 
-            <div className="relative mt-8 sm:mt-10 aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]">
+            <div className="relative mt-8 sm:mt-10 aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]">
               <RevealImage src={CAREERS.image} alt="Ritz Auto Care technicians working together on a car" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
             </div>
           </motion.div>
@@ -91,7 +91,7 @@ export default function CareersPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-            className="h-fit rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_30px_60px_-30px_rgba(14, 17, 22,0.3)] sm:p-10 lg:sticky lg:top-36"
+            className="h-fit rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_30px_60px_-30px_rgba(14,17,22,0.3)] sm:p-10 lg:sticky lg:top-36"
           >
             <h3 className="text-2xl font-bold text-[#0E1116]">Apply now</h3>
             <p className="mt-2 text-[14px] text-slate-500">Fill in your details — this opens an email to our team so you can attach your CV.</p>

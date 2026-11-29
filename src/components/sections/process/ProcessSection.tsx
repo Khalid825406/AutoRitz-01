@@ -67,7 +67,7 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
               </a>
             </div>
 
-            <div className="mt-8 flex max-w-md items-center gap-4 rounded-2xl bg-[#0E1116] p-5 text-white shadow-[0_20px_40px_-16px_rgba(14, 17, 22,0.5)]">
+            <div className="mt-8 flex max-w-md items-center gap-4 rounded-2xl bg-[#0E1116] p-5 text-white shadow-[0_20px_40px_-16px_rgba(14,17,22,0.5)]">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#7cc0f5]">
                 <ShieldCheck size={20} />
               </span>
@@ -98,7 +98,7 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
 
-                <div className="group relative flex-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(14, 17, 22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-16px_rgba(14, 17, 22,0.18)]">
+                <div className="group relative flex-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-16px_rgba(14,17,22,0.18)]">
                   <span className="pointer-events-none absolute right-5 top-3 text-5xl font-bold leading-none text-slate-100 tabular-nums transition-colors group-hover:text-[#EAF4FC]">
                     {String(i + 1).padStart(2, "0")}
                   </span>

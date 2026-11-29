@@ -91,7 +91,7 @@ export default function VehicleInspectionPage() {
                   <motion.li
                     key={c.title}
                     variants={fadeUp}
-                    className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-16px_rgba(14, 17, 22,0.25)]"
+                    className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-16px_rgba(14,17,22,0.25)]"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
                       <Icon size={20} />
@@ -111,7 +111,7 @@ export default function VehicleInspectionPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
           >
             <RevealImage src={INSPECTION.image} alt="Technician running a computer inspection on a car" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
             <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#0E1116] shadow-lg">
@@ -149,7 +149,7 @@ export default function VehicleInspectionPage() {
                   <motion.li
                     key={b.title}
                     variants={fadeUp}
-                    className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)]"
+                    className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                   >
                     <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white">
                       <Icon size={22} />
@@ -165,7 +165,7 @@ export default function VehicleInspectionPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.8, ease: EASE }}
-              className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+              className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
             >
               <RevealImage src={BENEFITS.image} alt="Computer diagnostics screen showing a car health report" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
             </motion.div>

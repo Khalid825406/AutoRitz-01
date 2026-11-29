@@ -112,7 +112,7 @@ export default function RoadsideSupportPage() {
                 <motion.li
                   key={name}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-7 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-16px_rgba(14, 17, 22,0.25)]"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-7 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-16px_rgba(14,17,22,0.25)]"
                 >
                   <span className="pointer-events-none absolute right-6 top-5 text-5xl font-bold leading-none text-slate-100 tabular-nums transition-colors group-hover:text-[#EAF4FC]">
                     {String(i + 1).padStart(2, "0")}

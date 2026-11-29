@@ -5,22 +5,22 @@ import { useReducedMotion } from "motion/react";
 
 /**
  * Hero car clip. Plays once and stays on its last frame. Web encodes, no audio:
- * - desktop (≥ 1024 px): car-front.mp4 (1920 px, ~1.2 MB) — landscape, from public/videos/Luxury_car_front_view.mp4
- * - phones + tablets (< 1024 px, the stacked hero layout): car-mobile-portrait.mp4 (720×1280, ~0.4 MB) — portrait, from
- *   public/videos/Black_luxury_Mobile.mp4 (black car in the dark, headlights + smoke)
+ * - desktop (≥ 1024 px): car-desktop-studio.mp4 (1920 px) — landscape, from public/videos/Car_revealed_gwr_video_mvp.mp4
+ * - phones + tablets (< 1024 px, the stacked hero layout): car-mobile-studio.mp4 (720×1280) — portrait, from
+ *   public/videos/Car_reveal_in_studio_1065bf8b_1080p_gwr_video_mvp.mp4 (Mercedes in a studio with the Dubai skyline, lights + smoke)
  * Each clip has a start poster (shown until it plays) and an end poster (shown instead of the video when the
  * visitor prefers reduced motion).
  */
 const CLIPS = {
   desktop: {
-    src: "/videos/car-front.mp4",
-    posterStart: "/images/home/car-front-start.webp",
-    posterEnd: "/images/home/car-front-end.webp",
+    src: "/videos/car-desktop-studio.mp4",
+    posterStart: "/images/home/car-desktop-studio-start.webp",
+    posterEnd: "/images/home/car-desktop-studio-end.webp",
   },
   phone: {
-    src: "/videos/car-mobile-portrait.mp4",
-    posterStart: "/images/home/car-mobile-start.webp",
-    posterEnd: "/images/home/car-mobile-end.webp",
+    src: "/videos/car-mobile-studio.mp4",
+    posterStart: "/images/home/car-mobile-studio-start.webp",
+    posterEnd: "/images/home/car-mobile-studio-end.webp",
   },
 } as const;
 

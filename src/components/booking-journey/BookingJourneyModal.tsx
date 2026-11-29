@@ -184,7 +184,7 @@ export default function BookingJourneyModal({ whatsappUrl, submit, onClose }: Jo
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.97 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[580px] overflow-y-auto rounded-[28px] bg-white p-5 shadow-[0_40px_90px_-30px_rgba(7, 9, 12,0.65)] outline-none sm:p-7"
+        className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[580px] overflow-y-auto rounded-[28px] bg-white p-5 shadow-[0_40px_90px_-30px_rgba(7,9,12,0.65)] outline-none sm:p-7"
       >
         {/* header */}
         <div className="flex items-center justify-between gap-4">
@@ -382,7 +382,7 @@ function AdvisorScene() {
           animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "easeOut" }}
         />
-        <div className="relative h-28 w-28 overflow-hidden rounded-full bg-[#EAF4FC] ring-4 ring-white shadow-[0_12px_30px_-10px_rgba(14, 17, 22,0.35)] sm:h-32 sm:w-32">
+        <div className="relative h-28 w-28 overflow-hidden rounded-full bg-[#EAF4FC] ring-4 ring-white shadow-[0_12px_30px_-10px_rgba(14,17,22,0.35)] sm:h-32 sm:w-32">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/advisor/advisor.webp" alt="Ritz Auto Care service advisor" className="h-full w-full object-cover object-top" />
         </div>

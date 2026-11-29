@@ -44,7 +44,7 @@ export default function AboutUsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.9, ease: EASE }}
-              className="relative aspect-square w-[78%] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+              className="relative aspect-square w-[78%] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
             >
               <RevealImage src={ABOUT.images[0]} alt="Inside the Ritz Auto Care workshop" fill sizes="(min-width: 1024px) 35vw, 75vw" className="object-cover" />
             </motion.div>
@@ -53,7 +53,7 @@ export default function AboutUsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-              className="absolute bottom-[-8%] right-0 aspect-[3/4] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-[0_30px_60px_-24px_rgba(14, 17, 22,0.5)]"
+              className="absolute bottom-[-8%] right-0 aspect-[3/4] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-[0_30px_60px_-24px_rgba(14,17,22,0.5)]"
             >
               <RevealImage src={ABOUT.images[1]} alt="Ritz Auto Care LLC building in Dubai" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
             </motion.div>
@@ -105,7 +105,7 @@ export default function AboutUsPage() {
             initial="hidden"
             whileInView="show"
             viewport={REVEAL_VIEWPORT}
-            className="grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_30px_60px_-30px_rgba(14, 17, 22,0.3)] md:grid-cols-[0.75fr_1.25fr]"
+            className="grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_30px_60px_-30px_rgba(14,17,22,0.3)] md:grid-cols-[0.75fr_1.25fr]"
           >
             <div className="relative aspect-[4/5] bg-white md:aspect-auto md:min-h-[440px]">
               <RevealImage src={CEO.image} alt={`${CEO.name}, ${CEO.role}`} fill sizes="(min-width: 768px) 35vw, 90vw" className="object-cover object-top" />

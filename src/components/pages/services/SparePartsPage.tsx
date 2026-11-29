@@ -88,7 +88,7 @@ export default function SparePartsPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+            className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
           >
             <RevealImage src={SPARE_PARTS.heroImage} alt={SPARE_PARTS.title} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
           </motion.div>
@@ -115,7 +115,7 @@ export default function SparePartsPage() {
                 <motion.li
                   key={it.key}
                   variants={fadeUp}
-                  className="group flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)]"
+                  className="group flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
                     <Icon size={22} strokeWidth={1.8} />

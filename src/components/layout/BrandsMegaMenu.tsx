@@ -28,7 +28,7 @@ export default function BrandsMegaMenu({
   focusRing: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-b-2xl bg-[#0563B4] shadow-[0_24px_50px_-12px_rgba(14, 17, 22,0.45)]">
+    <div className="overflow-hidden rounded-b-2xl bg-[#0563B4] shadow-[0_24px_50px_-12px_rgba(14,17,22,0.45)]">
       <div className="flex items-center justify-between gap-6 border-b border-white/15 px-8 py-4">
         <p className="text-[15px] font-semibold text-white">
           Brands we service

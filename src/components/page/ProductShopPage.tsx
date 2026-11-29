@@ -107,7 +107,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
               <motion.li
                 key={p.name}
                 variants={fadeUp}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-18px_rgba(14, 17, 22,0.3)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-18px_rgba(14,17,22,0.3)]"
               >
                 <div className="relative aspect-square bg-white p-6">
                   <span className="absolute left-4 top-4 z-10 rounded-full bg-[#0E1116] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
@@ -161,7 +161,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
               <span
                 key={b.name}
                 title={b.name}
-                className="flex h-24 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_8px_20px_-14px_rgba(14, 17, 22,0.3)]"
+                className="flex h-24 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_8px_20px_-14px_rgba(14,17,22,0.3)]"
               >
                 <span className="relative h-full w-full">
                   <Image src={b.logo} alt={b.name} fill sizes="160px" className="object-contain" />

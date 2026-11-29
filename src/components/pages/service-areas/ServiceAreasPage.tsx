@@ -121,7 +121,7 @@ export default function ServiceAreasPage() {
                         aria-pressed={active}
                         className={`group flex h-full min-h-[64px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
                           active
-                            ? "border-[#0E1116] bg-[#0E1116] text-white shadow-[0_12px_24px_-12px_rgba(14, 17, 22,0.6)]"
+                            ? "border-[#0E1116] bg-[#0E1116] text-white shadow-[0_12px_24px_-12px_rgba(14,17,22,0.6)]"
                             : "border-slate-200/80 bg-white text-[#0E1116] hover:border-[#0563B4]/40 hover:bg-[#F2F8FD]"
                         }`}
                       >
@@ -161,7 +161,7 @@ export default function ServiceAreasPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.3, ease: EASE }}
-                className="sticky bottom-4 z-[9995] mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14, 17, 22,0.22)] sm:flex-row sm:items-center sm:justify-between"
+                className="sticky bottom-4 z-[9995] mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14,17,22,0.22)] sm:flex-row sm:items-center sm:justify-between"
               >
                 <p className="flex items-center gap-3 text-[14px] text-slate-600">
                   <Truck size={20} className="shrink-0 text-[#0563B4]" />

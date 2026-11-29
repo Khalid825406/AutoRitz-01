@@ -248,7 +248,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.6, ease: EASE }}
-            className="relative z-10 mx-4 -mt-12 grid divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14, 17, 22,0.12)] sm:mx-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mx-20"
+            className="relative z-10 mx-4 -mt-12 grid divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.12)] sm:mx-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mx-20"
           >
             {stats.map(({ icon: Icon, value, label }) => (
               <li key={label} className="flex items-center gap-4 px-6 py-5">
@@ -351,7 +351,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
               </div>
             )}
 
-            <div ref={mapBox} id="areas-map" className="relative h-[420px] scroll-mt-32 overflow-hidden rounded-2xl border border-slate-200 shadow-[0_20px_50px_rgba(14, 17, 22,0.10)] sm:h-[520px]">
+            <div ref={mapBox} id="areas-map" className="relative h-[420px] scroll-mt-32 overflow-hidden rounded-2xl border border-slate-200 shadow-[0_20px_50px_rgba(14,17,22,0.10)] sm:h-[520px]">
               {list.length > 0 ? (
                 <>
                   {/* Leaflet + its map tiles load only when the visitor scrolls near the map */}
@@ -401,7 +401,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 24, scale: 0.97 }}
                   transition={{ duration: 0.3, ease: EASE }}
-                  className="pointer-events-auto flex w-full max-w-[720px] flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14, 17, 22,0.22)] sm:flex-row sm:items-center sm:justify-between"
+                  className="pointer-events-auto flex w-full max-w-[720px] flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14,17,22,0.22)] sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4]">

@@ -56,7 +56,7 @@ export default function WhyChooseSection({
                 <motion.li
                   key={it.title}
                   variants={fadeUp}
-                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)]"
+                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0563B4] text-white">
                     <Icon size={20} />
@@ -78,7 +78,7 @@ export default function WhyChooseSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={{ duration: 0.8, ease: EASE, delay: i * 0.15 }}
-                className={`relative aspect-[3/4] overflow-hidden rounded-3xl shadow-[0_24px_50px_-20px_rgba(14, 17, 22,0.4)] ${
+                className={`relative aspect-[3/4] overflow-hidden rounded-3xl shadow-[0_24px_50px_-20px_rgba(14,17,22,0.4)] ${
                   i === 1 ? "mt-12" : ""
                 }`}
               >

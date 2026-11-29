@@ -152,7 +152,7 @@ function BrandTile({ b }: { b: BrandMenuItem }) {
     </>
   );
   const cls =
-    "group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)] sm:p-5";
+    "group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] sm:p-5";
   return (
     <motion.li
       // header menu links land here: /brands/#brand-<slug> scrolls to the logo and highlights it

@@ -166,7 +166,7 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
               </>
             );
             const cls =
-              "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)]";
+              "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]";
             return (
               <motion.li
                 key={s.slug}

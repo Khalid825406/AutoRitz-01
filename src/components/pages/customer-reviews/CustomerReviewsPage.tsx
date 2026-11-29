@@ -91,7 +91,7 @@ export default function CustomerReviewsPage() {
           >
             {CUSTOMER_REVIEWS.map((r) => (
               <motion.li key={r.name} variants={fadeUp} className="mb-6 break-inside-avoid">
-                <figure className="relative rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_1px_2px_rgba(14, 17, 22,0.04)] transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(14, 17, 22,0.3)]">
+                <figure className="relative rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(14,17,22,0.3)]">
                   <Quote size={40} className="absolute right-6 top-6 text-[#EAF4FC]" fill="currentColor" strokeWidth={0} />
                   <span className="flex text-amber-400" aria-label={`${r.rating} out of 5 stars`}>
                     {Array.from({ length: 5 }, (_, i) => (

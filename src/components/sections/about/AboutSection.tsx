@@ -128,7 +128,7 @@ export default function AboutSection({
 
               <div
                 ref={imgBox}
-                className="relative aspect-[5/5.4] w-full overflow-hidden rounded-3xl bg-slate-200 shadow-[0_24px_60px_rgba(14, 17, 22,0.18)]"
+                className="relative aspect-[5/5.4] w-full overflow-hidden rounded-3xl bg-slate-200 shadow-[0_24px_60px_rgba(14,17,22,0.18)]"
               >
                 <motion.img
                   src={image}
@@ -161,7 +161,7 @@ export default function AboutSection({
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={{ delay: 0.45, type: "spring", stiffness: 220, damping: 18 }}
-                className="absolute left-0 top-8 z-10 flex items-center gap-3 rounded-xl bg-white py-3 pl-3 pr-5 shadow-[0_14px_36px_rgba(14, 17, 22,0.18)] sm:-left-2"
+                className="absolute left-0 top-8 z-10 flex items-center gap-3 rounded-xl bg-white py-3 pl-3 pr-5 shadow-[0_14px_36px_rgba(14,17,22,0.18)] sm:-left-2"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF4FC] text-[#0563B4]">
                   <ShieldCheck size={20} />
@@ -182,7 +182,7 @@ export default function AboutSection({
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={{ delay: 0.6, type: "spring", stiffness: 220, damping: 18 }}
-                className="absolute -bottom-0 right-2 z-10 flex items-center gap-3 rounded-xl bg-[#0563B4] py-3 pl-3 pr-5 text-white shadow-[0_14px_36px_rgba(5, 99, 180,0.4)] sm:-right-4"
+                className="absolute -bottom-0 right-2 z-10 flex items-center gap-3 rounded-xl bg-[#0563B4] py-3 pl-3 pr-5 text-white shadow-[0_14px_36px_rgba(5,99,180,0.4)] sm:-right-4"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15">
                   <Users size={20} />
@@ -239,7 +239,7 @@ export default function AboutSection({
                 {CHECKS.map((label) => (
                   <li
                     key={label}
-                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14, 17, 22,0.08)]"
+                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)]"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
                       <Check size={15} strokeWidth={3} />
@@ -357,7 +357,7 @@ export default function AboutSection({
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-6 transition-colors duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white shadow-[0_10px_24px_rgba(5, 99, 180,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white shadow-[0_10px_24px_rgba(5,99,180,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <Icon size={22} />
                   </span>
 

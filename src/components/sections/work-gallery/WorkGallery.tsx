@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   animate,
   motion,
@@ -31,6 +32,19 @@ const WORKS = [
     before: "/images/home/bumper-before.webp",
     after: "/images/home/bumper-after.webp",
   },
+];
+
+/** Real jobs from the workshop (photos from the Our Work gallery), shown under the sliders. */
+const G = "/images/pages/our-work-gallery";
+const WORKSHOP_PHOTOS = [
+  { src: `${G}/work-106.webp`, label: "Oil change" },
+  { src: `${G}/work-136.webp`, label: "Jump start" },
+  { src: `${G}/work-115.webp`, label: "AC service" },
+  { src: `${G}/work-110.webp`, label: "Brake repair" },
+  { src: `${G}/work-109.webp`, label: "Electrical check" },
+  { src: `${G}/work-130.webp`, label: "Engine repair" },
+  { src: `${G}/work-116.webp`, label: "Paint & body" },
+  { src: `${G}/work-107.webp`, label: "Car wash" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -173,7 +187,7 @@ function BeforeAfter({
         className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.35)]"
         style={{ left: `${pos}%` }}
       >
-        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0563B4] text-white shadow-[0_8px_20px_rgba(14, 17, 22,0.35)]">
+        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0563B4] text-white shadow-[0_8px_20px_rgba(14,17,22,0.35)]">
           <ChevronsLeftRight size={20} />
         </span>
       </div>
@@ -260,7 +274,7 @@ export default function WorkGallery({
               <motion.li
                 key={work.title}
                 variants={riseV}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14, 17, 22,0.08)]"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.08)]"
               >
                 <BeforeAfter
                   before={work.before}
@@ -281,6 +295,35 @@ export default function WorkGallery({
                     {work.tag}
                   </span>
                 </div>
+              </motion.li>
+            ))}
+          </motion.ul>
+
+          {/* ============ FROM OUR WORKSHOP: real jobs, each opens the full gallery ============ */}
+          <motion.ul
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
+            initial="hidden"
+            whileInView="show"
+            viewport={REVEAL_VIEWPORT}
+            className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+          >
+            {WORKSHOP_PHOTOS.map((p) => (
+              <motion.li key={p.src} variants={riseV}>
+                <a
+                  href={galleryHref}
+                  className={`group relative block aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 ${focusRing}`}
+                >
+                  <Image
+                    src={p.src}
+                    alt={`${p.label} at the Ritz Auto Care workshop in Dubai`}
+                    fill
+                    sizes="(min-width: 640px) 25vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-[#0E1116]/80 px-2.5 py-1 text-[11px] font-semibold text-white sm:text-[12px]">
+                    {p.label}
+                  </span>
+                </a>
               </motion.li>
             ))}
           </motion.ul>

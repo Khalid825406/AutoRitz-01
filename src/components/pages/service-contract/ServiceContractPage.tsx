@@ -116,8 +116,8 @@ export default function ServiceContractPage() {
                   variants={fadeUp}
                   className={`relative flex flex-col overflow-hidden rounded-3xl border p-8 sm:p-10 ${
                     premium
-                      ? "border-transparent bg-[#0E1116] text-white shadow-[0_30px_60px_-24px_rgba(14, 17, 22,0.6)]"
-                      : "border-slate-200/80 bg-white text-[#0E1116] shadow-[0_20px_40px_-24px_rgba(14, 17, 22,0.25)]"
+                      ? "border-transparent bg-[#0E1116] text-white shadow-[0_30px_60px_-24px_rgba(14,17,22,0.6)]"
+                      : "border-slate-200/80 bg-white text-[#0E1116] shadow-[0_20px_40px_-24px_rgba(14,17,22,0.25)]"
                   }`}
                 >
                   <div className="relative flex items-start justify-between gap-4">
@@ -193,7 +193,7 @@ export default function ServiceContractPage() {
             initial="hidden"
             whileInView="show"
             viewport={REVEAL_VIEWPORT}
-            className="mx-auto mt-8 sm:mt-12 max-w-5xl overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-[0_20px_40px_-24px_rgba(14, 17, 22,0.25)]"
+            className="mx-auto mt-8 sm:mt-12 max-w-5xl overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-[0_20px_40px_-24px_rgba(14,17,22,0.25)]"
           >
             <table className="w-full min-w-[560px] text-left text-[14px]">
               <thead>

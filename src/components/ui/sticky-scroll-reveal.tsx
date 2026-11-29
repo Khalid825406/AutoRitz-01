@@ -66,7 +66,7 @@ export function StickyScroll({ content, backgrounds = DEFAULT_BACKGROUNDS, class
                 aria-hidden
                 className={`absolute -left-14 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 text-xs font-bold tabular-nums transition-all duration-300 lg:flex ${
                   isActive
-                    ? "scale-110 border-[#0563B4] bg-[#0563B4] text-white shadow-[0_0_0_6px_rgba(5, 99, 180,0.15)]"
+                    ? "scale-110 border-[#0563B4] bg-[#0563B4] text-white shadow-[0_0_0_6px_rgba(5,99,180,0.15)]"
                     : done
                       ? "border-[#0563B4] bg-white text-[#0563B4]"
                       : "border-slate-200 bg-white text-slate-400"
@@ -104,7 +104,7 @@ export function StickyScroll({ content, backgrounds = DEFAULT_BACKGROUNDS, class
           <motion.div
             animate={{ background: backgrounds[active % backgrounds.length] }}
             transition={{ duration: 0.6 }}
-            className="relative h-[32rem] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(14, 17, 22,0.55)] ring-1 ring-[#0E1116]/10"
+            className="relative h-[32rem] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(14,17,22,0.55)] ring-1 ring-[#0E1116]/10"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div

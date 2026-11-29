@@ -36,7 +36,7 @@ function Wordmark({ name }: { name: string }) {
 /** Logo tile from /public/images/brands — the brand name shows as text only if the file is missing. */
 function BrandLogo({ brand }: { brand: Brand }) {
   return (
-    <span className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_8px_24px_-12px_rgba(14, 17, 22,0.25)] sm:h-24 sm:w-24">
+    <span className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_8px_24px_-12px_rgba(14,17,22,0.25)] sm:h-24 sm:w-24">
       <span className="relative flex h-14 w-14 items-center justify-center sm:h-[72px] sm:w-[72px]">
         <SafeImage
           src={brand.logo}

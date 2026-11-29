@@ -48,7 +48,7 @@ export default function BrandOriginsMap() {
 
           {/* map */}
           <div className="mx-auto mt-8 sm:mt-10 max-w-5xl">
-            <WorldMap dots={ARCS} lineColor="#4B9DE0" dotColor="rgba(217, 222, 229,0.28)" />
+            <WorldMap dots={ARCS} lineColor="#4B9DE0" dotColor="rgba(217,222,229,0.28)" />
             <p className="mt-2 flex items-center justify-center gap-2 text-[13px] text-[#D9DEE5]/70">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4B9DE0] opacity-60" />

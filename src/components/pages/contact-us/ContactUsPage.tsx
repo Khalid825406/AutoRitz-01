@@ -249,7 +249,7 @@ export default function ContactUsPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.7, ease: EASE }}
-            className="relative min-h-[380px] overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 shadow-[0_20px_40px_-24px_rgba(14, 17, 22,0.25)]"
+            className="relative min-h-[380px] overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 shadow-[0_20px_40px_-24px_rgba(14,17,22,0.25)]"
           >
             <iframe
               title="Ritz Auto Care location on Google Maps"
@@ -272,7 +272,7 @@ function HelpCard({ option: o }: { option: HelpOption }) {
   const accent = o.urgent
     ? { icon: "bg-red-50 text-[#E10600] group-hover:bg-[#E10600] group-hover:text-white", cta: "text-[#E10600]", line: "bg-[#E10600]" }
     : { icon: "bg-[#EAF4FC] text-[#0563B4] group-hover:bg-[#0563B4] group-hover:text-white", cta: "text-[#0563B4]", line: "bg-[#0563B4]" };
-  const cls = `group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
+  const cls = `group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
     o.urgent ? "border-red-200 hover:border-red-300" : "border-slate-200/80 hover:border-[#0563B4]/30"
   }`;
   const body = (

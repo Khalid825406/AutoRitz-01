@@ -44,7 +44,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
             transition={{ duration: 0.7, ease: EASE }}
             className="min-w-0"
           >
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(14, 17, 22,0.45)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(14,17,22,0.45)]">
               <RevealImage src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 60vw, 92vw" className="object-cover" />
             </div>
 

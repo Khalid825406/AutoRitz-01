@@ -122,7 +122,10 @@ export default function Header({ onBook }: { onBook: () => void }) {
       <header
         ref={root}
         className={`fixed inset-x-0 top-0 z-[9999] w-full bg-white transition-shadow duration-300 ${
-          isSticky ? "shadow-[0_4px_20px_rgba(14, 17, 22,0.12)]" : "shadow-xs"
+          // phones/tablets: always a clear shadow so the header stands apart from the page; desktop: only when sticky
+          isSticky
+            ? "shadow-[0_6px_18px_rgba(14,17,22,0.16)]"
+            : "shadow-[0_4px_14px_rgba(14,17,22,0.12)] lg:shadow-xs"
         }`}
       >
         <AnnouncementBar />
@@ -130,7 +133,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
         {/* ================= TOP BAR ================= */}
         <div
           className={`border-b border-slate-100 bg-white transition-[padding] duration-300 ${
-            isSticky ? "py-1.5" : "py-3"
+            isSticky ? "py-3.5 lg:py-2.5" : "py-3"
           }`}
         >
           <div className="site-container flex items-center justify-between gap-2 min-[360px]:gap-3 lg:gap-6">
@@ -373,7 +376,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                         isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
                       }`}
                     >
-                      <div className="overflow-hidden rounded-b-lg border border-t-0 border-slate-100 bg-white shadow-[0_16px_40px_rgba(14, 17, 22,0.18)]">
+                      <div className="overflow-hidden rounded-b-lg border border-t-0 border-slate-100 bg-white shadow-[0_16px_40px_rgba(14,17,22,0.18)]">
                         <div className="p-2">
                           {dropdown.map((sub) => (
                             <Link

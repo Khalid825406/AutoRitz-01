@@ -87,7 +87,7 @@ function BrandGroup({ group, showHeading }: { group: BrandMenuGroup; showHeading
           <motion.li
             key={b.slug}
             variants={{ hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1, transition: { duration: 0.35 } } }}
-            className="aspect-square rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_12px_24px_-12px_rgba(14, 17, 22,0.3)]"
+            className="aspect-square rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_12px_24px_-12px_rgba(14,17,22,0.3)]"
           >
             <Link
               href={b.href}

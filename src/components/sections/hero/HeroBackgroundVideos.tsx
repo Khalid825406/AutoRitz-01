@@ -27,7 +27,7 @@ const VIDEO = cld("Mechanic_repairing_luxury_car_en__48186cb1_1080p_gwr_video_mv
  * re-composite every video frame and made playback stutter on weaker laptops.
  */
 const CENTER_FADE =
-  "rgba(14, 17, 22, 0.6)";
+  "rgba(14,17,22, 0.6)";
 
 /** Autoplaying, muted, looping clip with no controls — purely decorative. Pauses while off-screen. */
 function BackgroundVideo({ src, poster }: { src: string; poster: string }) {

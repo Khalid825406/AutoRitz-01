@@ -81,7 +81,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.8, ease: EASE }}
-              className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+              className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
             >
               <RevealImage src={process.image} alt={process.title} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
             </motion.div>
@@ -98,7 +98,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
               <motion.li
                 key={st.title}
                 variants={fadeUp}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(14, 17, 22,0.3)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(14,17,22,0.3)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#151A22]">
                   {st.image ? (
@@ -136,7 +136,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14, 17, 22,0.45)]"
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
           >
             <RevealImage src={features.image} alt={features.title} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
           </motion.div>

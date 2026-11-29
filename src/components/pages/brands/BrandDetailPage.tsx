@@ -130,7 +130,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14, 17, 22,0.25)]"
+                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
                     <Icon size={22} />
@@ -150,7 +150,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={{ duration: 0.7, ease: EASE, delay: i * 0.1 }}
-                className="relative aspect-square overflow-hidden rounded-3xl shadow-[0_20px_40px_-20px_rgba(14, 17, 22,0.35)]"
+                className="relative aspect-square overflow-hidden rounded-3xl shadow-[0_20px_40px_-20px_rgba(14,17,22,0.35)]"
               >
                 <RevealImage
                   src={src}

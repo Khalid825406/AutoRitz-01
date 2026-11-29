@@ -46,7 +46,7 @@ export default function FaqSection({ items, eyebrow, title }: {
                 viewport={REVEAL_VIEWPORT}
                 transition={{ duration: 0.5, ease: EASE, delay: i * 0.05 }}
                 className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
-                  isOpen ? "border-[#0563B4]/30 shadow-[0_16px_36px_-18px_rgba(14, 17, 22,0.3)]" : "border-slate-200/80"
+                  isOpen ? "border-[#0563B4]/30 shadow-[0_16px_36px_-18px_rgba(14,17,22,0.3)]" : "border-slate-200/80"
                 }`}
               >
                 <button
