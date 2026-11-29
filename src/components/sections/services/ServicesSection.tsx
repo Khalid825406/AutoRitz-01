@@ -60,6 +60,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
       ),
       content: (
         <>
+          <div aria-hidden className="skeleton-dark absolute inset-0" />
           <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
           <div className="absolute inset-0 bg-[#07090C]/55" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-white">

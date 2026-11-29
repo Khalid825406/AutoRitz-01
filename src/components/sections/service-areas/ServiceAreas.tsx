@@ -23,6 +23,7 @@ import { POPULAR_AREAS, REGIONS, SERVICE_AREAS } from "@/data/service-areas";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import AreaDirectory from "./AreaDirectory";
 import AreaSearchResults from "./AreaSearchResults";
+import { GlobeSkeleton, MapSkeleton } from "./AreaSkeletons";
 
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
@@ -30,10 +31,10 @@ import CountUp from "@/components/motion/CountUp";
 // Browser-only widgets (Leaflet needs window; the globe needs WebGL).
 const AreasMap = dynamic(() => import("./AreasMap"), {
   ssr: false,
-  loading: () => <div className="h-full w-full rounded-2xl bg-[#EAF4FC]" />,
+  loading: () => <MapSkeleton />,
 });
 
-const DubaiGlobe = dynamic(() => import("./DubaiGlobe"), { ssr: false });
+const DubaiGlobe = dynamic(() => import("./DubaiGlobe"), { ssr: false, loading: () => <GlobeSkeleton /> });
 
 /* ---------------------------------------------------------
    DATA — edit regions / areas to match what you really cover
@@ -355,7 +356,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
               {list.length > 0 ? (
                 <>
                   {/* Leaflet + its map tiles load only when the visitor scrolls near the map */}
-                  {mapNear ? <AreasMap areas={list} selected={selected} onSelect={toggleArea} /> : <div className="h-full w-full rounded-2xl bg-[#EAF4FC]" />}
+                  {mapNear ? <AreasMap areas={list} selected={selected} onSelect={toggleArea} /> : <MapSkeleton />}
                   {/* touch screens: one finger scrolls the page, so explain how to move the map */}
                   <p className="pointer-events-none absolute bottom-7 left-1/2 z-[500] -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0E1116]/85 px-3 py-1.5 text-[11px] font-medium text-white [@media(hover:hover)]:hidden">
                     Use two fingers to move the map

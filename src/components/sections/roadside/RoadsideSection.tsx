@@ -190,7 +190,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                   className="group relative grid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)] sm:grid-cols-[42%_1fr]"
                 >
                   {/* image */}
-                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0E1116] sm:aspect-auto sm:min-h-[220px]">
+                  <div className="skeleton-dark relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[220px]">
                     <SafeImage
                       src={s.image}
                       alt={s.title}

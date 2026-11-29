@@ -49,7 +49,7 @@ export default function HeroRevealVideo({ className = "" }: { className?: string
   }, [clip]);
 
   return (
-    <div aria-hidden className={`pointer-events-none select-none overflow-hidden ${className}`}>
+    <div aria-hidden className={`skeleton-dark pointer-events-none select-none overflow-hidden ${className}`}>
       {!clip ? null : reduce ? (
         // eslint-disable-next-line @next/next/no-img-element -- full-bleed decorative still, pre-optimised webp
         <img src={clip.posterEnd} alt="" className="h-full w-full object-cover" />

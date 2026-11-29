@@ -10,8 +10,12 @@ import { globeArcs } from "@/data/globe-arcs";
 import { DUBAI_CENTER, SERVICE_AREAS } from "@/data/service-areas";
 
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+import { GlobeSkeleton } from "./AreaSkeletons";
 // Aceternity globe (three-globe + React Three Fiber) — browser only.
-const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World), { ssr: false });
+const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World), {
+  ssr: false,
+  loading: () => <GlobeSkeleton />,
+});
 
 const [DUBAI_LAT, DUBAI_LNG] = DUBAI_CENTER;
 
@@ -73,7 +77,14 @@ export default function DubaiGlobe({ onUnavailable }: { onUnavailable?: () => vo
       aria-label={`Globe centred on Dubai showing our ${SERVICE_AREAS.length} service areas`}
     >
       <ErrorBoundary name="DubaiGlobe" fallback={<ReportUnavailable onMount={onUnavailable} />}>
-        {near && <World data={globeArcs} globeConfig={globeConfig} frameloop={inView ? "always" : "never"} />}
+        {/* until the visitor scrolls near (and while three.js loads) the globe shows a skeleton */}
+        {near ? (
+          <World data={globeArcs} globeConfig={globeConfig} frameloop={inView ? "always" : "never"} />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <GlobeSkeleton />
+          </div>
+        )}
       </ErrorBoundary>
     </motion.div>
   );

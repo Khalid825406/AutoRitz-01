@@ -128,7 +128,7 @@ export default function AboutSection({
 
               <div
                 ref={imgBox}
-                className="relative aspect-[5/5.4] w-full overflow-hidden rounded-3xl bg-slate-200 shadow-[0_24px_60px_rgba(14,17,22,0.18)]"
+                className="relative aspect-[5/5.4] w-full overflow-hidden rounded-3xl skeleton shadow-[0_24px_60px_rgba(14,17,22,0.18)]"
               >
                 <motion.img
                   src={image}

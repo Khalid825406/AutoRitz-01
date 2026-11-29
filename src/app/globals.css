@@ -444,3 +444,28 @@ font[style] {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* =================================
+   Skeleton loaders — solid colours that gently pulse (no gradients) while an image, video or map loads.
+   The loaded content covers them; prefers-reduced-motion stops the pulse.
+================================= */
+@keyframes skeleton-pulse {
+  0%, 100% { background-color: var(--sk-a); }
+  50% { background-color: var(--sk-b); }
+}
+.skeleton {
+  --sk-a: #E8EDF2;
+  --sk-b: #D6DDE5;
+  background-color: var(--sk-a);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+.skeleton-dark {
+  --sk-a: #0E1116;
+  --sk-b: #1B2029;
+  background-color: var(--sk-a);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-dark { animation: none; }
+}

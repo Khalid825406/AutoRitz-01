@@ -6,6 +6,7 @@ import { MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from "
 import "leaflet/dist/leaflet.css";
 
 import { DUBAI_CENTER, POPULAR_AREAS, type ServiceArea } from "@/data/service-areas";
+import { MapSkeleton } from "./AreaSkeletons";
 
 /** Zoom level from which every pin shows its name (below it, only popular + selected do). */
 const ALL_LABELS_ZOOM = 12.5;
@@ -56,8 +57,15 @@ export default function AreasMap({ areas, selected, onSelect }: AreasMapProps) {
   const icons = useMemo(() => ({ normal: pinIcon(false), active: pinIcon(true) }), []);
   const [zoom, setZoom] = useState(11);
   const showAll = zoom >= ALL_LABELS_ZOOM || areas.length <= ALL_LABELS_MAX_AREAS;
+  // Skeleton stays on top until the first map tiles have loaded (or 8 s, so a slow tile server never hides the map).
+  const [tilesReady, setTilesReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setTilesReady(true), 8000);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
+    <div className="relative h-full w-full">
     <MapContainer
       center={DUBAI_CENTER}
       zoom={11}
@@ -75,6 +83,7 @@ export default function AreasMap({ areas, selected, onSelect }: AreasMapProps) {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         maxZoom={19}
+        eventHandlers={{ load: () => setTilesReady(true) }}
       />
 
       {areas.map((a) => {
@@ -105,5 +114,13 @@ export default function AreasMap({ areas, selected, onSelect }: AreasMapProps) {
       <ViewController areas={areas} selected={selected} />
       <ZoomWatcher onZoom={setZoom} />
     </MapContainer>
+      {/* above the Leaflet panes (z 400–700); fades away once the tiles are in */}
+      <div
+        aria-hidden={tilesReady}
+        className={`pointer-events-none absolute inset-0 z-[650] transition-opacity duration-500 ${tilesReady ? "opacity-0" : "opacity-100"}`}
+      >
+        <MapSkeleton />
+      </div>
+    </div>
   );
 }

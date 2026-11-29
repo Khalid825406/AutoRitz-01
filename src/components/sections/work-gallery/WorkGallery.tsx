@@ -147,7 +147,7 @@ function BeforeAfter({
       onPointerUp={() => (dragging.current = false)}
       onPointerCancel={() => (dragging.current = false)}
       dir="ltr"
-      className={`relative aspect-[16/9] w-full cursor-ew-resize select-none touch-pan-y overflow-hidden bg-slate-200 ${focusRing} focus-visible:-outline-offset-2`}
+      className={`relative aspect-[16/9] w-full cursor-ew-resize select-none touch-pan-y overflow-hidden skeleton ${focusRing} focus-visible:-outline-offset-2`}
     >
       {/* BEFORE (base layer) */}
       <img
@@ -311,7 +311,7 @@ export default function WorkGallery({
               <motion.li key={p.src} variants={riseV}>
                 <a
                   href={galleryHref}
-                  className={`group relative block aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 ${focusRing}`}
+                  className={`group relative block aspect-[4/3] overflow-hidden rounded-xl skeleton ${focusRing}`}
                 >
                   <Image
                     src={p.src}
