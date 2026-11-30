@@ -114,7 +114,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
               <button
                 type="button"
                 onClick={() => onBook()}
-                className="group inline-flex h-12 w-fit items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(5,99,180,0.6)] transition-colors duration-300 hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group inline-flex h-12 w-fit items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
               >
                 Get a free quote
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />

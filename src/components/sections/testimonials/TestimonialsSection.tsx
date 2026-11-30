@@ -51,7 +51,7 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
       rel="noopener noreferrer"
       tabIndex={hidden ? -1 : undefined}
       aria-label={`Read ${t.name}'s review on Google`}
-      className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[box-shadow,border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-16px_rgba(14,17,22,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:p-5"
+      className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[box-shadow,border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <Stars value={t.rating} />
@@ -167,7 +167,7 @@ export default function TestimonialsSection() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 flex items-center gap-3 rounded-full border border-slate-200 bg-white px-6 py-3 shadow-xs transition hover:border-[#0563B4]/40"
+              className="mt-8 flex items-center gap-3 rounded-full border border-slate-200 bg-white px-6 py-3 transition hover:border-[#0563B4]/40"
             >
               {summary}
             </a>

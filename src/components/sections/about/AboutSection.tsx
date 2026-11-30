@@ -13,7 +13,11 @@ import {
   Activity,
   ArrowRight,
   BadgeCheck,
-  Check,
+  Cpu,
+  Gem,
+  HeartHandshake,
+  Star,
+  CalendarDays,
   Phone,
   ShieldCheck,
   Users,
@@ -33,10 +37,17 @@ import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 const PHONE = CONTACT.phone;
 
 const CHECKS = [
-  "Professional technicians",
-  "Advanced diagnostics",
-  "Quality workmanship",
-  "Customer-focused service",
+  { icon: Users, label: "Professional technicians" },
+  { icon: Cpu, label: "Advanced diagnostics" },
+  { icon: Gem, label: "Quality workmanship" },
+  { icon: HeartHandshake, label: "Customer-focused service" },
+];
+
+/** Quick numbers under the intro (phones show them as a 3-column strip). */
+const STATS = [
+  { icon: Users, value: "20+", label: "Expert mechanics" },
+  { icon: Star, value: "4.5★", label: "Google rating" },
+  { icon: CalendarDays, value: "7 days", label: "Open every week" },
 ];
 
 const FEATURES = [
@@ -111,7 +122,7 @@ export default function AboutSection({
           {/* ===================================================
               PART 1 — ABOUT
           =================================================== */}
-          <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
             {/* ---------- PHOTO ---------- */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -211,7 +222,7 @@ export default function AboutSection({
                 About Ritz Auto Care
               </motion.span>
 
-              <TextReveal className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[#0E1116] sm:text-4xl lg:text-[44px]">
+              <TextReveal className="mt-5 text-[28px] font-semibold leading-tight tracking-tight text-[#0E1116] sm:text-4xl lg:text-[44px]">
                 More than just car maintenance.
                 <span className="block text-[#0563B4]">
                   We care about your drive.
@@ -220,31 +231,44 @@ export default function AboutSection({
 
               <motion.p
                 variants={riseV}
-                className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-slate-600"
+                className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:mt-5 sm:text-[15px]"
               >
                 Ritz Auto Care delivers professional maintenance and repair across Dubai, backed by trained technicians and modern diagnostic equipment. We find the real problem and fix it properly the first time.
               </motion.p>
               <motion.p
                 variants={riseV}
-                className="mt-3 max-w-[560px] text-[15px] leading-relaxed text-slate-600"
+                className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:text-[15px]"
               >
                 From a routine service to a roadside emergency, you get clear advice, fair pricing and work you can trust.
               </motion.p>
 
-              {/* CHECKLIST */}
+              {/* STATS STRIP */}
               <motion.ul
                 variants={riseV}
-                className="mt-8 grid gap-3 sm:grid-cols-2"
+                className="mt-6 grid grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-[#F7FAFD] py-4 sm:mt-8"
               >
-                {CHECKS.map((label) => (
+                {STATS.map(({ value, label }) => (
+                  <li key={label} className="px-2 text-center">
+                    <span className="block font-display text-[22px] font-bold leading-none text-[#0563B4] sm:text-[26px]">{value}</span>
+                    <span className="mt-1.5 block text-[11px] font-medium leading-tight text-slate-500 sm:text-[12px]">{label}</span>
+                  </li>
+                ))}
+              </motion.ul>
+
+              {/* CHECKLIST — 2 × 2 icon tiles */}
+              <motion.ul
+                variants={riseV}
+                className="mt-4 grid grid-cols-2 gap-3 sm:mt-5"
+              >
+                {CHECKS.map(({ icon: Icon, label }) => (
                   <li
                     key={label}
-                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)]"
+                    className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)] sm:flex-row sm:items-center"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
-                      <Check size={15} strokeWidth={3} />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform duration-300 group-hover:scale-105">
+                      <Icon size={19} />
                     </span>
-                    <span className="text-[14px] font-semibold text-[#0E1116]">
+                    <span className="text-[13px] font-semibold leading-snug text-[#0E1116] sm:text-[14px]">
                       {label}
                     </span>
                   </li>
@@ -254,13 +278,13 @@ export default function AboutSection({
               {/* BUTTONS */}
               <motion.div
                 variants={riseV}
-                className="mt-8 flex flex-wrap items-center gap-3"
+                className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center"
               >
                 <motion.button
                   type="button"
                   onClick={() => router.push("/contact-us/")}
                   whileTap={{ scale: 0.97 }}
-                  className={`group inline-flex h-12 items-center gap-2 rounded-md bg-[#0563B4] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#0E1116] ${focusRing}`}
+                  className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-4 text-[14px] sm:px-6 font-semibold text-white transition-colors hover:bg-[#0E1116] ${focusRing}`}
                 >
                   Get in touch
                   <ArrowRight
@@ -271,10 +295,11 @@ export default function AboutSection({
 
                 <a
                   href={`tel:${PHONE}`}
-                  className={`inline-flex h-12 items-center gap-2 rounded-md border border-slate-200 px-5 text-[14px] font-semibold text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4] ${focusRing}`}
+                  className={`inline-flex h-12 items-center justify-center gap-2 rounded-md border border-slate-200 px-4 text-[14px] sm:px-5 font-semibold text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4] ${focusRing}`}
                 >
                   <Phone size={16} />
-                  Call <span dir="ltr">{PHONE}</span>
+                  <span className="sm:hidden">Call us</span>
+                  <span className="hidden sm:inline">Call <span dir="ltr">{PHONE}</span></span>
                 </a>
               </motion.div>
             </motion.div>
@@ -283,7 +308,7 @@ export default function AboutSection({
           {/* ===================================================
               PART 2 — WHY CHOOSE US
           =================================================== */}
-          <div className="relative mt-12 sm:mt-20 overflow-hidden rounded-3xl bg-[#0E1116] px-6 py-12 sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
+          <div className="relative mt-12 overflow-hidden rounded-3xl bg-[#0E1116] px-5 py-9 sm:mt-20 sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
             {/* subtle dotted texture */}
             <div
               aria-hidden="true"
@@ -301,17 +326,17 @@ export default function AboutSection({
               initial="hidden"
               whileInView="show"
               viewport={REVEAL_VIEWPORT}
-              className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
+              className="relative flex flex-col gap-4 sm:gap-8 lg:flex-row lg:items-end lg:justify-between"
             >
               <div className="max-w-[560px]">
                 <motion.span
                   variants={riseV}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-semibold text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0563B4]/25 px-3.5 py-1.5 text-[12px] font-semibold text-[#7cc0f5] sm:px-4 sm:text-[13px]"
                 >
                   <BadgeCheck size={14} />
                   Why choose us
                 </motion.span>
-                <TextReveal className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px]">
+                <TextReveal className="mt-4 text-[26px] font-semibold leading-tight tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-[44px]">
                   The Ritz Auto Care difference.
                 </TextReveal>
               </div>
@@ -320,14 +345,14 @@ export default function AboutSection({
                 variants={riseV}
                 className="max-w-[440px] lg:text-end"
               >
-                <p className="text-[15px] leading-relaxed text-white/75">
+                <p className="text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
                   Discover the expertise, technology and commitment that make your satisfaction our priority.
                 </p>
                 <motion.button
                   type="button"
                   onClick={() => onBook?.()}
                   whileTap={{ scale: 0.97 }}
-                  className="group mt-5 inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-[14px] font-semibold text-[#0E1116] transition-colors hover:bg-[#EAF4FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0563B4] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Book a service
                   <ArrowRight
@@ -347,7 +372,7 @@ export default function AboutSection({
               initial="hidden"
               whileInView="show"
               viewport={REVEAL_VIEWPORT}
-              className="relative mt-8 sm:mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              className="relative mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4"
             >
               {FEATURES.map(({ icon: Icon, title, text }) => (
                 <motion.li
@@ -355,16 +380,16 @@ export default function AboutSection({
                   variants={riseV}
                   whileHover={{ y: -6 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-6 transition-colors duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-colors sm:p-6 duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white shadow-[0_10px_24px_rgba(5,99,180,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform sm:h-12 sm:w-12 duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <Icon size={22} />
                   </span>
 
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">
+                  <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-tight text-white sm:mt-5 sm:text-lg">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-white/70">
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-white/70 sm:mt-2 sm:text-[14px] sm:leading-relaxed">
                     {text}
                   </p>
 

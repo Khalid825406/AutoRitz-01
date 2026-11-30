@@ -19,7 +19,7 @@ function Spot({ h, active, onToggle }: { h: Hotspot; active: boolean; onToggle: 
       <div ref={wrap} data-nodrag className="relative">
         <div className="spot-pop">
           <button onClick={onToggle} aria-label={h.label} aria-expanded={active}
-            className="spot-ring flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-royal text-[13px] font-bold leading-none text-white shadow-lg">{active ? "×" : "+"}</button>
+            className="spot-ring flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-royal text-[13px] font-bold leading-none text-white">{active ? "×" : "+"}</button>
         </div>
         {active && (
           <div className="glass absolute left-8 top-1/2 z-30 w-52 -translate-y-1/2 rounded-2xl p-3 text-navy shadow-xl">

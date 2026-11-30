@@ -386,8 +386,8 @@ function ResultRow({
       onMouseEnter={onHover}
       onClick={onPick}
       className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors ${
-        active ? "bg-[#EAF4FC]" : "hover:bg-slate-50"
-      }`}
+ active ?"bg-[#EAF4FC]": "hover:bg-slate-50"
+ }`}
     >
       <span
         className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg ${

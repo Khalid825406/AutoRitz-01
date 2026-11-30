@@ -11,29 +11,32 @@ export default function AnnouncementBar() {
 
   return (
     <StickyBanner hideOnScroll className="bg-[#0563B4] text-white">
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-center text-[13px] sm:text-sm">
-        <p className="drop-shadow-sm">
+      <div className="flex items-center justify-between gap-3 text-[12px] sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-1.5 sm:text-center sm:text-sm">
+        <p className="min-w-0 truncate font-medium drop-shadow-sm sm:overflow-visible sm:whitespace-normal">
           <span className="hidden md:inline">Get a Free Pick up & Drop off, Car Wash & 360 Degree Inspection</span>
-          <span className="md:hidden">Free Pick-up & Drop-off, Car Wash & 360° Inspection</span>
+          <span className="sm:hidden">Free pick-up, wash & 360° check</span>
+          <span className="hidden sm:inline md:hidden">Free Pick-up & Drop-off, Car Wash & 360° Inspection</span>
           <span className="mx-3 hidden text-white/50 lg:inline">|</span>
           <span className="hidden lg:inline">WhatsApp Us:</span>
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={waLink(SITE_CONTACT.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#25D366] px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1ebe5a] sm:h-8 sm:px-4 sm:text-[13px]"
+            aria-label={`WhatsApp ${whatsappDisplay}`}
+            className="inline-flex h-7 w-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#25D366] text-xs font-semibold text-white transition-colors hover:bg-[#1ebe5a] sm:h-8 sm:w-auto sm:px-4 sm:text-[13px]"
           >
             <MessageCircle size={14} />
-            <span dir="ltr">{whatsappDisplay}</span>
+            <span dir="ltr" className="hidden sm:inline">{whatsappDisplay}</span>
           </a>
           <a
             href={`tel:${SITE_CONTACT.phone}`}
-            className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#E53935] px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#c62828] sm:h-8 sm:px-4 sm:text-[13px]"
+            aria-label={`Call toll-free ${SITE_CONTACT.phone}`}
+            className="inline-flex h-7 w-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E53935] text-xs font-semibold text-white transition-colors hover:bg-[#c62828] sm:h-8 sm:w-auto sm:px-4 sm:text-[13px]"
           >
             <Phone size={14} />
-            <span className="hidden min-[400px]:inline">Toll-Free:</span> {SITE_CONTACT.phone}
+            <span className="hidden sm:inline">Toll-Free: {SITE_CONTACT.phone}</span>
           </a>
         </div>
       </div>

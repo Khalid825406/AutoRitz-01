@@ -53,7 +53,7 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
               <button
                 type="button"
                 onClick={() => onBook()}
-                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-[#0563B4] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(23,102,174,0.6)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-[#0563B4] px-6 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
               >
                 Book Your Service
                 <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

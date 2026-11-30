@@ -63,28 +63,28 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
             />
             <div className="absolute inset-0 -z-10 bg-[#0E1116]/85" />
 
-            <div className="grid gap-8 sm:gap-10 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:p-14">
+            <div className="grid gap-6 p-5 sm:gap-10 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:p-14">
               {/* left */}
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#4B9DE0]/40 bg-[#4B9DE0]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7cc0f5]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#4B9DE0]/40 bg-[#0563B4]/20 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#7cc0f5] sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
                   <Truck size={14} />
                   Roadside assistance
                 </span>
-                <TextReveal className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <TextReveal className="mt-4 text-[28px] font-bold leading-[1.1] tracking-tight text-white sm:mt-6 sm:text-4xl lg:text-5xl">
                   Reliable Help,
                   <span className="block text-[#4B9DE0]">Wherever You Are.</span>
                 </TextReveal>
-                <p className="mt-5 max-w-xl text-[14px] leading-relaxed text-[#D9DEE5]/85">
+                <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-[#D9DEE5]/85 sm:mt-5 sm:text-[14px]">
                   Unexpected vehicle trouble can happen anytime. Get professional roadside assistance for battery failures, flat tyres, fuel emergencies and more, so you can get back on the road with confidence.
                 </p>
 
-                <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid max-w-xl grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
                   {HIGHLIGHTS.map(({ icon: Icon, label }) => (
                     <li
                       key={label}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm font-semibold text-white"
+                      className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] p-3 text-[12.5px] font-semibold leading-snug text-white sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-3.5 sm:text-sm"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B6FC2]/30 text-[#7cc0f5]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0563B4] text-white">
                         <Icon size={17} />
                       </span>
                       {label}
@@ -94,21 +94,21 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
               </div>
 
               {/* right — help card */}
-              <div className="self-center rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-8">
+              <div className="self-center rounded-2xl border border-white/15 bg-white/[0.06] p-5 sm:p-8">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4B9DE0]">
                   Always ready to assist
                 </p>
-                <h3 className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                <h3 className="mt-2 text-[22px] font-bold leading-tight text-white sm:mt-3 sm:text-3xl">
                   Need help <span className="block text-[#4B9DE0]">right now?</span>
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-[#D9DEE5]/80">
                   Your journey matters to us. Reach our team directly and get roadside support when unexpected situations arise.
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3">
+                <div className="mt-5 flex flex-col gap-3 sm:mt-7">
                   <a
                     href={`tel:${CONTACT.phone}`}
-                    className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-[#0B6FC2] text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(47,143,224,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="group inline-flex h-12 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#0563B4] text-sm font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Phone size={16} />
                     Get Roadside Help
@@ -119,7 +119,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                       href={wa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl border border-white/25 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex h-12 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border border-white/25 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <MessageCircle size={16} />
                       WhatsApp Us
@@ -128,7 +128,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                     <button
                       type="button"
                       onClick={() => onBook("Roadside Support")}
-                      className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl border border-white/25 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex h-12 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border border-white/25 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <MessageCircle size={16} />
                       Request a Callback

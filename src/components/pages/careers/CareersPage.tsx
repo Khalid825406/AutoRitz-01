@@ -138,7 +138,7 @@ export default function CareersPage() {
 
             <button
               type="submit"
-              className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0563B4] text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(23,102,174,0.6)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+              className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0563B4] text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
             >
               Submit
               <Send size={16} className="transition-transform group-hover:translate-x-0.5" />

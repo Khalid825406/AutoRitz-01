@@ -79,7 +79,7 @@ export default function Footer() {
 
             <Link
               href="/contact-us/"
-              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0B6FC2] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#2786D2] hover:shadow-[0_10px_35px_rgba(23,102,174,0.35)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0563B4] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#033f73]"
             >
               Book An Appointment
               <ArrowUpRight
@@ -117,7 +117,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9EB5CA] transition-all duration-300 hover:border-[#0B6FC2] hover:bg-[#0B6FC2] hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9EB5CA] transition-all duration-300 hover:border-[#0563B4] hover:bg-[#0563B4] hover:text-white"
                   >
                     <Icon size={17} />
                   </a>

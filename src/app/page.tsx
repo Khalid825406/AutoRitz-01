@@ -24,10 +24,10 @@ export default function HomePage() {
     <main>
       <Header onBook={() => book()} />
       <Hero onBook={book} />
+      <BrandsSection />
       <ServicesSection onBook={book} />
       <RoadsideSection onBook={book} />
       <BenefitsSection onBook={book} />
-      <BrandsSection />
       <ServiceAreas onBook={book} />
       <AboutSection onBook={book} />
       <WorkGallery />

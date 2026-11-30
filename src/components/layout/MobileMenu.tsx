@@ -71,7 +71,7 @@ export default function MobileMenu({
                       href={n.href}
                       onClick={onClose}
                       aria-current={active ? "page" : undefined}
-                      className={`flex-1 py-3.5 text-xl font-bold ${active ? "text-[#7cc0f5]" : "text-white"}`}
+                      className={`flex-1 py-3.5 text-xl font-bold ${active ?"text-[#7cc0f5]": "text-white"}`}
                     >
                       {n.label}
                     </Link>
@@ -191,3 +191,4 @@ export default function MobileMenu({
     </AnimatePresence>
   );
 }
+

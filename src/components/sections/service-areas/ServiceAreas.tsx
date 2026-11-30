@@ -249,18 +249,18 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.6, ease: EASE }}
-            className="relative z-10 mx-4 -mt-12 grid divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.12)] sm:mx-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mx-20"
+            className="relative z-10 mx-3 -mt-12 grid grid-cols-3 divide-x divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.12)] sm:mx-10 lg:mx-20"
           >
             {stats.map(({ icon: Icon, value, label }) => (
-              <li key={label} className="flex items-center gap-4 px-6 py-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4]">
-                  <Icon size={22} />
+              <li key={label} className="flex flex-col items-center gap-2 px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:py-5 sm:text-start">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white sm:h-12 sm:w-12">
+                  <Icon size={19} />
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-2xl font-semibold tracking-tight text-[#0E1116]">
+                  <span className="block font-display text-[20px] font-bold tracking-tight text-[#0E1116] sm:text-2xl">
                     <CountUp value={value} />
                   </span>
-                  <span className="mt-0.5 block text-[14px] text-slate-600">
+                  <span className="mt-0.5 block text-[11px] leading-tight text-slate-500 sm:text-[14px] sm:text-slate-600">
                     {label}
                   </span>
                 </span>

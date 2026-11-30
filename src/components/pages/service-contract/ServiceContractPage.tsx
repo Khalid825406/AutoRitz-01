@@ -166,10 +166,10 @@ export default function ServiceContractPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group relative mt-8 sm:mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                      premium
-                        ? "bg-white text-[#0E1116] hover:bg-[#D9DEE5] focus-visible:outline-white"
-                        : "bg-[#0E1116] text-white hover:bg-[#0563B4] focus-visible:outline-[#0563B4]"
-                    }`}
+ premium
+ ?"bg-white text-[#0E1116] hover:bg-[#D9DEE5] focus-visible:outline-white"
+ : "bg-[#0E1116] text-white hover:bg-[#0563B4] focus-visible:outline-[#0563B4]"
+ }`}
                   >
                     Book Now
                     <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

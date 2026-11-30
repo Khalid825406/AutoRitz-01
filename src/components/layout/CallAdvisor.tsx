@@ -46,7 +46,7 @@ export default function CallAdvisor() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with an advisor on WhatsApp"
-        className={`${ROUND} flex shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-6px_rgba(37,211,102,0.6)] ring-4 ring-white transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-[#0563B4]`}
+        className={`${ROUND} flex shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white ring-4 ring-white transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-[#0563B4]`}
       >
         <WhatsAppGlyph className="h-7 w-7 sm:h-8 sm:w-8" />
       </a>

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { BadgeCheck, CalendarDays, MapPin, Phone, Sparkles, Truck, Wrench, type LucideIcon } from "lucide-react";
+import { BadgeCheck, CalendarDays, MapPin, Phone, Sparkles, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
 
 import { CONTACT } from "@/config/site";
+import { REVIEW_SUMMARY } from "@/data/testimonials";
 import HeroRevealVideo from "./HeroRevealVideo";
 
 interface HeroProps {
@@ -77,7 +78,7 @@ export default function Hero({ onBook }: HeroProps) {
       {/* phones/tablets: light solid veil so the text over the clip stays crisp */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-black/25 lg:hidden" />
 
-      <div className="site-container relative z-10 flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pb-12 lg:pt-40">
+      <div className="site-container relative z-10 flex min-h-[100svh] flex-col justify-end pb-8 pt-32 sm:pb-14 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pb-12 lg:pt-40">
         {/* ---------- LEFT: headline + buttons (phones: bottom of the screen, under the car) ---------- */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -85,28 +86,34 @@ export default function Hero({ onBook }: HeroProps) {
           transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
           className="relative z-20 max-lg:max-w-[520px] lg:w-[19vw] lg:min-w-[250px] lg:max-w-[460px]"
         >
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 lg:hidden">
-            <MapPin size={13} className="text-[#4B9DE0]" />
-            Car Service &amp; Repair · Dubai
-          </p>
-          <h1 className="mt-3 font-display text-[34px] font-bold leading-[1.08] tracking-tight text-white sm:text-[44px] lg:mt-0 lg:text-[clamp(32px,2.8vw,56px)]">
+          <div className="flex flex-wrap items-center gap-2 lg:hidden">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/90">
+              <MapPin size={12} className="text-[#4B9DE0]" />
+              Car Service · Dubai
+            </p>
+            <p className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white/90">
+              <Star size={12} className="fill-[#FBBC04] text-[#FBBC04]" />
+              {REVIEW_SUMMARY.rating.toFixed(1)} · {REVIEW_SUMMARY.count} Google reviews
+            </p>
+          </div>
+          <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.1] tracking-tight text-white min-[400px]:text-[36px] sm:text-[44px] lg:mt-0 lg:text-[clamp(32px,2.8vw,56px)]">
             Elevate Your Drive to Extraordinary Care
           </h1>
-          <p className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-white/75 sm:text-[17px] lg:mt-5 lg:text-[clamp(14px,1vw,17px)]">
+          <p className="mt-3 max-w-[340px] text-[14px] leading-relaxed text-white/80 sm:text-[17px] lg:mt-5 lg:text-[clamp(14px,1vw,17px)]">
             Crafting power, performance and peace of mind for every car in Dubai.
           </p>
-          <div className="mt-6 flex gap-3 lg:mt-7">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex lg:mt-7">
             <button
               type="button"
               onClick={() => onBook?.()}
-              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-white px-7 text-[14px] font-semibold text-[#0E1116] transition-colors hover:bg-[#D9DEE5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:min-w-[190px]"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] lg:bg-white lg:px-7 lg:text-[#0E1116] lg:hover:bg-[#D9DEE5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:min-w-[190px]"
             >
               Book a service
             </button>
             <a
               href={`tel:${CONTACT.phone}`}
               aria-label={`Call ${CONTACT.phone}`}
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-[14px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:hidden"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-black/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:hidden"
             >
               <Phone size={16} />
               Call now
@@ -114,13 +121,13 @@ export default function Hero({ onBook }: HeroProps) {
           </div>
 
           {/* phones/tablets: three quick trust points instead of the desktop card + list */}
-          <ul className="mt-6 grid grid-cols-3 gap-2 border-t border-white/15 pt-5 lg:hidden">
+          <ul className="mt-5 grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/15 bg-black/45 py-3 lg:hidden">
             {TRUST.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-1.5 text-center">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white">
-                  <Icon size={17} />
+              <li key={label} className="flex flex-col items-center gap-1.5 px-1 text-center">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0563B4]/25 text-[#7cc0f5]">
+                  <Icon size={16} />
                 </span>
-                <span className="text-[11px] font-medium leading-tight text-white/80">{label}</span>
+                <span className="text-[11px] font-semibold leading-tight text-white/90">{label}</span>
               </li>
             ))}
           </ul>

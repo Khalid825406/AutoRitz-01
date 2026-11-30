@@ -128,6 +128,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
             : "shadow-[0_4px_14px_rgba(14,17,22,0.12)] lg:shadow-xs"
         }`}
       >
+        {/* announcement bar: always shown, on every screen size */}
         <AnnouncementBar />
 
         {/* ================= TOP BAR ================= */}
@@ -221,19 +222,19 @@ export default function Header({ onBook }: { onBook: () => void }) {
               <button
                 type="button"
                 onClick={handleBook}
-                className={`header-top-item flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0563B4] px-6 text-[13px] font-bold text-white shadow-xs transition-colors duration-300 hover:bg-[#0E1116] ${focusRing}`}
+                className={`header-top-item flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0563B4] px-6 text-[13px] font-bold text-white transition-colors duration-300 hover:bg-[#0E1116] ${focusRing}`}
               >
                 Get a free quote
               </button>
             </div>
 
             {/* Mobile / tablet actions */}
-            <div className="flex items-center gap-1.5 max-[359px]:gap-1 lg:hidden">
+            <div className="flex items-center gap-2 max-[359px]:gap-1 lg:hidden">
               {/* Language (compact EN | AR, same as the desktop toggle) */}
               <div
                 role="group"
                 aria-label="Language"
-                className="notranslate flex h-10 shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 max-[359px]:h-9"
+                className="notranslate flex h-10 shrink-0 items-center rounded-full border border-slate-200 bg-white p-1 max-[359px]:h-9"
               >
                 {(["en", "ar"] as const).map((code) => (
                   <button
@@ -242,7 +243,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                     onClick={() => switchLang(code)}
                     aria-pressed={lang === code}
                     aria-label={code === "en" ? "English" : "العربية"}
-                    className={`flex h-full items-center rounded-[5px] px-2 text-[11px] font-bold transition-colors max-[359px]:px-1.5 ${focusRing} ${
+                    className={`flex h-full items-center rounded-full px-2.5 text-[11px] font-bold transition-colors max-[359px]:px-2 ${focusRing} ${
                       lang === code ? "bg-[#0E1116] text-white" : "text-[#0E1116] hover:text-[#0563B4]"
                     }`}
                   >
@@ -254,9 +255,9 @@ export default function Header({ onBook }: { onBook: () => void }) {
                 type="button"
                 onClick={openSearch}
                 aria-label="Search cars & services"
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-[#0563B4] transition-colors hover:border-[#0563B4] max-[359px]:h-9 max-[359px]:w-9 ${focusRing}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4] ${focusRing}`}
               >
-                <Search size={19} />
+                <Search size={18} />
               </button>
             </div>
 
@@ -266,7 +267,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
               onClick={() => setMenu(!menu)}
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0E1116] text-white max-[359px]:h-9 max-[359px]:w-9 xl:hidden ${focusRing}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white transition-colors hover:bg-[#0E1116] xl:hidden ${focusRing}`}
             >
               {menu ? <X size={21} /> : <Menu size={21} />}
             </button>
