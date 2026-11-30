@@ -27,7 +27,7 @@ export default function HomePage() {
       <BrandsSection />
       <ServicesSection onBook={book} />
       <RoadsideSection onBook={book} />
-      <BenefitsSection onBook={book} />
+      <BenefitsSection />
       <ServiceAreas onBook={book} />
       <AboutSection onBook={book} />
       <WorkGallery />
