@@ -121,7 +121,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={{ duration: 0.7, ease: EASE }}
-          className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+          className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between"
         >
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-[#0563B4]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7cc0f5]">
@@ -132,11 +132,11 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               Watch your car
               <span className="block text-[#4B9DE0]">being serviced, live.</span>
             </TextReveal>
-            <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/70 sm:text-[15px]">
+            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/70 sm:mt-4 sm:text-[15px]">
               Look inside our Dubai workshop — switch between cameras and see our technicians at work on real cars.
             </p>
           </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-[12px] font-semibold text-white">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[11.5px] font-semibold text-white sm:px-4 sm:py-2 sm:text-[12px]">
             <span className={`h-2 w-2 rounded-full ${liveCount ? "animate-pulse bg-[#E53935]" : "bg-[#F5A524]"}`} />
             {liveCount
               ? `${liveCount} of ${WORKSHOP_CAMERAS.length} cameras live`
@@ -150,7 +150,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-          className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-5"
+          className="mt-6 grid gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-5"
         >
           {/* ---------- main feed + controls ---------- */}
           <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
@@ -184,7 +184,8 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                     </span>
                   )}
                   <span className="text-[11px] font-semibold tracking-wider sm:text-[13px]">
-                    {camNo(index)} · {cam.area.toUpperCase()}
+                    {camNo(index)}
+                    <span className="hidden sm:inline"> · {cam.area.toUpperCase()}</span>
                   </span>
                 </div>
                 {/* top-right: ticking Dubai clock */}
@@ -194,7 +195,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                   </span>
                 )}
                 {/* focus brackets */}
-                <span aria-hidden className="absolute left-1/2 top-1/2 h-14 w-20 -translate-x-1/2 -translate-y-1/2 sm:h-20 sm:w-28">
+                <span aria-hidden className="absolute left-1/2 top-1/2 h-10 w-16 -translate-x-1/2 -translate-y-1/2 sm:h-20 sm:w-28">
                   <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-white/70" />
                   <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-white/70" />
                   <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-white/70" />
@@ -202,7 +203,8 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                 </span>
                 {/* bottom-left: site label */}
                 <span className="absolute bottom-3 left-3 text-[10px] tracking-wider text-white/85 sm:bottom-4 sm:left-4 sm:text-[12px]">
-                  RITZ AUTO CARE · DIP DUBAI
+                  <span className="sm:hidden">{cam.area.toUpperCase()}</span>
+                  <span className="hidden sm:inline">RITZ AUTO CARE · DIP DUBAI</span>
                 </span>
                 {/* bottom-right: recording dot (live) / note (preview) */}
                 <span className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] tracking-wider sm:bottom-4 sm:right-4 sm:text-[12px]">
@@ -212,7 +214,10 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                       REC
                     </>
                   ) : (
-                    <span className="text-white/80">CAMERA VIEW · STREAM SOON</span>
+                    <span className="text-white/80">
+                      <span className="sm:hidden">STREAM SOON</span>
+                      <span className="hidden sm:inline">CAMERA VIEW · STREAM SOON</span>
+                    </span>
                   )}
                 </span>
               </div>
@@ -272,7 +277,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
 
           {/* ---------- monitor wall: every camera ---------- */}
           <div className="flex min-w-0 flex-col gap-3">
-            <ul className="grid grid-cols-2 gap-2.5 sm:gap-3" aria-label="Workshop cameras">
+            <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-2" aria-label="Workshop cameras">
               {WORKSHOP_CAMERAS.map((c, i) => {
                 const on = i === index;
                 const cLive = isLive(c);
@@ -283,17 +288,17 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                       onClick={() => setIndex(i)}
                       aria-pressed={on}
                       aria-label={`${camNo(i)} — ${c.area}`}
-                      className={`group relative block aspect-video w-full overflow-hidden rounded-xl bg-black ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                      className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-black ring-2 transition sm:aspect-video sm:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                         on ? "ring-[#0563B4]" : "ring-white/10 hover:ring-white/30"
                       }`}
                     >
                       <Feed cam={c} reduce={reduce} />
                       {!on && <span aria-hidden className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/10" />}
-                      <span className="absolute inset-x-2 top-1.5 flex items-center justify-between font-mono text-[9px] tracking-wider text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] sm:text-[10px]">
+                      <span className="absolute inset-x-1.5 top-1 flex items-center justify-between font-mono text-[9px] sm:inset-x-2 sm:top-1.5 tracking-wider text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] sm:text-[10px]">
                         <span>{camNo(i)}</span>
                         <span className={`h-1.5 w-1.5 rounded-full ${cLive ? "animate-pulse bg-[#E53935]" : "bg-[#F5A524]"}`} />
                       </span>
-                      <span className="absolute inset-x-0 bottom-0 truncate bg-black/70 px-2 py-1 text-start text-[10px] font-semibold text-white sm:text-[11px]">
+                      <span className="absolute inset-x-0 bottom-0 hidden truncate bg-black/70 px-2 py-1 text-start text-[10px] font-semibold text-white sm:block sm:text-[11px]">
                         {c.area}
                       </span>
                     </button>
@@ -302,12 +307,28 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               })}
             </ul>
 
-            <p className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[12px] leading-relaxed text-white/65 sm:text-[13px]">
+            <p className="hidden rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[12px] sm:block leading-relaxed text-white/65 sm:text-[13px]">
               {liveCount
                 ? "Tap a camera to watch it full size. Want to see your own car? Ask our team which bay it's in."
                 : "Live cameras are being set up in our workshop. Until then you're seeing each camera's view — follow us for videos of the work."}
             </p>
 
+            {!liveCount && (
+              <div className="grid grid-cols-3 gap-2 sm:hidden">
+                {WATCH.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] text-[12px] font-semibold text-white hover:border-[#0563B4] hover:bg-[#0563B4]"
+                  >
+                    <Video size={13} />
+                    {s.name}
+                  </a>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => onBook()}
@@ -316,22 +337,6 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               Book a service
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </button>
-            {!liveCount && (
-              <div className="flex items-center justify-center gap-2 sm:hidden">
-                {WATCH.map((s) => (
-                  <a
-                    key={s.name}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-3 text-[12px] font-semibold text-white hover:border-[#0563B4] hover:bg-[#0563B4]"
-                  >
-                    <Video size={13} />
-                    {s.name}
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
         </motion.div>
       </div>
