@@ -7,7 +7,7 @@ import { BadgeCheck, CalendarDays, MapPin, Phone, Sparkles, Truck, Wrench, type 
 
 import { CONTACT } from "@/config/site";
 import { REVIEW_SUMMARY } from "@/data/testimonials";
-import HeroRevealVideo from "./HeroRevealVideo";
+import HeroVideo from "./HeroVideo";
 
 interface HeroProps {
   onBook?: (service?: string) => void;
@@ -35,6 +35,8 @@ const FEATURES: { icon: LucideIcon; title: string; text: string }[] = [
 ];
 
 const FEATURE_MS = 5000;
+/** The list opens on "Detailing & Body" — that's what the hero footage shows. */
+const DETAILING = FEATURES.findIndex((f) => f.title === "Detailing & Body");
 
 /** Phones/tablets: quick trust points under the buttons. */
 const TRUST: { icon: LucideIcon; label: string }[] = [
@@ -44,17 +46,17 @@ const TRUST: { icon: LucideIcon; label: string }[] = [
 ];
 
 /**
- * Homepage hero, dark showroom layout:
- * - left: large light headline, short line, one white pill button
- * - centre: the car video (front view on a dark podium) at full width behind everything
- * - right: an info card joined to the car by a thin diagonal line, and an icon list joined by a dotted line
- * Solid colours only. Phones/tablets: full-screen portrait clip with the car in the middle, headline + buttons
- * + three trust points at the bottom (the card and list are desktop only). Desktop (lg+): landscape clip behind
- * both columns.
+ * Homepage hero, built around the detailing clip (a technician machine-polishing a black car, looping):
+ * - phones (< 640 px): the clip fills the whole screen. The polisher sits mid-to-low in the frame, so the chips and
+ *   headline sit at the top, the middle stays clear, and the buttons + a slim trust line sit at the bottom.
+ * - tablets + desktop: the clip fills the whole hero behind a solid dark veil. Left: chips, headline, line and two
+ *   buttons. Right (lg+): the "Free Inspection" card and the service list, opened on "Detailing & Body" to match
+ *   the footage.
+ * Solid colours only — no gradients. Buttons are logo blue, no shadows.
  */
 export default function Hero({ onBook }: HeroProps) {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(DETAILING);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -66,89 +68,91 @@ export default function Hero({ onBook }: HeroProps) {
   return (
     // no fade on the whole section: an invisible (opacity 0) hero delays the first meaningful paint
     <section id="home" className="relative isolate min-h-[100svh] overflow-hidden bg-black">
-      {/* ---------- car video: full screen on every device (phones/tablets get the portrait clip) ---------- */}
+      {/* ---------- detailing video: full screen on every device ---------- */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
         className="absolute inset-0 z-0"
       >
-        <HeroRevealVideo className="absolute inset-0" />
+        <HeroVideo className="absolute inset-0" />
+        {/* solid veil so the text stays crisp over the bright paint reflections */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/40 sm:bg-black/45 lg:bg-black/40" />
       </motion.div>
-      {/* phones/tablets: light solid veil so the text over the clip stays crisp */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-black/25 lg:hidden" />
 
-      <div className="site-container relative z-10 flex min-h-[100svh] flex-col justify-end pb-8 pt-32 sm:pb-14 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pb-12 lg:pt-40">
-        {/* ---------- LEFT: headline + buttons (phones: bottom of the screen, under the car) ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
-          className="relative z-20 max-lg:max-w-[520px] lg:w-[19vw] lg:min-w-[250px] lg:max-w-[460px]"
-        >
-          <div className="flex flex-wrap items-center gap-2 lg:hidden">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/90">
-              <MapPin size={12} className="text-[#4B9DE0]" />
-              Car Service · Dubai
+      {/* phones: headline at the top, polisher visible in the middle, buttons at the bottom */}
+      <div className="relative z-10">
+        <div className="site-container flex min-h-[100svh] flex-col pb-7 pt-[132px] sm:justify-end sm:pb-14 sm:pt-40 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pb-12">
+          {/* ---------- LEFT: chips, headline, buttons ---------- */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+            className="relative z-20 flex flex-1 flex-col sm:block sm:flex-none sm:max-w-[560px] lg:w-[38vw] lg:max-w-[620px]"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-[11px]">
+                <MapPin size={12} className="text-[#4B9DE0]" />
+                Car Service · Dubai
+              </p>
+              <p className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/90 sm:text-[12px]">
+                <Star size={12} className="fill-[#FBBC04] text-[#FBBC04]" />
+                {REVIEW_SUMMARY.rating.toFixed(1)} · {REVIEW_SUMMARY.count} Google reviews
+              </p>
+            </div>
+            <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.08] tracking-tight text-white min-[400px]:text-[36px] sm:mt-5 sm:text-[48px] lg:text-[clamp(44px,3.6vw,68px)]">
+              Elevate Your Drive to <span className="text-[#4B9DE0]">Extraordinary Care</span>
+            </h1>
+            <p className="mt-3 max-w-[440px] text-[14px] leading-relaxed text-white/75 sm:mt-4 sm:text-[17px] lg:mt-5 lg:text-[clamp(15px,1.05vw,18px)]">
+              Crafting power, performance and peace of mind for every car in Dubai.
             </p>
-            <p className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white/90">
-              <Star size={12} className="fill-[#FBBC04] text-[#FBBC04]" />
-              {REVIEW_SUMMARY.rating.toFixed(1)} · {REVIEW_SUMMARY.count} Google reviews
-            </p>
-          </div>
-          <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.1] tracking-tight text-white min-[400px]:text-[36px] sm:text-[44px] lg:mt-0 lg:text-[clamp(32px,2.8vw,56px)]">
-            Elevate Your Drive to Extraordinary Care
-          </h1>
-          <p className="mt-3 max-w-[340px] text-[14px] leading-relaxed text-white/80 sm:text-[17px] lg:mt-5 lg:text-[clamp(14px,1vw,17px)]">
-            Crafting power, performance and peace of mind for every car in Dubai.
-          </p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex lg:mt-7">
-            <button
-              type="button"
-              onClick={() => onBook?.()}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] lg:bg-white lg:px-7 lg:text-[#0E1116] lg:hover:bg-[#D9DEE5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:min-w-[190px]"
-            >
-              Book a service
-            </button>
-            <a
-              href={`tel:${CONTACT.phone}`}
-              aria-label={`Call ${CONTACT.phone}`}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-black/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none lg:hidden"
-            >
-              <Phone size={16} />
-              Call now
-            </a>
-          </div>
+            {/* phones: pushed to the bottom of the screen */}
+            <div className="mt-auto grid grid-cols-2 gap-3 pt-6 sm:mt-6 sm:flex sm:pt-0 lg:mt-8">
+              <button
+                type="button"
+                onClick={() => onBook?.()}
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 lg:min-w-[190px]"
+              >
+                Book a service
+              </button>
+              <a
+                href={`tel:${CONTACT.phone}`}
+                aria-label={`Call ${CONTACT.phone}`}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/50 bg-black/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
+              >
+                <Phone size={16} />
+                Call now
+              </a>
+            </div>
 
-          {/* phones/tablets: three quick trust points instead of the desktop card + list */}
-          <ul className="mt-5 grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/15 bg-black/45 py-3 lg:hidden">
-            {TRUST.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-1.5 px-1 text-center">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0563B4]/25 text-[#7cc0f5]">
-                  <Icon size={16} />
-                </span>
-                <span className="text-[11px] font-semibold leading-tight text-white/90">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+            {/* phones/tablets: three quick trust points in one slim line instead of the desktop card + list */}
+            <ul className="mt-4 flex items-center justify-between gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2.5 sm:mt-6 sm:justify-start sm:gap-6 lg:hidden">
+              {TRUST.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-1.5 text-[11px] font-semibold leading-none text-white/90 sm:text-[12px]">
+                  <Icon size={14} className="shrink-0 text-[#4B9DE0]" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
 
-        {/* ---------- RIGHT (desktop only): info card + service list ---------- */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
-          className="relative z-20 hidden flex-col gap-8 lg:flex lg:w-[19vw] lg:min-w-[250px] lg:max-w-[380px]"
-        >
-          <InfoCard />
-          <FeatureList active={active} onPick={setActive} onHover={setPaused} />
-        </motion.div>
+          {/* ---------- RIGHT (desktop only): info card + service list ---------- */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
+            className="relative z-20 hidden flex-col gap-8 lg:flex lg:w-[22vw] lg:min-w-[270px] lg:max-w-[380px]"
+          >
+            <InfoCard />
+            <FeatureList active={active} onPick={setActive} onHover={setPaused} />
+          </motion.div>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Info card, joined to the car by a thin diagonal line on desktop. */
+/** Info card (desktop) with a thin diagonal pointer line. */
 function InfoCard() {
   return (
     <div className="relative rounded-[24px] bg-[#16181C] p-5 xl:p-6">

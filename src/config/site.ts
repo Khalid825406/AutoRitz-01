@@ -107,3 +107,43 @@ export const SOCIAL_LINKS = [
 export const waLink = (number: string, text?: string) =>
   `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
+
+/**
+ * Live workshop cameras for the homepage "Live workshop camera" section.
+ * Each camera shows "Live camera coming soon" until its `embedUrl` is filled in — then it plays live with a red
+ * LIVE badge. Paste the embed link from the stream service, e.g.
+ *   YouTube Live:            https://www.youtube.com/embed/live_stream?channel=<CHANNEL_ID>
+ *   Angelcam / IPCamLive …:  the "embed / iframe" URL the service gives for that camera
+ * Rename the cameras, change the order, or add / remove entries freely. `poster` is the photo shown while
+ * the camera is offline (a real photo of that area of the workshop).
+ */
+export const WORKSHOP_CAMERAS = [
+  {
+    id: "service-bay",
+    name: "Camera 1",
+    area: "Service bays",
+    embedUrl: "",
+    poster: "/images/pages/our-work-gallery/work-113.webp",
+  },
+  {
+    id: "lift",
+    name: "Camera 2",
+    area: "Lift & inspection",
+    embedUrl: "",
+    poster: "/images/pages/our-work-gallery/work-100.webp",
+  },
+  {
+    id: "body-shop",
+    name: "Camera 3",
+    area: "Body & paint shop",
+    embedUrl: "",
+    poster: "/images/pages/our-work-gallery/work-104.webp",
+  },
+  {
+    id: "wash-bay",
+    name: "Camera 4",
+    area: "Wash bay",
+    embedUrl: "",
+    poster: "/images/pages/our-work-gallery/work-107.webp",
+  },
+] as const;

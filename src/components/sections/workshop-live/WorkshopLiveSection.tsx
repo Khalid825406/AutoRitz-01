@@ -1,0 +1,340 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Radio, Video } from "lucide-react";
+
+import TextReveal from "@/components/motion/TextReveal";
+import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+import { SOCIAL_LINKS, WORKSHOP_CAMERAS } from "@/config/site";
+
+interface WorkshopLiveSectionProps {
+  onBook: (service?: string) => void;
+}
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type Camera = (typeof WORKSHOP_CAMERAS)[number];
+const isLive = (c: Camera) => c.embedUrl.length > 0;
+const camNo = (i: number) => `CAM ${String(i + 1).padStart(2, "0")}`;
+
+/** Where people can watch videos of the work meanwhile (YouTube, Instagram, TikTok from the site config). */
+const WATCH = SOCIAL_LINKS.filter((s) => s.name !== "Facebook");
+
+/** Fine film grain for the camera look — an SVG noise tile (not a gradient). */
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+/** Dubai date + time with seconds, CCTV style ("11-12-2026  20:41:07"); "" until mounted. */
+function useDubaiClock() {
+  const [now, setNow] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dubai",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => setNow(fmt.format(new Date()).replace(/\//g, "-").replace(", ", "  "));
+    const first = window.setTimeout(tick, 0);
+    const t = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(t);
+    };
+  }, []);
+  return now;
+}
+
+/** One camera picture: live stream when it has an embedUrl, otherwise its workshop photo slowly drifting. */
+function Feed({ cam, big, reduce }: { cam: Camera; big?: boolean; reduce: boolean | null }) {
+  if (isLive(cam) && big) {
+    return (
+      <iframe
+        src={cam.embedUrl}
+        title={`${cam.area} — live camera`}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        loading="lazy"
+        className="absolute inset-0 h-full w-full"
+      />
+    );
+  }
+  return (
+    <>
+      <motion.div
+        className="absolute inset-0"
+        animate={reduce ? undefined : { scale: [1.02, 1.1], x: ["0%", "-2.5%"], y: ["0%", "-1.5%"] }}
+        transition={{ duration: big ? 22 : 30, ease: "linear", repeat: Infinity, repeatType: "mirror" }}
+      >
+        <Image
+          src={cam.poster}
+          alt=""
+          fill
+          sizes={big ? "(min-width: 1024px) 62vw, 100vw" : "(min-width: 1024px) 16vw, 50vw"}
+          className="object-cover saturate-[0.85] contrast-[1.05]"
+        />
+      </motion.div>
+      {/* camera look: slight dark tint + grain */}
+      <div aria-hidden className="absolute inset-0 bg-black/20" />
+      <div aria-hidden className="absolute inset-0 opacity-[0.10] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
+    </>
+  );
+}
+
+/**
+ * "Live workshop camera" — styled like a real CCTV / NVR monitor:
+ * main feed with an on-screen display (camera id, area, ticking Dubai clock, REC / status, focus brackets),
+ * prev / next / fullscreen controls, and a 2×2 monitor wall of every camera (set in WORKSHOP_CAMERAS).
+ * Honest status: a camera only says LIVE (red) once its embedUrl is set — until then it says PREVIEW (amber)
+ * and shows a real photo of that area of the workshop.
+ * Solid colours only; buttons logo blue without shadows.
+ */
+export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps) {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const cam = WORKSHOP_CAMERAS[index];
+  const live = isLive(cam);
+  const liveCount = WORKSHOP_CAMERAS.filter(isLive).length;
+  const clock = useDubaiClock();
+  const screen = useRef<HTMLDivElement>(null);
+
+  const go = (step: number) => setIndex((i) => (i + step + WORKSHOP_CAMERAS.length) % WORKSHOP_CAMERAS.length);
+  const fullscreen = () => {
+    const el = screen.current;
+    if (!el) return;
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void el.requestFullscreen?.().catch(() => {});
+  };
+
+  return (
+    <section id="workshop-live" className="w-full scroll-mt-32 bg-[#0E1116] section-y">
+      <div className="site-container">
+        {/* ================= HEADER ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#0563B4]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7cc0f5]">
+              <Radio size={13} />
+              Live workshop camera
+            </p>
+            <TextReveal className="mt-4 text-[28px] font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[44px]">
+              Watch your car
+              <span className="block text-[#4B9DE0]">being serviced, live.</span>
+            </TextReveal>
+            <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/70 sm:text-[15px]">
+              Look inside our Dubai workshop — switch between cameras and see our technicians at work on real cars.
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-[12px] font-semibold text-white">
+            <span className={`h-2 w-2 rounded-full ${liveCount ? "animate-pulse bg-[#E53935]" : "bg-[#F5A524]"}`} />
+            {liveCount
+              ? `${liveCount} of ${WORKSHOP_CAMERAS.length} cameras live`
+              : `${WORKSHOP_CAMERAS.length} cameras · live stream coming soon`}
+          </span>
+        </motion.div>
+
+        {/* ================= MONITOR ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
+          className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-5"
+        >
+          {/* ---------- main feed + controls ---------- */}
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
+            <div ref={screen} className="skeleton-dark relative aspect-video overflow-hidden bg-black">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={cam.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="absolute inset-0"
+                >
+                  <Feed cam={cam} big reduce={reduce} />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* on-screen display (OSD) */}
+              <div className="pointer-events-none absolute inset-0 font-mono text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
+                {/* top-left: status + camera id */}
+                <div className="absolute left-3 top-3 flex items-center gap-2 sm:left-4 sm:top-4">
+                  {live ? (
+                    <span className="inline-flex items-center gap-1.5 rounded bg-[#E53935] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.14em] [text-shadow:none] sm:text-[11px]">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                      Live
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded bg-[#F5A524] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-[#0E1116] [text-shadow:none] sm:text-[11px]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0E1116]" />
+                      Preview
+                    </span>
+                  )}
+                  <span className="text-[11px] font-semibold tracking-wider sm:text-[13px]">
+                    {camNo(index)} · {cam.area.toUpperCase()}
+                  </span>
+                </div>
+                {/* top-right: ticking Dubai clock */}
+                {clock && (
+                  <span className="absolute right-3 top-3 text-[10px] tracking-wider tabular-nums sm:right-4 sm:top-4 sm:text-[13px]">
+                    {clock}
+                  </span>
+                )}
+                {/* focus brackets */}
+                <span aria-hidden className="absolute left-1/2 top-1/2 h-14 w-20 -translate-x-1/2 -translate-y-1/2 sm:h-20 sm:w-28">
+                  <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-white/70" />
+                  <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-white/70" />
+                  <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-white/70" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-white/70" />
+                </span>
+                {/* bottom-left: site label */}
+                <span className="absolute bottom-3 left-3 text-[10px] tracking-wider text-white/85 sm:bottom-4 sm:left-4 sm:text-[12px]">
+                  RITZ AUTO CARE · DIP DUBAI
+                </span>
+                {/* bottom-right: recording dot (live) / note (preview) */}
+                <span className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] tracking-wider sm:bottom-4 sm:right-4 sm:text-[12px]">
+                  {live ? (
+                    <>
+                      <span className="h-2 w-2 animate-pulse rounded-full bg-[#E53935]" />
+                      REC
+                    </>
+                  ) : (
+                    <span className="text-white/80">CAMERA VIEW · STREAM SOON</span>
+                  )}
+                </span>
+              </div>
+            </div>
+
+            {/* control bar */}
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#151A22] px-2.5 py-2 sm:px-4 sm:py-2.5">
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Previous camera"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Next camera"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <span className="ms-1 truncate text-[12px] font-semibold text-white sm:text-[13px]">
+                  {camNo(index)} <span className="font-normal text-white/55">/ {String(WORKSHOP_CAMERAS.length).padStart(2, "0")}</span>
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {!live && (
+                  <span className="hidden items-center gap-1 text-[12px] text-white/60 sm:inline-flex">
+                    Watch videos on
+                    {WATCH.map((s) => (
+                      <a
+                        key={s.name}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded px-1 font-semibold text-[#7cc0f5] hover:text-white"
+                      >
+                        {s.name}
+                      </a>
+                    ))}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={fullscreen}
+                  aria-label="Full screen"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <Maximize2 size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* ---------- monitor wall: every camera ---------- */}
+          <div className="flex min-w-0 flex-col gap-3">
+            <ul className="grid grid-cols-2 gap-2.5 sm:gap-3" aria-label="Workshop cameras">
+              {WORKSHOP_CAMERAS.map((c, i) => {
+                const on = i === index;
+                const cLive = isLive(c);
+                return (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-pressed={on}
+                      aria-label={`${camNo(i)} — ${c.area}`}
+                      className={`group relative block aspect-video w-full overflow-hidden rounded-xl bg-black ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                        on ? "ring-[#0563B4]" : "ring-white/10 hover:ring-white/30"
+                      }`}
+                    >
+                      <Feed cam={c} reduce={reduce} />
+                      {!on && <span aria-hidden className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/10" />}
+                      <span className="absolute inset-x-2 top-1.5 flex items-center justify-between font-mono text-[9px] tracking-wider text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] sm:text-[10px]">
+                        <span>{camNo(i)}</span>
+                        <span className={`h-1.5 w-1.5 rounded-full ${cLive ? "animate-pulse bg-[#E53935]" : "bg-[#F5A524]"}`} />
+                      </span>
+                      <span className="absolute inset-x-0 bottom-0 truncate bg-black/70 px-2 py-1 text-start text-[10px] font-semibold text-white sm:text-[11px]">
+                        {c.area}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[12px] leading-relaxed text-white/65 sm:text-[13px]">
+              {liveCount
+                ? "Tap a camera to watch it full size. Want to see your own car? Ask our team which bay it's in."
+                : "Live cameras are being set up in our workshop. Until then you're seeing each camera's view — follow us for videos of the work."}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => onBook()}
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0563B4] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-auto"
+            >
+              Book a service
+              <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </button>
+            {!liveCount && (
+              <div className="flex items-center justify-center gap-2 sm:hidden">
+                {WATCH.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-3 text-[12px] font-semibold text-white hover:border-[#0563B4] hover:bg-[#0563B4]"
+                  >
+                    <Video size={13} />
+                    {s.name}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
