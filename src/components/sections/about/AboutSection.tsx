@@ -116,7 +116,7 @@ export default function AboutSection({
   return (
       <section
         id="about"
-        className="w-full scroll-mt-32 bg-white section-y"
+        className="w-full scroll-mt-32 bg-[#F7FAFD] section-y"
       >
         <div className="site-container">
           {/* ===================================================

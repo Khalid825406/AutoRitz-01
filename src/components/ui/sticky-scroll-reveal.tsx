@@ -152,7 +152,7 @@ function StackCard({
   return (
     <motion.div
       style={{ "--stack-scale": scale, "--stack-top": `${84 + index * 14}px` } as React.CSSProperties}
-      className="relative flex flex-col justify-center py-3 lg:min-h-[50vh] lg:py-12 max-lg:mb-5 max-lg:origin-top max-lg:rounded-3xl max-lg:border max-lg:border-slate-200/80 max-lg:bg-white max-lg:p-4 max-lg:shadow-[0_-8px_30px_-12px_rgba(14,17,22,0.18),0_18px_40px_-24px_rgba(14,17,22,0.35)] max-lg:[scale:var(--stack-scale)] max-lg:[@media(min-height:700px)]:sticky max-lg:[@media(min-height:700px)]:top-[var(--stack-top)] sm:max-lg:p-6"
+      className="relative flex flex-col justify-center py-3 lg:min-h-[50vh] lg:py-12 max-lg:mb-5 max-lg:last:mb-0 max-lg:origin-top max-lg:rounded-3xl max-lg:border max-lg:border-slate-200/80 max-lg:bg-white max-lg:p-4 max-lg:shadow-[0_-8px_30px_-12px_rgba(14,17,22,0.18),0_18px_40px_-24px_rgba(14,17,22,0.35)] max-lg:[scale:var(--stack-scale)] max-lg:[@media(min-height:700px)]:sticky max-lg:[@media(min-height:700px)]:top-[var(--stack-top)] sm:max-lg:p-6"
     >
       {children}
     </motion.div>

@@ -28,7 +28,7 @@ const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0
  */
 export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
   return (
-    <section id="support" className="w-full scroll-mt-32 bg-[#F7FAFD] section-y">
+    <section id="support" className="w-full scroll-mt-32 bg-white section-y">
       <div className="site-container">
         {/* ================= HEADER ================= */}
         <motion.div

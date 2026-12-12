@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Inter, Lilita_One, Montserrat, Oswald } from "next/font/google";
+import { Bai_Jamjuree, Cairo, Lilita_One, Montserrat, Sarabun } from "next/font/google";
 
 import BookingJourneyProvider from "@/components/booking-journey/BookingJourneyProvider";
 import CallAdvisor from "@/components/layout/CallAdvisor";
@@ -10,20 +10,23 @@ import MotionProvider from "@/components/providers/MotionProvider";
 
 import "./globals.css";
 
-/** Body text, buttons, forms — Inter is built for screens and stays crisp at small sizes. */
-const inter = Inter({
+/**
+ * Same fonts as ritzautocare.ae (its Elementor kit, post-11096.css):
+ * body text, buttons and forms in Sarabun (400 / 500 / 600, buttons 600) …
+ */
+const bodyFont = Sarabun({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-body",
 });
 
-/** Headings + hero title — Oswald's tall, condensed letters give the automotive / performance feel. */
-const oswald = Oswald({
+/** … and headings (h1–h5) in Bai Jamjuree (600 / 700). */
+const headingFont = Bai_Jamjuree({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-oswald",
+  variable: "--font-heading",
 });
 
 /** Brand wordmark ("RITZ AUTO CARE LLC") — Lilita One: heavy, rounded-corner sign lettering like the logo artwork. */
@@ -47,7 +50,7 @@ const heroFont = Montserrat({
   variable: "--font-hero",
 });
 
-/** Arabic text — Inter and Oswald have no Arabic letters, so the browser takes them from Cairo. */
+/** Arabic text — Sarabun and Bai Jamjuree have no Arabic letters, so the browser takes them from Cairo. */
 const arabicFont = Cairo({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -70,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${inter.variable} ${oswald.variable} ${heroFont.variable} ${brandFont.variable} ${arabicFont.variable}`}
+      className={`${bodyFont.variable} ${headingFont.variable} ${heroFont.variable} ${brandFont.variable} ${arabicFont.variable}`}
     >
       <head>
         {/* videos (hero, booking journey) come from Cloudinary — open the connection early */}
