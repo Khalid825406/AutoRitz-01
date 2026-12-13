@@ -5,6 +5,7 @@ import { BadgeCheck } from "lucide-react";
 
 import Marquee from "@/components/ui/Marquee";
 import SafeImage from "@/components/ui/SafeImage";
+import OriginSpotlight from "./OriginSpotlight";
 import { brands, type Brand } from "@/data/brands";
 
 import TextReveal from "@/components/motion/TextReveal";
@@ -96,7 +97,7 @@ export default function BrandsSection() {
             <span className="block text-[#0563B4]">Automotive Brand.</span>
           </TextReveal>
           <p className="mx-auto mt-5 max-w-xl text-[14px] leading-relaxed text-slate-600 sm:text-[15px]">
-            From luxury European vehicles to Japanese and American automobiles, our Dubai experts deliver professional care for all leading automotive brands.
+            From German and American cars to British, Italian, Japanese and Korean brands, our Dubai experts deliver professional care for all leading automotive brands.
           </p>
         </motion.div>
       </div>
@@ -119,6 +120,9 @@ export default function BrandsSection() {
           </Marquee>
         ))}
       </motion.div>
+
+      {/* German + American spotlight */}
+      <OriginSpotlight />
     </section>
   );
 }

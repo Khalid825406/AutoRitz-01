@@ -1,47 +1,36 @@
 /**
- * Ritz Auto Care logo: emblem (public/images/logo-emblem.webp) + "RITZ AUTO / CARE LLC" wordmark on two
- * lines in the logo blue, with the optional "PREMIUM CAR PREMIUM CARE" tagline in silver.
+ * Ritz Auto Care logo: the full artwork (gear + shield + car emblem with the chrome "RITZ AUTO / CARE LLC"
+ * wordmark) as one transparent image — public/images/logo-full.webp (900×274, made from
+ * public/images/logo-full-original.png). The artwork reads on white and on charcoal, so `tone` no longer changes
+ * anything; it is kept so existing callers don't need edits.
  */
 export default function BrandLogo({
   size = "md",
-  tone = "light",
-  showTagline = false,
   stackOnPhone = false,
   className = "",
 }: {
-  /** Header use: slightly smaller emblem + name on narrow phones (< 400 px), where the header is tight. */
+  /** Header use: a little smaller on narrow phones (< 400 px), where the header is tight. */
   stackOnPhone?: boolean;
   size?: "sm" | "md" | "lg";
-  /** "light" = on white backgrounds; "dark" = on charcoal (footer, menus). */
+  /** "light" = on white backgrounds; "dark" = on charcoal (footer, menus). The artwork suits both. */
   tone?: "light" | "dark";
-  showTagline?: boolean;
   className?: string;
 }) {
-  const s = {
-    sm: { emblem: "h-11", name: "text-[18px]", tag: "text-[7.5px]" },
-    md: { emblem: "h-12 sm:h-14", name: "text-[19px] sm:text-[24px]", tag: "text-[7.5px] sm:text-[9px]" },
-    lg: { emblem: "h-16", name: "text-[28px]", tag: "text-[10px]" },
+  const h = {
+    sm: "h-10",
+    md: "h-12 sm:h-[58px]",
+    lg: "h-16 sm:h-[72px]",
   }[size];
 
   return (
-    <span className={`notranslate inline-flex items-center gap-2 ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- small, pre-optimised webp */}
-      <img src="/images/logo-emblem.webp" alt="" width={350} height={256} className={`${s.emblem} ${stackOnPhone ? "max-[399px]:h-9 max-[359px]:h-8" : ""} w-auto shrink-0 select-none`} draggable={false} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`brand-wordmark whitespace-nowrap ${s.name} ${stackOnPhone ? "max-[399px]:text-[15px] max-[359px]:text-[14px]" : ""} ${tone === "dark" ? "brand-wordmark-dark text-white" : "text-[#0563B4]"}`}
-        >
-          {/* always two lines, everywhere: "RITZ AUTO" over "CARE LLC" */}
-          RITZ AUTO
-          <br />
-          CARE LLC
-        </span>
-        {showTagline && (
-          <span className={`brand-tagline ${tone === "dark" ? "brand-tagline-dark" : ""} ${stackOnPhone ? "max-sm:hidden" : ""} mt-[0.35em] whitespace-nowrap font-black tracking-[0.06em] ${s.tag}`}>
-            PREMIUM CAR PREMIUM CARE
-          </span>
-        )}
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- small, pre-optimised transparent webp
+    <img
+      src="/images/logo-full.webp"
+      alt="Ritz Auto Care LLC"
+      width={900}
+      height={274}
+      draggable={false}
+      className={`notranslate w-auto shrink-0 select-none ${h} ${stackOnPhone ? "max-[399px]:h-10 max-[359px]:h-9" : ""} ${className}`}
+    />
   );
 }
