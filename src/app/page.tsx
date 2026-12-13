@@ -3,7 +3,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/hero/Hero";
-import StatsStrip from "@/components/sections/stats/StatsStrip";
 import ServicesSection from "@/components/sections/services/ServicesSection";
 import RoadsideSection from "@/components/sections/roadside/RoadsideSection";
 import BenefitsSection from "@/components/sections/benefits/BenefitsSection";
@@ -26,7 +25,6 @@ export default function HomePage() {
     <main>
       <Header onBook={() => book()} />
       <Hero onBook={book} />
-      <StatsStrip />
       <BrandsSection />
       <ServicesSection onBook={book} />
       <RoadsideSection onBook={book} />

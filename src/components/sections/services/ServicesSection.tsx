@@ -62,14 +62,16 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
         <>
           <div aria-hidden className="skeleton-dark absolute inset-0" />
           <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[#07090C]/55" />
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
+          {/* light solid veil — the photo stays clear; the text keeps a soft shadow so it still reads */}
+          {/* phones show no text on the photo (only the icon), so no veil there at all */}
+          <div className="absolute inset-0 bg-[#07090C]/15 max-lg:hidden" />
+          <div className="absolute inset-x-0 bottom-0 p-8 text-white max-lg:p-3 [text-shadow:0_1px_3px_rgba(0,0,0,0.7),0_2px_18px_rgba(0,0,0,0.55)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E1116]/55 max-lg:h-10 max-lg:w-10 max-lg:rounded-xl text-white ring-1 ring-white/25 backdrop-blur-sm">
               <Icon size={22} strokeWidth={1.8} />
             </span>
             {/* title + text are already shown next to the photo on mobile — show them on the card only on desktop */}
             <p className="mt-4 text-[28px] font-bold leading-tight max-lg:hidden">{s.title}</p>
-            <p className="mt-2 max-w-md text-[14px] text-white/80 max-lg:hidden">{s.description}</p>
+            <p className="mt-2 max-w-md text-[14px] font-medium text-white/95 max-lg:hidden">{s.description}</p>
           </div>
         </>
       ),

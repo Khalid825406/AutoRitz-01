@@ -1,24 +1,57 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, motion, type AnimationPlaybackControls } from "motion/react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
 import { ArrowUpRight, Star } from "lucide-react";
 
-import SectionHeading from "@/components/ui/SectionHeading";
+import BackgroundVideo, { type VideoClips } from "@/components/ui/BackgroundVideo";
 import CountUp from "@/components/motion/CountUp";
+import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { REVIEW_SUMMARY, testimonials, type Testimonial } from "@/data/testimonials";
 
-import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Stars({ value, size = 16 }: { value: number; size?: number }) {
+/**
+ * Showroom background loop (10 s), web encodes of public/videos/testomonial.mp4, no audio:
+ * - tablets + desktop: testimonials-desktop.mp4 — 1600×900, ~2.2 MB
+ * - phones: testimonials-mobile.mp4 — 540×960 portrait crop, ~0.9 MB
+ */
+const CLIPS: VideoClips = {
+  wide: { src: "/videos/testimonials-desktop.mp4", poster: "/images/home/testimonials-desktop.webp" },
+  phone: { src: "/videos/testimonials-mobile.mp4", poster: "/images/home/testimonials-mobile.webp" },
+};
+
+/** Real figures only: Google rating + review count (REVIEW_SUMMARY) and the workshop facts from About. */
+const STATS = [
+  { value: REVIEW_SUMMARY.rating.toFixed(1), suffix: "★", label: "Google rating" },
+  { value: String(REVIEW_SUMMARY.count), suffix: "", label: "Google reviews" },
+  { value: "20+", suffix: "", label: "Expert mechanics" },
+  { value: "7", suffix: " days", label: "Open every week" },
+];
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#4B9DE0]" />
+      {children}
+    </span>
+  );
+}
+
+function Stars({ value, size = 15 }: { value: number; size?: number }) {
   return (
     <span className="flex items-center gap-0.5" aria-label={`${value} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => {
-        const fill = Math.max(0, Math.min(1, value - i)); // 0, partial, or 1
+        const fill = Math.max(0, Math.min(1, value - i));
         return (
           <span key={i} className="relative inline-flex" style={{ width: size, height: size }}>
-            <Star size={size} className="absolute inset-0 fill-slate-200 text-slate-200" />
+            <Star size={size} className="absolute inset-0 fill-white/20 text-white/20" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
               <Star size={size} className="fill-amber-400 text-amber-400" />
             </span>
@@ -29,159 +62,191 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
   );
 }
 
-/** Google "G" mark. */
-function GoogleG({ size = 14 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
-      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
-    </svg>
-  );
-}
-
-/** One review — the whole card opens the Google reviews page in a new tab. */
+/** One review: stars + the customer's own words on the left, their photo (or initial) on the right. */
 function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
-  const { url } = REVIEW_SUMMARY;
   return (
     <a
-      href={url}
+      href={REVIEW_SUMMARY.url}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={hidden ? -1 : undefined}
       aria-label={`Read ${t.name}'s review on Google`}
-      className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[box-shadow,border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:p-5"
+      className="group flex h-full gap-4 rounded-2xl border border-white/12 bg-[#0E1116]/75 p-5 backdrop-blur-md transition-colors duration-300 hover:border-[#4B9DE0]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B9DE0] sm:p-6"
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Stars value={t.rating} />
-        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <GoogleG />
-          Google Review
-        </span>
-      </div>
-      {/* long reviews are trimmed to 4 lines — the full text is on Google */}
-      <blockquote dir="ltr" className="mt-3 text-start line-clamp-3 flex-1 text-[13px] leading-relaxed text-slate-700 sm:text-[14px]">
-        &ldquo;{t.text}&rdquo;
-      </blockquote>
-      <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 pt-3">
-        {t.photo ? (
-          // eslint-disable-next-line @next/next/no-img-element -- small avatar, already optimised webp
-          <img src={t.photo} alt="" width={44} height={44} loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#EAF4FC]" />
-        ) : (
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[13px] font-bold text-[#0563B4]">
-            {t.name.charAt(0).toUpperCase()}
+        <blockquote dir="ltr" className="mt-3 line-clamp-5 flex-1 text-start text-[14px] leading-relaxed text-white/85 sm:text-[15px]">
+          &ldquo;{t.text}&rdquo;
+        </blockquote>
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-3">
+          <span className="min-w-0">
+            <span className="block truncate font-display text-[15px] font-semibold text-white">{t.name}</span>
+            <span className="block text-xs text-white/55">Google review</span>
           </span>
-        )}
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[14px] font-semibold text-[#0E1116]">{t.name}</span>
-          <span className="block text-xs text-slate-500">Customer review</span>
-        </span>
-        <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0563B4]">
-          <span className="max-sm:text-[11px]">Read on Google</span>
-          <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
+          <ArrowUpRight
+            size={18}
+            className="shrink-0 text-[#4B9DE0] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </div>
       </div>
+      {t.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- small avatar, already optimised webp
+        <img
+          src={t.photo}
+          alt=""
+          width={108}
+          height={108}
+          loading="lazy"
+          className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-white/15 sm:h-[72px] sm:w-[72px]"
+        />
+      ) : (
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] font-display text-2xl font-bold text-white sm:h-[72px] sm:w-[72px]">
+          {t.name.charAt(0).toUpperCase()}
+        </span>
+      )}
     </a>
   );
 }
 
-const MARQUEE_SECONDS = 70;
+/** Auto-slide speed, px per second. */
+const SPEED = 40;
 
 /**
- * Infinite marquee row, animated with Framer Motion. The list is rendered twice so the loop is seamless.
- * direction "left": cards enter from the right; "right": cards enter from the left. Pauses on hover.
+ * Endless auto-sliding row. The list is rendered twice and the track wraps every copy-width, so the loop is
+ * seamless. "left": cards travel right→left; "right": left→right. Pauses on hover/focus. Visitors who prefer
+ * reduced motion get a still row.
  */
 function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "left" | "right" }) {
-  const track = useRef<HTMLDivElement>(null);
-  const controls = useRef<AnimationPlaybackControls | null>(null);
+  const reduce = useReducedMotion();
+  const copy = useRef<HTMLUListElement>(null);
+  const width = useRef(0);
+  const paused = useRef(false);
+  const offset = useMotionValue(0);
+  // keep the track inside (-copyWidth, 0]
+  const x = useTransform(offset, (v) => {
+    const w = width.current;
+    return w ? ((v % w) - w) % w : 0;
+  });
 
-  // Repeat short lists so one copy is always wider than the widest screen.
+  // repeat short lists so one copy is always wider than the widest screen
   const row = Array.from({ length: Math.max(2, Math.ceil(10 / items.length)) }, () => items).flat();
 
   useEffect(() => {
-    if (!track.current) return;
-    // Track holds two identical copies, so moving by -50% lands exactly on the start of copy #2.
-    const x = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
-    controls.current = animate(track.current, { x }, { duration: MARQUEE_SECONDS, ease: "linear", repeat: Infinity });
-    return () => controls.current?.stop();
-  }, [direction]);
+    const el = copy.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      width.current = el.offsetWidth;
+      offset.set(offset.get() + 0.001); // re-apply the wrap with the new width
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [offset]);
+
+  useAnimationFrame((_, delta) => {
+    if (reduce || paused.current) return;
+    const step = (SPEED * Math.min(delta, 50)) / 1000; // capped: no jump after returning to the tab
+    offset.set(offset.get() + (direction === "left" ? -step : step));
+  });
 
   return (
     <div
       dir="ltr"
       className="flex overflow-hidden"
-      onMouseEnter={() => controls.current?.pause()}
-      onMouseLeave={() => controls.current?.play()}
+      onMouseEnter={() => (paused.current = true)}
+      onMouseLeave={() => (paused.current = false)}
+      onFocus={() => (paused.current = true)}
+      onBlur={() => (paused.current = false)}
     >
-      <div ref={track} className="flex w-max shrink-0">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-stretch gap-4 pr-4">
+      <motion.div style={{ x }} className="flex w-max shrink-0 will-change-transform">
+        {[0, 1].map((c) => (
+          <ul
+            key={c}
+            ref={c === 0 ? copy : undefined}
+            aria-hidden={c === 1}
+            className="flex shrink-0 items-stretch gap-4 pr-4"
+          >
             {row.map((t, i) => (
-              <li key={`${copy}-${i}`} className="w-[270px] shrink-0 sm:w-[340px]">
-                <ReviewCard t={t} hidden={copy === 1} />
+              <li key={`${c}-${i}`} className="w-[300px] shrink-0 sm:w-[400px]">
+                <ReviewCard t={t} hidden={c === 1} />
               </li>
             ))}
           </ul>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }
 
 export default function TestimonialsSection() {
-  const { rating, count, url } = REVIEW_SUMMARY;
-
-  const summary = (
-    <>
-      <Stars value={rating} size={18} />
-      <span className="text-base font-bold text-[#0E1116]">
-        <CountUp value={rating.toFixed(1)} />/5
-      </span>
-      <span className="h-5 w-px bg-slate-200" />
-      <span className="text-sm text-slate-600">Based on <CountUp value={count} /> Google reviews</span>
-    </>
-  );
+  const half = Math.ceil(testimonials.length / 2);
 
   return (
-      <section
-        id="testimonials"
-        className="w-full scroll-mt-32 overflow-hidden bg-[#F2F8FD] section-y"
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-title"
+      className="relative isolate w-full scroll-mt-32 overflow-hidden bg-[#0B0E12] section-y"
+    >
+      <BackgroundVideo clips={CLIPS} lazy className="absolute inset-0 -z-20" />
+      {/* solid veil so white text stays readable over the bright showroom */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[#070A0E]/75" />
+
+      {/* ── Driven by results ─────────────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={REVEAL_VIEWPORT}
+        transition={{ duration: 0.7, ease: EASE }}
+        className="site-container flex flex-col items-center text-center"
       >
+        <Pill>Driven by results</Pill>
+        <h2 className="mt-4 max-w-2xl font-display text-[28px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[46px]">
+          Numbers that reflect our commitment to <span className="text-[#4B9DE0]">quality</span>
+        </h2>
+
+        <dl className="mt-8 grid w-full max-w-4xl grid-cols-2 gap-x-4 gap-y-7 sm:mt-12 sm:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label} className="flex flex-col items-center">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="flex flex-col items-center">
+                <span className="whitespace-nowrap font-display text-[34px] font-bold leading-none text-white tabular-nums sm:text-[44px] lg:text-[52px]">
+                  <CountUp value={s.value} />
+                  {s.suffix}
+                </span>
+                <span aria-hidden className="mt-3 h-[3px] w-10 rounded-full bg-[#4B9DE0] sm:w-14" />
+                <span className="mt-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-white/70 sm:text-[13px]">
+                  {s.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
+
+      {/* ── Words from our members ────────────────────────────── */}
+      <div className="site-container mt-14 sm:mt-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={{ duration: 0.7, ease: EASE }}
-          className="site-container flex flex-col items-center"
         >
-          <SectionHeading
-            eyebrow="Customer testimonials"
-            icon={Star}
-            title="Trusted by Car Owners"
-            highlight="Loved by Customers."
-            description="Discover what our customers say about their experience with Ritz Auto Care and our automotive services."
-          />
-          {url ? (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 flex items-center gap-3 rounded-full border border-slate-200 bg-white px-6 py-3 transition hover:border-[#0563B4]/40"
+          <div>
+            <Pill>What they say</Pill>
+            <h2
+              id="testimonials-title"
+              className="mt-4 font-display text-[26px] font-bold leading-tight tracking-tight text-white sm:text-4xl"
             >
-              {summary}
-            </a>
-          ) : (
-            <div className="mt-8 flex items-center gap-3 rounded-full border border-slate-200 bg-white px-6 py-3 shadow-xs">
-              {summary}
-            </div>
-          )}
+              Words from our <span className="text-[#4B9DE0]">customers</span>
+            </h2>
+          </div>
         </motion.div>
+      </div>
 
-        <div className="mt-10 sm:mt-14 flex flex-col gap-6">
-          <MarqueeRow items={testimonials.slice(0, Math.ceil(testimonials.length / 2))} direction="left" />
-          <MarqueeRow items={testimonials.slice(Math.ceil(testimonials.length / 2))} direction="right" />
-        </div>
-      </section>
+      {/* two rows sliding in opposite directions, full width */}
+      <div aria-label="Customer reviews" className="mt-7 flex flex-col gap-4 sm:mt-9 sm:gap-5">
+        <MarqueeRow items={testimonials.slice(0, half)} direction="left" />
+        <MarqueeRow items={testimonials.slice(half)} direction="right" />
+      </div>
+    </section>
   );
 }
