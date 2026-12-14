@@ -10,22 +10,14 @@ import {
 } from "motion/react";
 import { ArrowUpRight, Star } from "lucide-react";
 
-import BackgroundVideo, { type VideoClips } from "@/components/ui/BackgroundVideo";
+import BackgroundVideo from "@/components/ui/BackgroundVideo";
+import GlassPill from "@/components/ui/GlassPill";
+import { SHOWROOM_CLIPS } from "@/components/ui/showroom-clips";
 import CountUp from "@/components/motion/CountUp";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { REVIEW_SUMMARY, testimonials, type Testimonial } from "@/data/testimonials";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-/**
- * Showroom background loop (10 s), web encodes of public/videos/testomonial.mp4, no audio:
- * - tablets + desktop: testimonials-desktop.mp4 — 1600×900, ~2.2 MB
- * - phones: testimonials-mobile.mp4 — 540×960 portrait crop, ~0.9 MB
- */
-const CLIPS: VideoClips = {
-  wide: { src: "/videos/testimonials-desktop.mp4", poster: "/images/home/testimonials-desktop.webp" },
-  phone: { src: "/videos/testimonials-mobile.mp4", poster: "/images/home/testimonials-mobile.webp" },
-};
 
 /** Real figures only: Google rating + review count (REVIEW_SUMMARY) and the workshop facts from About. */
 const STATS = [
@@ -34,15 +26,6 @@ const STATS = [
   { value: "20+", suffix: "", label: "Expert mechanics" },
   { value: "7", suffix: " days", label: "Open every week" },
 ];
-
-function Pill({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#4B9DE0]" />
-      {children}
-    </span>
-  );
-}
 
 function Stars({ value, size = 15 }: { value: number; size?: number }) {
   return (
@@ -186,7 +169,7 @@ export default function TestimonialsSection() {
       aria-labelledby="testimonials-title"
       className="relative isolate w-full scroll-mt-32 overflow-hidden bg-[#0B0E12] section-y"
     >
-      <BackgroundVideo clips={CLIPS} lazy className="absolute inset-0 -z-20" />
+      <BackgroundVideo clips={SHOWROOM_CLIPS} lazy className="absolute inset-0 -z-20" />
       {/* solid veil so white text stays readable over the bright showroom */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[#070A0E]/75" />
 
@@ -198,7 +181,7 @@ export default function TestimonialsSection() {
         transition={{ duration: 0.7, ease: EASE }}
         className="site-container flex flex-col items-center text-center"
       >
-        <Pill>Driven by results</Pill>
+        <GlassPill>Driven by results</GlassPill>
         <h2 className="mt-4 max-w-2xl font-display text-[28px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[46px]">
           Numbers that reflect our commitment to <span className="text-[#4B9DE0]">quality</span>
         </h2>
@@ -222,7 +205,7 @@ export default function TestimonialsSection() {
         </dl>
       </motion.div>
 
-      {/* ── Words from our members ────────────────────────────── */}
+      {/* ── Words from our customers ──────────────────────────── */}
       <div className="site-container mt-14 sm:mt-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -230,15 +213,13 @@ export default function TestimonialsSection() {
           viewport={REVEAL_VIEWPORT}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <div>
-            <Pill>What they say</Pill>
-            <h2
-              id="testimonials-title"
-              className="mt-4 font-display text-[26px] font-bold leading-tight tracking-tight text-white sm:text-4xl"
-            >
-              Words from our <span className="text-[#4B9DE0]">customers</span>
-            </h2>
-          </div>
+          <GlassPill>What they say</GlassPill>
+          <h2
+            id="testimonials-title"
+            className="mt-4 font-display text-[26px] font-bold leading-tight tracking-tight text-white sm:text-4xl"
+          >
+            Words from our <span className="text-[#4B9DE0]">customers</span>
+          </h2>
         </motion.div>
       </div>
 

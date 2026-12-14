@@ -12,17 +12,19 @@ export function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
-export function Sparkle({ className, delay = 0 }: { className?: string; delay?: number }) {
+/** Soap bubble that pops in after the foam wash. */
+export function Bubble({ className, delay = 0 }: { className?: string; delay?: number }) {
   return (
     <motion.svg
       viewBox="0 0 24 24"
       className={className}
-      initial={{ scale: 0, opacity: 0, rotate: -20 }}
-      animate={{ scale: [0, 1.1, 0.8, 1], opacity: [0, 1, 0.7, 1], rotate: 0 }}
+      initial={{ scale: 0, opacity: 0, y: 6 }}
+      animate={{ scale: [0, 1.1, 0.9, 1], opacity: [0, 1, 0.8, 1], y: 0 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
       aria-hidden
     >
-      <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor" />
+      <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M7.5 9.5a5 5 0 0 1 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </motion.svg>
   );
 }

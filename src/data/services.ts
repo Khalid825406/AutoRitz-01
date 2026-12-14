@@ -7,7 +7,7 @@ import {
   FileText,
   Snowflake,
   ClipboardCheck,
-  Sparkles,
+  SprayCan,
   type LucideIcon,
 } from "lucide-react";
 
@@ -122,6 +122,6 @@ export const services: Service[] = [
     description: "Restore the shine inside and out with professional-grade products.",
     features: ["Paint correction", "Ceramic coating", "Interior deep clean"],
     image: "/images/services/workshop/car-detailing-wash.webp",
-    icon: Sparkles,
+    icon: SprayCan,
   },
 ];

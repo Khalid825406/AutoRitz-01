@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { Award, BadgeCheck, Eye, Gauge, Sparkles } from "lucide-react";
+import { Award, BadgeCheck, Eye, Gauge, ThumbsUp } from "lucide-react";
 
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -37,7 +37,7 @@ export default function WhyChooseSection({
             <SectionHeading
               align="left"
               eyebrow="Why choose us"
-              icon={Sparkles}
+              icon={ThumbsUp}
               title={title}
               highlight={highlight}
             />

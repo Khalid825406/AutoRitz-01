@@ -6,6 +6,7 @@ import CallAdvisor from "@/components/layout/CallAdvisor";
 import GoogleTranslate from "@/components/layout/GoogleTranslate";
 import ScrollManager from "@/components/layout/ScrollManager";
 import ScrollProgress from "@/components/layout/ScrollProgress";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import MotionProvider from "@/components/providers/MotionProvider";
 
 import "./globals.css";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <ScrollProgress />
             <CallAdvisor />
             <ScrollManager />
+            <SmoothScroll />
           </BookingJourneyProvider>
         </MotionProvider>
         <GoogleTranslate />

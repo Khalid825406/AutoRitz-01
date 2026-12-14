@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { BadgeCheck, CalendarDays, MapPin, Phone, Sparkles, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
+import { BadgeCheck, CalendarDays, MapPin, Phone, SprayCan, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
 
 import { CONTACT } from "@/config/site";
 import { REVIEW_SUMMARY } from "@/data/testimonials";
@@ -28,7 +28,7 @@ const FEATURES: { icon: LucideIcon; title: string; text: string }[] = [
     text: "Jump starts, flat tyres, fuel delivery and towing anywhere in Dubai — day or night.",
   },
   {
-    icon: Sparkles,
+    icon: SprayCan,
     title: "Detailing & Body",
     text: "Polishing, ceramic protection, denting and painting to bring back the showroom finish.",
   },

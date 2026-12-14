@@ -5,7 +5,7 @@ import {
   Check,
   Droplets,
   ShieldCheck,
-  Sparkles,
+  Gift,
   Truck,
 } from "lucide-react";
 
@@ -33,7 +33,7 @@ export default function BenefitsSection() {
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT}>
             <SectionHeading
               eyebrow="Exclusive benefits"
-              icon={Sparkles}
+              icon={Gift}
               title="More care."
               highlight="Zero extra cost."
               description="Every booking in Dubai comes with complimentary services designed to make your car maintenance effortless."

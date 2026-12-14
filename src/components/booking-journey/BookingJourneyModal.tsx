@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, Car, Check, Loader2, Phone, RotateCcw, Sparkles, Truck, X } from "lucide-react";
+import { AlertTriangle, Car, Check, Loader2, Phone, RotateCcw, Droplets, Truck, X } from "lucide-react";
 
 import BrandLogo from "@/components/layout/BrandLogo";
 import { SITE_CONTACT } from "@/config/site";
-import { Sparkle } from "./illustrations";
+import { Bubble } from "./illustrations";
 
 /* ------------------------------------------------------------------ */
 /* Timeline (~8 s, unhurried so every clip can be seen)                */
@@ -58,7 +58,7 @@ const COPY: Record<View, { title: string; text: string }> = {
 const STEPS = [
   { icon: Truck, title: "Free Towing", text: "From your location" },
   { icon: Car, title: "Free Pickup", text: "We collect your car" },
-  { icon: Sparkles, title: "Free Service & Wash", text: "Complete care & cleaning" },
+  { icon: Droplets, title: "Free Service & Wash", text: "Complete care & cleaning" },
   { icon: RotateCcw, title: "Free Return", text: "We bring it back" },
 ] as const;
 
@@ -425,14 +425,14 @@ function ServiceChipsOverlay() {
   );
 }
 
-/** Stage 4: sparkles once the foam wash is done. */
+/** Stage 4: soap bubbles once the foam wash is done. */
 function CleanOverlay() {
   return (
     <>
       <VideoShade />
-      <Sparkle className="absolute left-[22%] top-[22%] h-6 w-6 text-white drop-shadow" delay={0.45} />
-      <Sparkle className="absolute left-[58%] top-[14%] h-5 w-5 text-[#cfe6fb] drop-shadow" delay={0.6} />
-      <Sparkle className="absolute left-[78%] top-[40%] h-4 w-4 text-white drop-shadow" delay={0.75} />
+      <Bubble className="absolute left-[22%] top-[22%] h-6 w-6 text-white drop-shadow" delay={0.45} />
+      <Bubble className="absolute left-[58%] top-[14%] h-5 w-5 text-[#cfe6fb] drop-shadow" delay={0.6} />
+      <Bubble className="absolute left-[78%] top-[40%] h-4 w-4 text-white drop-shadow" delay={0.75} />
       <motion.span
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
