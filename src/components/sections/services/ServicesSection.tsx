@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, BadgeCheck, Check, Clock3, ShieldCheck } from "lucide-react";
 
 import { StickyScroll, type StickyScrollItem } from "@/components/ui/sticky-scroll-reveal";
+import MobileServices from "./MobileServices";
 import { services } from "@/data/services";
 
 import TextReveal from "@/components/motion/TextReveal";
@@ -89,7 +90,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.7, ease: EASE }}
-            className="grid gap-8 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
+            className="grid gap-5 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
           >
             <div>
               <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0563B4]">
@@ -99,16 +100,20 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
               <TextReveal className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
                 Everything your car needs, <span className="text-[#0563B4]">under one roof</span>
               </TextReveal>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
                 From routine maintenance to emergency roadside support, our certified technicians keep your vehicle safe, reliable and ready for Dubai&apos;s roads.
               </p>
             </div>
 
             <div className="flex flex-col gap-5 lg:items-end">
-              <ul className="flex flex-wrap gap-x-6 gap-y-3 lg:justify-end">
+              {/* phones: compact chips; desktop: plain icon + label row */}
+              <ul className="flex flex-wrap gap-2 lg:justify-end lg:gap-x-6 lg:gap-y-3">
                 {TRUST.map(({ icon: Icon, label }) => (
-                  <li key={label} className="flex items-center gap-2 text-sm font-medium text-[#0E1116]">
-                    <Icon size={18} className="text-[#0563B4]" />
+                  <li
+                    key={label}
+                    className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1116] max-lg:rounded-full max-lg:border max-lg:border-slate-200 max-lg:bg-white max-lg:px-3 max-lg:py-1.5 lg:gap-2 lg:text-sm"
+                  >
+                    <Icon size={16} className="text-[#0563B4] lg:h-[18px] lg:w-[18px]" />
                     {label}
                   </li>
                 ))}
@@ -116,7 +121,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
               <button
                 type="button"
                 onClick={() => onBook()}
-                className="group inline-flex h-12 w-fit items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group hidden h-12 w-fit lg:inline-flex items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
               >
                 Get a free quote
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -124,8 +129,15 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
             </div>
           </motion.div>
 
-          {/* ============ STICKY SCROLL ============ */}
-          <StickyScroll content={items} className="mt-8 sm:mt-10 lg:mt-14" />
+          {/* ============ PHONES + TABLETS: swipe carousel ============ */}
+          <div className="mt-7 sm:mt-9 lg:hidden">
+            <MobileServices onBook={onBook} />
+          </div>
+
+          {/* ============ DESKTOP: sticky scroll ============ */}
+          <div className="hidden lg:block">
+            <StickyScroll content={items} className="lg:mt-14" />
+          </div>
         </div>
       </section>
   );
