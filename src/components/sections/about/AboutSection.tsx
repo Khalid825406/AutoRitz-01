@@ -100,7 +100,7 @@ interface AboutSectionProps {
 
 export default function AboutSection({
   onBook,
-  image = "/images/home/about-workshop.webp",
+  image = "/images/home/about-rolls-royce.webp",
 }: AboutSectionProps) {
   const reduce = useReducedMotion();
   const router = useRouter();
@@ -143,24 +143,24 @@ export default function AboutSection({
               >
                 <motion.img
                   src={image}
-                  alt="Technicians working inside the Ritz Auto Care workshop"
+                  alt="White Rolls-Royce inside the Ritz Auto Care workshop in Dubai"
                   loading="lazy"
                   decoding="async"
-                  width={1000}
-                  height={563}
+                  width={1086}
+                  height={1448}
                   draggable={false}
                   style={{ y: reduce ? 0 : parallaxY, scale: 1.15 }}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-bottom"
                 />
 
-                <div className="absolute inset-0 bg-[#0E1116]/45" />
+                <div className="absolute inset-0 bg-[#0E1116]/25" />
 
                 {/* caption */}
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <div className="absolute inset-x-0 bottom-0 p-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.75),0_2px_16px_rgba(0,0,0,0.6)] sm:p-8">
                   <h3 className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                     Driven by excellence.
                   </h3>
-                  <p className="mt-2 max-w-[360px] text-[14px] leading-relaxed text-white/80">
+                  <p className="mt-2 max-w-[360px] text-[14px] leading-relaxed text-white/95">
                     Every vehicle that enters our workshop gets the same care we would give our own.
                   </p>
                 </div>

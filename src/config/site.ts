@@ -123,7 +123,7 @@ export const WORKSHOP_CAMERAS = [
     name: "Camera 1",
     area: "Service bays",
     embedUrl: "",
-    poster: "/images/pages/our-work-gallery/work-113.webp",
+    poster: "/images/pages/our-work-gallery/work-142.webp",
   },
   {
     id: "lift",
@@ -144,6 +144,6 @@ export const WORKSHOP_CAMERAS = [
     name: "Camera 4",
     area: "Wash bay",
     embedUrl: "",
-    poster: "/images/pages/our-work-gallery/work-107.webp",
+    poster: "/images/pages/our-work-gallery/work-144.webp",
   },
 ] as const;

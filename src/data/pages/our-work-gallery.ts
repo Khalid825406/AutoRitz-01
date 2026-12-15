@@ -1,5 +1,5 @@
 /**
- * Our Work gallery — real photos from the Ritz Auto Care workshop in Dubai (Audi work-01…38, BMW work-39…81, Porsche work-82…92, more workshop jobs work-93…135, roadside jobs work-136…140:
+ * Our Work gallery — real photos from the Ritz Auto Care workshop in Dubai (Audi work-01…38, BMW work-39…81, Porsche work-82…92, more workshop jobs work-93…135, roadside jobs work-136…140, Rolls-Royce / AC / wash bay work-141…147:
  * service, repair, diagnostics, bodywork and detailing). Files: public/images/pages/our-work-gallery/work-NN.webp, in this order.
  */
 
@@ -147,7 +147,14 @@ const ALTS = [
   "Technician replacing the battery in a VW Tiguan",
   "Fuel delivery to a Range Rover from a jerry can",
   "Technician connecting a start booster to a BMW",
-  "Ritz Auto Care technician bringing fuel to a Range Rover"
+  "Ritz Auto Care technician bringing fuel to a Range Rover",
+  "White Rolls-Royce convertible in the Ritz Auto Care workshop",
+  "Rolls-Royce rear view with technicians at work in the service bays",
+  "AC service machine in front of a red Range Rover Evoque",
+  "Technician hand-washing a red Cadillac SUV in the wash bay",
+  "Technician washing the side of a foam-covered Cadillac SUV",
+  "Cadillac SUV covered in foam during a hand wash",
+  "Technician vacuuming the boot of a white SUV"
 ];
 
 export const GALLERY = ALTS.map((alt, i) => ({

@@ -38,13 +38,13 @@ const WORKS = [
 const G = "/images/pages/our-work-gallery";
 const WORKSHOP_PHOTOS = [
   { src: `${G}/work-106.webp`, label: "Oil change" },
-  { src: `${G}/work-136.webp`, label: "Jump start" },
+  { src: `${G}/work-147.webp`, label: "Interior cleaning" },
   { src: `${G}/work-115.webp`, label: "AC service" },
   { src: `${G}/work-110.webp`, label: "Brake repair" },
   { src: `${G}/work-109.webp`, label: "Electrical check" },
   { src: `${G}/work-130.webp`, label: "Engine repair" },
   { src: `${G}/work-116.webp`, label: "Paint & body" },
-  { src: `${G}/work-107.webp`, label: "Car wash" },
+  { src: `${G}/work-145.webp`, label: "Car wash" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;

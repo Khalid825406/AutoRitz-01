@@ -46,7 +46,7 @@ export default function AboutUsPage() {
               transition={{ duration: 0.9, ease: EASE }}
               className="relative aspect-square w-[78%] overflow-hidden rounded-3xl shadow-[0_30px_60px_-28px_rgba(14,17,22,0.45)]"
             >
-              <RevealImage src={ABOUT.images[0]} alt="Inside the Ritz Auto Care workshop" fill sizes="(min-width: 1024px) 35vw, 75vw" className="object-cover" />
+              <RevealImage src={ABOUT.images[0]} alt="White Rolls-Royce convertible in the Ritz Auto Care workshop" fill sizes="(min-width: 1024px) 35vw, 75vw" className="object-cover" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 50 }}
@@ -55,7 +55,7 @@ export default function AboutUsPage() {
               transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
               className="absolute bottom-[-8%] right-0 aspect-[3/4] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-[0_30px_60px_-24px_rgba(14,17,22,0.5)]"
             >
-              <RevealImage src={ABOUT.images[1]} alt="Ritz Auto Care LLC building in Dubai" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+              <RevealImage src={ABOUT.images[1]} alt="Grey Audi in the Ritz Auto Care workshop" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
             </motion.div>
           </div>
 

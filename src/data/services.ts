@@ -101,7 +101,7 @@ export const services: Service[] = [
     title: "Car AC Services",
     description: "Stay cool in UAE summers with complete AC diagnosis and repair.",
     features: ["Gas refill", "Compressor repair", "Cabin filter change"],
-    image: "/images/services/workshop/car-ac-services-machine.webp",
+    image: "/images/services/workshop/car-ac-services-dato.webp",
     icon: Snowflake,
   },
   {
@@ -121,7 +121,7 @@ export const services: Service[] = [
     title: "Premium Car Detailing",
     description: "Restore the shine inside and out with professional-grade products.",
     features: ["Paint correction", "Ceramic coating", "Interior deep clean"],
-    image: "/images/services/workshop/car-detailing-wash.webp",
+    image: "/images/services/workshop/car-detailing-foam.webp",
     icon: SprayCan,
   },
 ];

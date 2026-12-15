@@ -6,7 +6,7 @@
 const IMG = "/images/pages/about-us";
 
 export const ABOUT = {
-  images: [`${IMG}/intro-1.webp`, `${IMG}/intro-2.webp`] as [string, string],
+  images: [`${IMG}/intro-rolls-royce.webp`, `${IMG}/intro-1.webp`] as [string, string],
   eyebrow: "Who We Are ?",
   heading: "Professional Car Repair & Maintenance Center",
   text: "Ritz Auto Care LLC delivers expert car repair and maintenance using advanced diagnostics and modern equipment. From routine servicing to complex repairs, we focus on quality workmanship and complete customer satisfaction.",
