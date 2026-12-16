@@ -1,7 +1,8 @@
 "use client";
 
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 
+import { WhatsAppGlyph } from "@/components/booking-journey/illustrations";
 import { StickyBanner } from "@/components/ui/sticky-banner";
 import { SITE_CONTACT, waLink } from "@/config/site";
 
@@ -27,7 +28,7 @@ export default function AnnouncementBar() {
             aria-label={`WhatsApp ${whatsappDisplay}`}
             className="inline-flex h-7 w-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#25D366] text-xs font-semibold text-white transition-colors hover:bg-[#1ebe5a] sm:h-8 sm:w-auto sm:px-4 sm:text-[13px]"
           >
-            <MessageCircle size={14} />
+            <WhatsAppGlyph className="h-4 w-4 shrink-0" />
             <span dir="ltr" className="hidden sm:inline">{whatsappDisplay}</span>
           </a>
           <a

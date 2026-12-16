@@ -53,6 +53,20 @@ function ZoomWatcher({ onZoom }: { onZoom: (z: number) => void }) {
   return null;
 }
 
+const guardedMaps = new WeakSet<L.Map>();
+
+/**
+ * MapContainer destroys its map whenever React re-runs its effects (e.g. Fast Refresh in development), but then
+ * keeps using that destroyed map, so adding the tiles crashes ("reading 'appendChild'"). Only let the map be
+ * destroyed once its element has really left the page.
+ */
+function keepMapWhileOnPage(map: L.Map | null) {
+  if (!map || guardedMaps.has(map)) return;
+  guardedMaps.add(map);
+  const destroy = map.remove.bind(map);
+  map.remove = () => (map.getContainer().isConnected ? map : destroy());
+}
+
 export default function AreasMap({ areas, selected, onSelect }: AreasMapProps) {
   const icons = useMemo(() => ({ normal: pinIcon(false), active: pinIcon(true) }), []);
   const [zoom, setZoom] = useState(11);
@@ -67,6 +81,7 @@ export default function AreasMap({ areas, selected, onSelect }: AreasMapProps) {
   return (
     <div className="relative h-full w-full">
     <MapContainer
+      ref={keepMapWhileOnPage}
       center={DUBAI_CENTER}
       zoom={11}
       minZoom={9}

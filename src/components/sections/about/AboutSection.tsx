@@ -30,6 +30,7 @@ import { CONTACT } from "@/config/site";
 
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+import { REVIEW_SUMMARY } from "@/data/testimonials";
 /* ---------------------------------------------------------
    DATA
 --------------------------------------------------------- */
@@ -46,7 +47,7 @@ const CHECKS = [
 /** Quick numbers under the intro (phones show them as a 3-column strip). */
 const STATS = [
   { icon: Users, value: "20+", label: "Expert mechanics" },
-  { icon: Star, value: "4.5★", label: "Google rating" },
+  { icon: Star, value: `${REVIEW_SUMMARY.rating.toFixed(1)}★`, label: "Google rating" },
   { icon: CalendarDays, value: "7 days", label: "Open every week" },
 ];
 

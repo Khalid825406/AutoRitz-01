@@ -8,6 +8,7 @@ import { roadsideServices } from "@/data/roadside";
 
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+import MobileRoadside from "./MobileRoadside";
 
 interface RoadsideSectionProps {
   onBook: (service?: string) => void;
@@ -54,20 +55,25 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
           </motion.div>
           <motion.span
             variants={fadeUp}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0E1116]"
+            className="hidden w-fit items-center gap-2 rounded-full border border-slate-200 sm:inline-flex bg-white px-4 py-2 text-xs font-semibold text-[#0E1116]"
           >
             <span className="h-2 w-2 rounded-full bg-[#0563B4]" />
             {String(roadsideServices.length).padStart(2, "0")} Assistance Categories
           </motion.span>
         </motion.div>
 
-        {/* ================= CARDS ================= */}
+        {/* ================= PHONES + TABLETS: swipe cards ================= */}
+        <div className="mt-6 sm:mt-9 lg:hidden">
+          <MobileRoadside onBook={onBook} />
+        </div>
+
+        {/* ================= DESKTOP: card grid ================= */}
         <motion.ul
           variants={stagger}
           initial="hidden"
           whileInView="show"
           viewport={REVEAL_VIEWPORT}
-          className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-2"
+          className="mt-10 hidden grid-cols-2 gap-6 lg:grid"
         >
           {roadsideServices.map((s) => {
             const Icon = s.icon;

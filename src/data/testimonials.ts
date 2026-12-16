@@ -3,7 +3,7 @@ import { CUSTOMER_REVIEWS } from "./pages/customer-reviews";
 
 /** Google rating summary — keep in sync with your Google Business profile. */
 export const REVIEW_SUMMARY = {
-  rating: 4.5,
+  rating: 4.8,
   count: 121,
   /**
    * Where the review cards and the rating pill link to: the workshop's Google Maps / Business page

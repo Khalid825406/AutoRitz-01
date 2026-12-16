@@ -10,7 +10,7 @@ export interface BrandOrigin {
 
 export const BRAND_ORIGINS: BrandOrigin[] = [
   {
-    country: "Germany",
+    country: "German",
     city: { name: "Stuttgart", lat: 48.7758, lng: 9.1829 },
     brands: ["Mercedes", "BMW", "Audi", "Porsche", "Volkswagen", "Maybach"],
   },

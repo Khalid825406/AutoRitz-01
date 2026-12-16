@@ -117,11 +117,11 @@ export default function Hero({ onBook }: HeroProps) {
               </button>
               <a
                 href={`tel:${CONTACT.phone}`}
-                aria-label={`Call ${CONTACT.phone}`}
+                aria-label={`Toll free: call ${CONTACT.phone}`}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/50 bg-black/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
               >
                 <Phone size={16} />
-                Call now
+                Toll free
               </a>
             </div>
 

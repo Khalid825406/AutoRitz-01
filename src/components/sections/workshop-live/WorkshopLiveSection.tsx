@@ -189,13 +189,13 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                   <span className="relative inline-flex items-center gap-2">
                     {m === "live" ? (
                       <span className="relative flex h-2 w-2">
-                        <span className="live-ping absolute inset-0 rounded-full bg-white" />
-                        <span className="live-blink relative h-2 w-2 rounded-full bg-white" />
+                        <span className={`live-ping absolute inset-0 rounded-full ${on ? "bg-white" : "bg-[#FF3B30]"}`} />
+                        <span className={`live-blink relative h-2 w-2 rounded-full ${on ? "bg-white" : "bg-[#FF3B30]"}`} />
                       </span>
                     ) : (
                       <Eye size={14} />
                     )}
-                    {m === "live" ? "Live" : "Preview"}
+                    {m === "live" ? <span className={on ? "" : "text-[#FF6B66]"}>Live</span> : "Preview"}
                     {m === "live" && (
                       <span className={`text-[11px] font-medium ${on ? "text-white/85" : "text-white/45"}`}>
                         {LIVE_COUNT}/{WORKSHOP_CAMERAS.length}

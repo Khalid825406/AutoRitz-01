@@ -12,6 +12,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 
 import BackgroundVideo from "@/components/ui/BackgroundVideo";
 import GlassPill from "@/components/ui/GlassPill";
+import GoogleLogo from "@/components/ui/GoogleLogo";
 import { SHOWROOM_CLIPS } from "@/components/ui/showroom-clips";
 import CountUp from "@/components/motion/CountUp";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
@@ -29,14 +30,14 @@ const STATS = [
 
 function Stars({ value, size = 15 }: { value: number; size?: number }) {
   return (
-    <span className="flex items-center gap-0.5" aria-label={`${value} out of 5 stars`}>
+    <span className="flex items-center gap-0.5" role="img" aria-label={`${value} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => {
         const fill = Math.max(0, Math.min(1, value - i));
         return (
           <span key={i} className="relative inline-flex" style={{ width: size, height: size }}>
-            <Star size={size} className="absolute inset-0 fill-white/20 text-white/20" />
+            <Star size={size} className="absolute inset-0 fill-[#4A535E] text-[#4A535E]" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star size={size} className="fill-amber-400 text-amber-400" />
+              <Star size={size} className="fill-[#FBBC04] text-[#FBBC04]" />
             </span>
           </span>
         );
@@ -45,7 +46,15 @@ function Stars({ value, size = 15 }: { value: number; size?: number }) {
   );
 }
 
-/** One review: stars + the customer's own words on the left, their photo (or initial) on the right. */
+/** Letter avatars for customers without a photo, in the solid colours Google uses. */
+const AVATAR_COLORS = ["#1A73E8", "#188038", "#D93025", "#8E24AA", "#00796B", "#C2185B"];
+const avatarColor = (name: string) =>
+  AVATAR_COLORS[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % AVATAR_COLORS.length];
+
+/**
+ * One review, laid out like a review on Google (dark card, to match the section): avatar + name, Google logo, stars, the customer's own words.
+ * Only what we really have is shown — no invented dates, "Local Guide" badges or like counts.
+ */
 function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
   return (
     <a
@@ -53,40 +62,46 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={hidden ? -1 : undefined}
-      aria-label={`Read ${t.name}'s review on Google`}
-      className="group flex h-full gap-4 rounded-2xl border border-white/12 bg-[#0E1116]/75 p-5 backdrop-blur-md transition-colors duration-300 hover:border-[#4B9DE0]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B9DE0] sm:p-6"
+      aria-label={`${t.name}'s review — see our reviews on Google`}
+      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#161D26] transition-colors duration-300 hover:border-white/25 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B9DE0] sm:p-5"
     >
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Stars value={t.rating} />
-        <blockquote dir="ltr" className="mt-3 line-clamp-5 flex-1 text-start text-[14px] leading-relaxed text-white/85 sm:text-[15px]">
-          &ldquo;{t.text}&rdquo;
-        </blockquote>
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-3">
-          <span className="min-w-0">
-            <span className="block truncate font-display text-[15px] font-semibold text-white">{t.name}</span>
-            <span className="block text-xs text-white/55">Google review</span>
-          </span>
-          <ArrowUpRight
-            size={18}
-            className="shrink-0 text-[#4B9DE0] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      <span className="flex items-center gap-3">
+        {t.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small avatar, already optimised webp
+          <img
+            src={t.photo}
+            alt=""
+            width={108}
+            height={108}
+            loading="lazy"
+            className="h-10 w-10 shrink-0 rounded-full object-cover sm:h-11 sm:w-11"
           />
-        </div>
-      </div>
-      {t.photo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- small avatar, already optimised webp
-        <img
-          src={t.photo}
-          alt=""
-          width={108}
-          height={108}
-          loading="lazy"
-          className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-white/15 sm:h-[72px] sm:w-[72px]"
-        />
-      ) : (
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] font-display text-2xl font-bold text-white sm:h-[72px] sm:w-[72px]">
-          {t.name.charAt(0).toUpperCase()}
+        ) : (
+          <span
+            aria-hidden
+            style={{ backgroundColor: avatarColor(t.name) }}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg font-medium text-white sm:h-11 sm:w-11"
+          >
+            {t.name.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-semibold leading-tight text-[#F1F3F4]">{t.name}</span>
+          <span className="mt-0.5 block text-[12px] text-[#9AA5B1]">Google review</span>
         </span>
-      )}
+        <GoogleLogo size={24} className="shrink-0" />
+      </span>
+
+      <span className="mt-3 block">
+        <Stars value={t.rating} size={17} />
+      </span>
+      <blockquote dir="ltr" className="mt-2 line-clamp-4 text-start text-[14px] leading-relaxed text-[#D3D9DF]">
+        {t.text}
+      </blockquote>
+      <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[13px] font-semibold text-[#6DB3EC] group-hover:underline">
+        Read on Google
+        <ArrowUpRight size={15} />
+      </span>
     </a>
   );
 }
