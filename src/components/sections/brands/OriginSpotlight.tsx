@@ -28,27 +28,40 @@ interface Car {
  * so in the slider they all show at the Audi's size and stand on the same line; taller cars just reach higher.
  */
 const GERMAN_CARS: Car[] = [
-  { brand: "Mercedes", model: "Mercedes-Benz S-Class", src: "mercedes-s-class-v2", h: 474 },
-  { brand: "BMW", model: "BMW 7 Series", src: "bmw-7-series-v2", h: 474 },
-  { brand: "Audi", model: "Audi A8", src: "audi-a8-v2", h: 462 },
-  { brand: "Porsche", model: "Porsche 911", src: "porsche-911-v2", h: 456 },
-  // from "Glossy Black Volkswagen Sedan Cutout.png"
-  { brand: "Volkswagen", model: "Volkswagen Passat", src: "volkswagen-sedan-v4", h: 532 },
-  // from "Luxury Black Maybach Sedan Cutout.png"
-  { brand: "Maybach", model: "Mercedes-Maybach S-Class", src: "maybach-sedan-v3", h: 530 },
+  // from "Glossy Black Mercedes CLA Render.png"
+  { brand: "Mercedes", model: "Mercedes-Benz CLA", src: "mercedes-cla-v3", h: 554 },
+  // from "Glossy Black BMW X5 Cutout.png"
+  { brand: "BMW", model: "BMW X5", src: "bmw-x5-v3", h: 568 },
+  // from "Glossy Black Audi SUV Cutout.png"
+  { brand: "Audi", model: "Audi Q8", src: "audi-q8-v3", h: 548 },
+  // from "Glossy Black 911-Style Sports Car.png"
+  { brand: "Porsche", model: "Porsche 911", src: "porsche-911-v3", h: 508 },
+  // from "Volkswagen Taigun on Black.png"
+  { brand: "Volkswagen", model: "Volkswagen Taigun", src: "volkswagen-taigun-v5", h: 584 },
+  // from "Luxury Maybach Sedan in Black Studio.png"
+  { brand: "Maybach", model: "Mercedes-Maybach S-Class", src: "maybach-sedan-v4", h: 514 },
 ].map((c) => ({ ...c, src: `/images/brands/german-cars/${c.src}.webp` }));
 
 /** Same treatment for the American cut-outs (from public/americian/), in public/images/brands/american-cars/. */
 const AMERICAN_CARS: Car[] = [
-  { brand: "Cadillac", model: "Cadillac CT6", src: "cadillac-ct6", h: 498 },
-  { brand: "Chevrolet", model: "Chevrolet Malibu", src: "chevrolet-malibu", h: 490 },
-  { brand: "Ford", model: "Ford Mustang GT", src: "ford-mustang-gt", h: 500 },
-  { brand: "GMC", model: "GMC Yukon Denali", src: "gmc-yukon-denali", h: 548 },
-  { brand: "Jeep", model: "Jeep Wrangler Rubicon", src: "jeep-wrangler-rubicon", h: 562 },
-  { brand: "Dodge", model: "Dodge Charger SRT", src: "dodge-charger-srt", h: 486 },
-  { brand: "Chrysler", model: "Chrysler 300", src: "chrysler-300", h: 504 },
-  { brand: "Lincoln", model: "Lincoln Navigator", src: "lincoln-navigator", h: 558 },
-  { brand: "Hummer", model: "GMC Hummer EV", src: "hummer-ev", h: 548 },
+  // from "Black Cadillac SUV Studio Showcase.png"
+  { brand: "Cadillac", model: "Cadillac Vistiq", src: "cadillac-suv-v2", h: 556 },
+  // from "Glossy Black Z71 Silverado Front View.png"
+  { brand: "Chevrolet", model: "Chevrolet Silverado Z71", src: "chevrolet-silverado-z71-v2", h: 606 },
+  // from "Glossy Black Ford Everest Studio Showcase.png"
+  { brand: "Ford", model: "Ford Everest", src: "ford-everest-v2", h: 648 },
+  // from "GMC Hummer EV in Glossy Black.png"
+  { brand: "GMC", model: "GMC Hummer EV Pickup", src: "gmc-hummer-ev-pickup-v2", h: 568 },
+  // from "Glossy Black Grand Cherokee 3_4 View.png"
+  { brand: "Jeep", model: "Jeep Grand Cherokee", src: "jeep-grand-cherokee-v2", h: 654 },
+  // from "Glossy Black Dodge Charger Studio Shot.png"
+  { brand: "Dodge", model: "Dodge Charger", src: "dodge-charger-v2", h: 530 },
+  // from "Glossy Black Chrysler Pacifica Cutout.png"
+  { brand: "Chrysler", model: "Chrysler Pacifica", src: "chrysler-pacifica-v2", h: 676 },
+  // from "Black Lincoln Aviator SUV.png"
+  { brand: "Lincoln", model: "Lincoln Aviator", src: "lincoln-aviator-v2", h: 684 },
+  // from "Glossy Black GMC Hummer EV Truck.png"
+  { brand: "Hummer", model: "GMC Hummer EV", src: "hummer-ev-truck-v2", h: 560 },
   { brand: "Mercury", model: "Mercury Grand Marquis", src: "mercury-grand-marquis", h: 500 },
 ].map((c) => ({ ...c, src: `/images/brands/american-cars/${c.src}.webp` }));
 
