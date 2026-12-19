@@ -6,7 +6,7 @@ import { ArrowRight, BadgeCheck, Check, Clock3, ShieldCheck } from "lucide-react
 
 import { StickyScroll, type StickyScrollItem } from "@/components/ui/sticky-scroll-reveal";
 import MobileServices from "./MobileServices";
-import PinnedServices from "./PinnedServices";
+import StackedServices from "./StackedServices";
 import { services } from "@/data/services";
 
 import TextReveal from "@/components/motion/TextReveal";
@@ -130,13 +130,13 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
             </div>
           </motion.div>
 
-          {/* ============ PHONES: pinned card driven by the scroll (same condition as PINNED in PinnedServices) ============ */}
-          <div className="mt-7 hidden max-sm:[@media(min-device-height:780px)_and_(prefers-reduced-motion:no-preference)]:block">
-            <PinnedServices onBook={onBook} />
+          {/* ============ PHONES: cards that stack while scrolling ============ */}
+          <div className="mt-7 sm:hidden">
+            <StackedServices onBook={onBook} />
           </div>
 
-          {/* ============ TABLETS, small phones, reduced motion: swipe carousel ============ */}
-          <div className="mt-7 sm:mt-9 max-sm:[@media(min-device-height:780px)_and_(prefers-reduced-motion:no-preference)]:hidden lg:hidden">
+          {/* ============ TABLETS: swipe carousel ============ */}
+          <div className="mt-9 hidden sm:block lg:hidden">
             <MobileServices onBook={onBook} />
           </div>
 
