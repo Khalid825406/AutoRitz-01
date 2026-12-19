@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AnimatePresence,
   motion,
@@ -12,10 +14,13 @@ import {
   ArrowRight,
   BadgeCheck,
   CalendarDays,
+  Car,
   Check,
+  House,
   MapPin,
   Phone,
   Search,
+  Wrench,
   X,
 } from "lucide-react";
 import { CONTACT } from "@/config/site";
@@ -28,6 +33,10 @@ import { GlobeSkeleton, MapSkeleton } from "./AreaSkeletons";
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import CountUp from "@/components/motion/CountUp";
+import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
+
+gsap.registerPlugin(ScrollTrigger);
+
 // Browser-only widgets (Leaflet needs window; the globe needs WebGL).
 const AreasMap = dynamic(() => import("./AreasMap"), {
   ssr: false,
@@ -68,7 +77,58 @@ interface ServiceAreasProps {
   onBook?: (service?: string) => void;
 }
 
+/**
+ * Service areas: search, map and area list. Tied to the scroll with GSAP (scrolling back plays it backwards):
+ * a car drives the route from workshop to home under the search panel, the numbers and filters move in, the
+ * globe slides in and the map opens like a radar circle. Only the map's frame is animated, never the map.
+ */
 export default function ServiceAreas({ onBook }: ServiceAreasProps) {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const panel = q("[data-panel]")[0];
+      gsap
+        .timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: panel, start: "top 70%", end: "bottom 62%", scrub: 0.5 } })
+        .fromTo(q("[data-route-fill]"), { scaleX: 0 }, { scaleX: 1 }, 0)
+        .fromTo(q("[data-route-car]"), { left: "0%" }, { left: "100%" }, 0)
+        .fromTo(q("[data-route-home]"), { scale: 0.6, opacity: 0.4 }, { scale: 1.15, opacity: 1, duration: 0.15, ease: "back.out(3)" }, 0.9);
+
+      const stats = q("[data-stats]")[0];
+      gsap
+        .timeline({ scrollTrigger: { trigger: stats, start: "top 98%", end: "top 66%", scrub: 0.4 } })
+        .fromTo(q("[data-stats-card]"), { y: 70, scale: 0.82, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power1.out" }, 0)
+        .fromTo(q("[data-stat-icon]"), { rotation: -180, scale: 0 }, { rotation: 0, scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(1.7)" }, 0.3);
+
+      const filters = q("[data-filters]")[0];
+      gsap.fromTo(
+        q("[data-filters] > *"),
+        { x: (i) => (i ? 70 : -70), opacity: 0 },
+        { x: 0, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: filters, start: "top 98%", end: "top 74%", scrub: 0.4 } },
+      );
+
+      const maps = q("[data-maps]")[0];
+      gsap
+        .timeline({ scrollTrigger: { trigger: maps, start: "top 94%", end: "top 40%", scrub: 0.5 } })
+        .fromTo(q("[data-globe]"), { x: -110, opacity: 0.1 }, { x: 0, opacity: 1, duration: 0.6, ease: "power1.out" }, 0);
+      const map = q("#areas-map")[0];
+      gsap.fromTo(
+        map,
+        { clipPath: "circle(14% at 50% 45%)" },
+        { clipPath: "circle(95% at 50% 45%)", ease: "power1.in", scrollTrigger: { trigger: map, start: "top 88%", end: "top 30%", scrub: 0.5 } },
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useScrollRefresh(root);
+
   const mapBox = useRef<HTMLDivElement>(null);
   const mapNear = useInView(mapBox, { margin: "800px", once: true });
   const [query, setQuery] = useState("");
@@ -110,12 +170,13 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
 
   return (
       <section
+        ref={root}
         id="areas"
-        className="w-full scroll-mt-32 bg-white section-y"
+        className="w-full overflow-x-clip scroll-mt-32 bg-white section-y"
       >
         <div className="site-container">
           {/* ================= HERO PANEL ================= */}
-          <div className="relative overflow-hidden rounded-3xl bg-[#0E1116] px-6 pb-24 pt-12 sm:px-12 sm:pt-14 lg:px-16 lg:pb-28 lg:pt-16">
+          <div data-panel className="relative overflow-hidden rounded-3xl bg-[#0E1116] px-6 pb-24 pt-12 sm:px-12 sm:pt-14 lg:px-16 lg:pb-28 lg:pt-16">
             {/* subtle dotted "map" texture */}
             <div
               aria-hidden="true"
@@ -241,35 +302,46 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                 </AnimatePresence>
               </motion.div>
             </motion.div>
+
+            {/* route from the workshop to the customer, in the free strip above the numbers */}
+            <div aria-hidden dir="ltr" className="absolute inset-x-6 bottom-[4.25rem] flex items-center gap-2 text-white sm:inset-x-12 lg:inset-x-16 lg:bottom-[4.75rem]">
+              <Wrench size={15} className="shrink-0 text-white/70" />
+              <div className="relative h-0 flex-1 border-t-2 border-dashed border-white/25">
+                <span data-route-fill className="absolute inset-x-0 -top-[2px] h-[2px] origin-left bg-[#4B9DE0]" />
+                <span data-route-car className="absolute -top-[13px] left-full -ml-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#0563B4]">
+                  <Car size={14} />
+                </span>
+              </div>
+              <House data-route-home size={17} className="ml-2 shrink-0" />
+            </div>
           </div>
 
           {/* ================= STATS STRIP (overlaps panel) ================= */}
-          <motion.ul
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={REVEAL_VIEWPORT}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="relative z-10 mx-3 -mt-12 grid grid-cols-3 divide-x divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.12)] sm:mx-10 lg:mx-20"
-          >
-            {stats.map(({ icon: Icon, value, label }) => (
-              <li key={label} className="flex flex-col items-center gap-2 px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:py-5 sm:text-start">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white sm:h-12 sm:w-12">
-                  <Icon size={19} />
-                </span>
-                <span className="leading-tight">
-                  <span className="block font-display text-[20px] font-bold tracking-tight text-[#0E1116] sm:text-2xl">
-                    <CountUp value={value} />
+          <div data-stats className="relative z-10 mx-3 -mt-12 sm:mx-10 lg:mx-20">
+            <ul
+              data-stats-card
+              className="grid grid-cols-3 divide-x divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(14,17,22,0.12)]"
+            >
+              {stats.map(({ icon: Icon, value, label }) => (
+                <li key={label} className="flex flex-col items-center gap-2 px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:py-5 sm:text-start">
+                  <span data-stat-icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white sm:h-12 sm:w-12">
+                    <Icon size={19} />
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-tight text-slate-500 sm:text-[14px] sm:text-slate-600">
-                    {label}
+                  <span className="leading-tight">
+                    <span className="block font-display text-[20px] font-bold tracking-tight text-[#0E1116] sm:text-2xl">
+                      <CountUp value={value} />
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-tight text-slate-500 sm:text-[14px] sm:text-slate-600">
+                      {label}
+                    </span>
                   </span>
-                </span>
-              </li>
-            ))}
-          </motion.ul>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* ================= REGION TABS ================= */}
-          <div className="mt-10 sm:mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div data-filters className="mt-10 sm:mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div
               role="group"
               aria-label="Filter areas by region"
@@ -329,15 +401,12 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
           </div>
 
           {/* ================= GLOBE + MAP ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={REVEAL_VIEWPORT}
-            transition={{ duration: 0.7, ease: EASE }}
+          <div
+            data-maps
             className={`mt-6 grid gap-6 ${globeOk ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : ""}`}
           >
             {globeOk && (
-              <div className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-[#0E1116] p-6">
+              <div data-globe className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-[#0E1116] p-6">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
@@ -372,7 +441,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                     </p>
                     <a
                       href={`tel:${PHONE}`}
-                      className={`mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0E1116] ${focusRing}`}
+                      className={`mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] ${focusRing}`}
                     >
                       <Phone size={16} />
                       Call <span dir="ltr">{PHONE}</span>
@@ -380,7 +449,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                   </div>
               )}
             </div>
-          </motion.div>
+          </div>
 
           {/* ================= AREAS BY REGION (click = zoom map) ================= */}
           <AreaDirectory
@@ -420,7 +489,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                     <button
                       type="button"
                       onClick={() => onBook?.(`Service in ${selected}`)}
-                      className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0E1116] sm:flex-none ${focusRing}`}
+                      className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] sm:flex-none ${focusRing}`}
                     >
                       Book now
                       <ArrowRight size={16} />

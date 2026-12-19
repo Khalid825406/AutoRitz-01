@@ -6,6 +6,7 @@ import { ArrowRight, BadgeCheck, Check, Clock3, ShieldCheck } from "lucide-react
 
 import { StickyScroll, type StickyScrollItem } from "@/components/ui/sticky-scroll-reveal";
 import MobileServices from "./MobileServices";
+import PinnedServices from "./PinnedServices";
 import { services } from "@/data/services";
 
 import TextReveal from "@/components/motion/TextReveal";
@@ -52,7 +53,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
           <button
             type="button"
             onClick={() => onBook(s.title)}
-            className="group mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#0E1116] px-5 text-sm lg:mt-7 lg:h-11 lg:px-6 font-semibold text-white transition-colors hover:bg-[#0563B4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+            className="group mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#0563B4] px-5 text-sm lg:mt-7 lg:h-11 lg:px-6 font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
           >
             Book this service
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -66,7 +67,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
           {/* light solid veil — the photo stays clear; the text keeps a soft shadow so it still reads */}
           {/* phones show no text on the photo (only the icon), so no veil there at all */}
           <div className="absolute inset-0 bg-[#07090C]/15 max-lg:hidden" />
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white max-lg:p-3 [text-shadow:0_1px_3px_rgba(0,0,0,0.7),0_2px_18px_rgba(0,0,0,0.55)]">
+          <div data-caption className="absolute inset-x-0 bottom-0 p-8 text-white max-lg:p-3 [text-shadow:0_1px_3px_rgba(0,0,0,0.7),0_2px_18px_rgba(0,0,0,0.55)]">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E1116]/55 max-lg:h-10 max-lg:w-10 max-lg:rounded-xl text-white ring-1 ring-white/25 backdrop-blur-sm">
               <Icon size={22} strokeWidth={1.8} />
             </span>
@@ -121,7 +122,7 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
               <button
                 type="button"
                 onClick={() => onBook()}
-                className="group hidden h-12 w-fit lg:inline-flex items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group hidden h-12 w-fit lg:inline-flex items-center gap-2.5 rounded-full bg-[#0563B4] px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
               >
                 Get a free quote
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -129,8 +130,13 @@ export default function ServicesSection({ onBook }: ServicesSectionProps) {
             </div>
           </motion.div>
 
-          {/* ============ PHONES + TABLETS: swipe carousel ============ */}
-          <div className="mt-7 sm:mt-9 lg:hidden">
+          {/* ============ PHONES: pinned card driven by the scroll (same condition as PINNED in PinnedServices) ============ */}
+          <div className="mt-7 hidden max-sm:[@media(min-device-height:780px)_and_(prefers-reduced-motion:no-preference)]:block">
+            <PinnedServices onBook={onBook} />
+          </div>
+
+          {/* ============ TABLETS, small phones, reduced motion: swipe carousel ============ */}
+          <div className="mt-7 sm:mt-9 max-sm:[@media(min-device-height:780px)_and_(prefers-reduced-motion:no-preference)]:hidden lg:hidden">
             <MobileServices onBook={onBook} />
           </div>
 

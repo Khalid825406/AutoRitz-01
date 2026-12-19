@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 
@@ -11,7 +12,7 @@ import { BRAND_MENU, type BrandMenuGroup } from "@/data/pages/brand-menu";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** How long each car stays in the slider. */
-const SLIDE_MS = 3500;
+const SLIDE_MS = 4200;
 
 interface Car {
   /** Brand name exactly as in BRAND_ORIGINS, so the matching logo lights up. */
@@ -88,9 +89,20 @@ const SPOTLIGHT: Spotlight[] = [
   },
 ].map((s) => ({ ...s, group: BRAND_MENU.find((g) => g.nationality === s.nationality)! }));
 
+/** Speed lines behind an arriving car: height on the stage, length and start time. */
+const SPEED_LINES = [
+  { top: "40%", width: "34%", at: 0.2 },
+  { top: "52%", width: "22%", at: 0.32 },
+  { top: "62%", width: "42%", at: 0.26 },
+  { top: "71%", width: "28%", at: 0.4 },
+];
+
 /**
- * Car slider: one cut-out at a time on a light studio backdrop, sliding in from the left every few seconds
- * while on screen. Pointing at a logo shows that brand's car (and holds it).
+ * Car slider on a light studio stage, animated with GSAP. On every change the old car drives off to the right
+ * and the next one drives in from the left: speed lines, a small nose-dive as it brakes, a ring on the
+ * turntable where it stops, the brand name rising letter by letter, then a light passing over the bodywork.
+ * With a mouse, car and brand name shift slightly against each other for depth.
+ * Visitors who prefer reduced motion just see the next car.
  */
 function CarSlider({
   cars,
@@ -105,53 +117,179 @@ function CarSlider({
   count: number;
   onPick: (i: number) => void;
 }) {
+  const reduce = useReducedMotion();
+  const stage = useRef<HTMLDivElement>(null);
+  const shown = useRef(index);
+
+  // remember which car is leaving
+  const [slide, setSlide] = useState<{ cur: number; prev: number | null }>({ cur: index, prev: null });
+  if (slide.cur !== index) setSlide({ cur: index, prev: slide.cur });
+
   const car = cars[index];
+  // leaving car, current car, and the next one so its photo is ready before it drives in
+  const layers = [...new Set([slide.prev ?? index, index, (index + 1) % cars.length])];
+
+  useLayoutEffect(() => {
+    const root = stage.current;
+    if (!root) return;
+    const q = gsap.utils.selector(root);
+    const layer = (i: number) => q(`[data-car="${i}"]`);
+    const from = shown.current;
+    shown.current = index;
+
+    const current = layer(index);
+    const body = q(`[data-car="${index}"] [data-body]`);
+    const others = q("[data-car]").filter((el) => el !== current[0]);
+
+    if (from === index || reduce) {
+      gsap.set(others, { opacity: 0 });
+      gsap.set(current, { xPercent: 0, opacity: 1 });
+      gsap.set(body, { rotation: 0 });
+      gsap.set(q("[data-letter]"), { yPercent: 0, opacity: 1 });
+      return;
+    }
+
+    gsap.set(q("[data-ring]"), { opacity: 0 }); // hidden until the car stops
+    const leaving = layer(from);
+    gsap.set(others.filter((el) => el !== leaving[0]), { opacity: 0 });
+
+    const tl = gsap.timeline();
+    // old car pulls away to the right
+    tl.set(leaving, { opacity: 1 }, 0)
+      .to(leaving, { xPercent: 130, duration: 0.6, ease: "power2.in" }, 0)
+      .set(leaving, { opacity: 0 }, 0.6);
+
+    // new car drives in from the left, dips its nose while braking and settles on its suspension
+    tl.fromTo(current, { xPercent: -130, opacity: 1 }, { xPercent: 0, duration: 1.05, ease: "power3.out" }, 0.25)
+      .fromTo(body, { rotation: -0.8 }, { rotation: 0.9, duration: 0.6, ease: "power1.inOut" }, 0.3)
+      .to(body, { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 0.9);
+
+    q("[data-line]").forEach((line, i) => {
+      tl.fromTo(
+        line,
+        { x: () => -line.offsetWidth, opacity: 1 },
+        { x: () => root.offsetWidth, duration: 0.6, ease: "power1.in" },
+        SPEED_LINES[i].at,
+      );
+    });
+
+    tl.fromTo(
+      q("[data-letter]"),
+      { yPercent: 70, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.035 },
+      0.3,
+    );
+
+    tl.fromTo(q("[data-ring]"), { scale: 0.7, opacity: 0.7 }, { scale: 1.18, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 0.85);
+
+    // light over the bodywork, cut to the car's outline with the photo that is already loaded
+    const photo = current[0]?.querySelector("img")?.currentSrc;
+    if (photo) {
+      const mask = `url("${photo}")`;
+      gsap.set(q(`[data-car="${index}"] [data-glare]`), { maskImage: mask, webkitMaskImage: mask });
+      tl.fromTo(
+        q(`[data-car="${index}"] [data-glare-bar]`),
+        { xPercent: -200, opacity: 1 },
+        { xPercent: 900, duration: 1.1, ease: "power1.inOut" },
+        1.15,
+      );
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, [index, reduce]);
+
+  // depth: car and brand name follow the mouse in opposite directions
+  useEffect(() => {
+    const root = stage.current;
+    if (!root || reduce) return;
+    const q = gsap.utils.selector(root);
+    const moveCar = gsap.quickTo(q("[data-depth-car]"), "x", { duration: 0.6, ease: "power3" });
+    const moveWord = gsap.quickTo(q("[data-depth-word]"), "x", { duration: 0.9, ease: "power3" });
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const box = root.getBoundingClientRect();
+      const p = (e.clientX - box.left) / box.width - 0.5;
+      moveCar(p * 16);
+      moveWord(p * -28);
+    };
+    const onLeave = () => {
+      moveCar(0);
+      moveWord(0);
+    };
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerleave", onLeave);
+    return () => {
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerleave", onLeave);
+      moveCar.tween.kill();
+      moveWord.tween.kill();
+    };
+  }, [reduce]);
+
   return (
-    <div className="@container relative aspect-[16/10] overflow-hidden bg-[#EEF3F9] sm:aspect-[16/9]">
+    <div ref={stage} className="@container relative aspect-[16/10] overflow-hidden bg-[#EEF3F9] sm:aspect-[16/9]">
       {/* brand name as a big, faint backdrop word */}
-      <AnimatePresence initial={false}>
-        <motion.span
-          key={car.brand}
-          aria-hidden
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="pointer-events-none absolute inset-x-0 top-[13%] select-none text-center font-display text-[15cqw] font-bold uppercase leading-none tracking-tight text-[#0563B4]/[0.07]"
-        >
-          {car.brand}
-        </motion.span>
-      </AnimatePresence>
+      <div
+        data-depth-word
+        aria-hidden
+        dir="ltr"
+        translate="no"
+        className="notranslate pointer-events-none absolute inset-x-0 top-[13%] select-none whitespace-nowrap text-center font-display text-[15cqw] font-bold uppercase leading-none tracking-tight text-[#0563B4]/[0.07]"
+      >
+        {[...car.brand].map((ch, i) => (
+          <span key={`${car.brand}-${i}`} data-letter className="inline-block">
+            {ch}
+          </span>
+        ))}
+      </div>
 
       {/* studio floor: solid floor band + a turntable disc the car stands on */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[27%] bg-[#E2EAF4]" />
-      <div
-        aria-hidden
-        className="absolute bottom-[14%] left-1/2 h-[13%] w-[80%] -translate-x-1/2 rounded-[50%] border border-white bg-[#D5E0EE]"
-      />
-      <div aria-hidden className="absolute bottom-[18%] left-1/2 h-[6%] w-[62%] -translate-x-1/2 rounded-[50%] bg-[#0E1116]/25 blur-md" />
+      <div aria-hidden className="absolute bottom-[14%] left-[10%] h-[13%] w-[80%] rounded-[50%] border border-white bg-[#D5E0EE]" />
+      <div data-ring aria-hidden className="absolute bottom-[14%] left-[10%] h-[13%] w-[80%] rounded-[50%] border-2 border-[#0563B4] opacity-0" />
 
-      {/* car — every image is the same width and stands on the same line; arriving + leaving car share one cell */}
-      <div className="absolute inset-x-[8%] bottom-[15%] grid items-end">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={car.src}
-            initial={{ x: "-70%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "70%", opacity: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="col-start-1 row-start-1 w-full"
-          >
-            <Image
-              src={car.src}
-              alt={car.model}
-              width={1200}
-              height={car.h}
-              sizes="(min-width: 768px) 45vw, 90vw"
-              className="block h-auto w-full"
-            />
-          </motion.div>
-        </AnimatePresence>
+      {SPEED_LINES.map((l) => (
+        <span
+          key={l.top}
+          data-line
+          aria-hidden
+          style={{ top: l.top, width: l.width }}
+          className="pointer-events-none absolute left-0 h-[2px] rounded-full bg-[#0563B4]/35 opacity-0"
+        />
+      ))}
+
+      {/* cars — every image is the same width and stands on the same line; all layers share one cell */}
+      <div data-depth-car className="absolute inset-x-[8%] bottom-[15%] grid items-end">
+        {layers.map((i) => {
+          const c = cars[i];
+          const on = i === index;
+          return (
+            <div
+              key={c.src}
+              data-car={i}
+              aria-hidden={!on}
+              className={`relative col-start-1 row-start-1 w-full will-change-transform ${on ? "" : "pointer-events-none opacity-0"}`}
+            >
+              {/* contact shadow travels with the car */}
+              <div aria-hidden className="absolute bottom-[1.7cqw] left-[13%] h-[3.4cqw] w-[74%] rounded-[50%] bg-[#0E1116]/25 blur-md" />
+              <div data-body className="relative origin-bottom">
+                <Image
+                  src={c.src}
+                  alt={on ? c.model : ""}
+                  width={1200}
+                  height={c.h}
+                  sizes="(min-width: 768px) 45vw, 90vw"
+                  className="block h-auto w-full"
+                />
+                <div data-glare aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden [mask-repeat:no-repeat] [mask-size:100%_100%]">
+                  <span data-glare-bar className="absolute inset-y-0 left-0 w-[12%] -skew-x-[18deg] bg-white/30 opacity-0" />
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* top bar */}

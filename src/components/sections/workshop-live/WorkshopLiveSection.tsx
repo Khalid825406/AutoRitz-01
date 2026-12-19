@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Loader2, Maximize2, Radio, Video } from "lucide-react";
 
 import TextReveal from "@/components/motion/TextReveal";
+import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { SOCIAL_LINKS, WORKSHOP_CAMERAS } from "@/config/site";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface WorkshopLiveSectionProps {
   onBook: (service?: string) => void;
@@ -116,7 +121,8 @@ function PhotoFeed({ cam, big, reduce, dim }: { cam: Camera; big?: boolean; redu
  *   ticking Dubai clock. A camera without a stream yet shows "Connecting to camera…" — never a fake picture.
  * - PREVIEW: a real photo of what each camera sees, slowly drifting, under an amber PREVIEW badge.
  * Opens in LIVE when at least one camera streams, otherwise in PREVIEW. Prev / next / fullscreen controls and a
- * monitor wall of all cameras. Solid colours only; buttons logo blue without shadows.
+ * monitor wall of all cameras. Tied to the scroll (GSAP): the monitor switches on from a bright line and the
+ * small screens follow one by one. Solid colours only; buttons logo blue without shadows.
  */
 export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps) {
   const reduce = useReducedMotion();
@@ -126,6 +132,30 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
   const streaming = mode === "live" && hasStream(cam);
   const clock = useDubaiClock();
   const screen = useRef<HTMLDivElement>(null);
+  const monitors = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = monitors.current;
+    if (!el) return;
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ scrollTrigger: { trigger: el, start: "top 82%", end: "top 28%", scrub: 0.4 } })
+        .fromTo(q("[data-monitor]"), { clipPath: "inset(49.4% 46% 49.4% 46%)" }, { clipPath: "inset(49.4% 0% 49.4% 0%)", duration: 0.25, ease: "power1.in" }, 0)
+        .to(q("[data-monitor]"), { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out" }, 0.25)
+        .fromTo(q("[data-flash]"), { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 0.3);
+      const wall = q("[data-wall]")[0];
+      gsap.fromTo(
+        q("[data-wall] > li"),
+        { y: 60, scale: 0.7, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, ease: "back.out(1.4)", stagger: 0.2, scrollTrigger: { trigger: wall, start: "top 96%", end: "top 52%", scrub: 0.4 } },
+      );
+    });
+    return () => mm.revert();
+  }, []);
+
+  useScrollRefresh(monitors);
 
   const go = (step: number) => setIndex((i) => (i + step + WORKSHOP_CAMERAS.length) % WORKSHOP_CAMERAS.length);
   const fullscreen = () => {
@@ -209,15 +239,13 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
         </motion.div>
 
         {/* ================= MONITOR ================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={REVEAL_VIEWPORT}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
+        <div
+          ref={monitors}
           className="mt-6 grid gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-5"
         >
           {/* ---------- main feed + controls ---------- */}
-          <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
+          <div data-monitor className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
+            <div data-flash aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-white opacity-0" />
             <div ref={screen} className="skeleton-dark relative aspect-video overflow-hidden bg-black">
               <AnimatePresence initial={false}>
                 <motion.div
@@ -363,7 +391,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
 
           {/* ---------- monitor wall: every camera ---------- */}
           <div className="flex min-w-0 flex-col gap-3">
-            <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-2" aria-label="Workshop cameras">
+            <ul data-wall className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-2" aria-label="Workshop cameras">
               {WORKSHOP_CAMERAS.map((c, i) => {
                 const on = i === index;
                 const cStreams = hasStream(c);
@@ -440,7 +468,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

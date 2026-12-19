@@ -35,14 +35,14 @@ export default function MobileRoadside({ onBook }: { onBook: (service?: string) 
 
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4]">
+                  <span data-pop className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4]">
                     <Icon size={20} strokeWidth={1.8} />
                   </span>
                   <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-[#0E1116]">
                     {s.title}
                   </h3>
                 </div>
-                <p className="mt-3 text-[13.5px] leading-normal text-slate-600">{s.description}</p>
+                <p data-pop className="mt-3 text-[13.5px] leading-normal text-slate-600">{s.description}</p>
                 <div className="mt-auto pt-4">
                   <button
                     type="button"

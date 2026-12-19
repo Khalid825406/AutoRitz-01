@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   motion,
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
+  useScroll,
+  useSpring,
   useTransform,
+  useVelocity,
 } from "motion/react";
 import { ArrowUpRight, Star } from "lucide-react";
 
@@ -15,8 +20,11 @@ import GlassPill from "@/components/ui/GlassPill";
 import GoogleLogo from "@/components/ui/GoogleLogo";
 import { SHOWROOM_CLIPS } from "@/components/ui/showroom-clips";
 import CountUp from "@/components/motion/CountUp";
+import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { REVIEW_SUMMARY, testimonials, type Testimonial } from "@/data/testimonials";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -108,11 +116,13 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
 
 /** Auto-slide speed, px per second. */
 const SPEED = 40;
+/** While the page scrolls the rows run up to this many times faster. */
+const MAX_BOOST = 7;
 
 /**
  * Endless auto-sliding row. The list is rendered twice and the track wraps every copy-width, so the loop is
  * seamless. "left": cards travel right→left; "right": left→right. Pauses on hover/focus. Visitors who prefer
- * reduced motion get a still row.
+ * reduced motion get a still row. Scrolling the page speeds the row up and leans the cards a little.
  */
 function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "left" | "right" }) {
   const reduce = useReducedMotion();
@@ -120,6 +130,9 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
   const width = useRef(0);
   const paused = useRef(false);
   const offset = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollSpeed = useSpring(useVelocity(scrollY), { stiffness: 120, damping: 30 }); // px per second, smoothed
+  const lean = useTransform(scrollSpeed, [-2500, 2500], [5, -5], { clamp: true });
   // keep the track inside (-copyWidth, 0]
   const x = useTransform(offset, (v) => {
     const w = width.current;
@@ -142,7 +155,8 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
 
   useAnimationFrame((_, delta) => {
     if (reduce || paused.current) return;
-    const step = (SPEED * Math.min(delta, 50)) / 1000; // capped: no jump after returning to the tab
+    const boost = Math.min(MAX_BOOST, 1 + Math.abs(scrollSpeed.get()) / 300);
+    const step = (SPEED * boost * Math.min(delta, 50)) / 1000; // capped: no jump after returning to the tab
     offset.set(offset.get() + (direction === "left" ? -step : step));
   });
 
@@ -164,9 +178,9 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
             className="flex shrink-0 items-stretch gap-4 pr-4"
           >
             {row.map((t, i) => (
-              <li key={`${c}-${i}`} className="w-[300px] shrink-0 sm:w-[400px]">
+              <motion.li key={`${c}-${i}`} style={{ skewX: reduce ? 0 : lean }} className="w-[300px] shrink-0 sm:w-[400px]">
                 <ReviewCard t={t} hidden={c === 1} />
-              </li>
+              </motion.li>
             ))}
           </ul>
         ))}
@@ -175,16 +189,58 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
   );
 }
 
+/**
+ * "Driven by results" numbers + two sliding rows of reviews over the showroom video. Tied to the scroll with
+ * GSAP (scrolling back plays it backwards): the video settles from a zoom, the numbers rise one by one and
+ * the two rows drive in from opposite sides.
+ */
 export default function TestimonialsSection() {
   const half = Math.ceil(testimonials.length / 2);
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        q("[data-bg]"),
+        { scale: 1.3 },
+        { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } },
+      );
+
+      const stats = q("[data-stats]")[0];
+      gsap
+        .timeline({ scrollTrigger: { trigger: stats, start: "top 96%", end: "top 60%", scrub: 0.4 } })
+        .fromTo(q("[data-stat]"), { y: 70, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, stagger: 0.12, ease: "back.out(1.4)" }, 0)
+        .fromTo(q("[data-stat-line]"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, stagger: 0.12, ease: "none" }, 0.35);
+
+      q<HTMLElement>("[data-row]").forEach((row, i) => {
+        gsap.fromTo(
+          row.firstElementChild,
+          { xPercent: i % 2 ? -55 : 55, opacity: 0.1 },
+          { xPercent: 0, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: row, start: "top 98%", end: "top 58%", scrub: 0.5 } },
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useScrollRefresh(root);
 
   return (
     <section
+      ref={root}
       id="testimonials"
       aria-labelledby="testimonials-title"
       className="relative isolate w-full scroll-mt-32 overflow-hidden bg-[#0B0E12] section-y"
     >
-      <BackgroundVideo clips={SHOWROOM_CLIPS} lazy className="absolute inset-0 -z-20" />
+      <div data-bg className="absolute inset-0 -z-20">
+        <BackgroundVideo clips={SHOWROOM_CLIPS} lazy className="absolute inset-0" />
+      </div>
       {/* solid veil so white text stays readable over the bright showroom */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[#070A0E]/75" />
 
@@ -201,16 +257,16 @@ export default function TestimonialsSection() {
           Numbers that reflect our commitment to <span className="text-[#4B9DE0]">quality</span>
         </h2>
 
-        <dl className="mt-8 grid w-full max-w-4xl grid-cols-2 gap-x-4 gap-y-7 sm:mt-12 sm:grid-cols-4">
+        <dl data-stats className="mt-8 grid w-full max-w-4xl grid-cols-2 gap-x-4 gap-y-7 sm:mt-12 sm:grid-cols-4">
           {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col items-center">
+            <div key={s.label} data-stat className="flex flex-col items-center">
               <dt className="sr-only">{s.label}</dt>
               <dd className="flex flex-col items-center">
                 <span className="whitespace-nowrap font-display text-[34px] font-bold leading-none text-white tabular-nums sm:text-[44px] lg:text-[52px]">
                   <CountUp value={s.value} />
                   {s.suffix}
                 </span>
-                <span aria-hidden className="mt-3 h-[3px] w-10 rounded-full bg-[#4B9DE0] sm:w-14" />
+                <span data-stat-line aria-hidden className="mt-3 h-[3px] w-10 rounded-full bg-[#4B9DE0] sm:w-14" />
                 <span className="mt-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-white/70 sm:text-[13px]">
                   {s.label}
                 </span>
@@ -240,8 +296,12 @@ export default function TestimonialsSection() {
 
       {/* two rows sliding in opposite directions, full width */}
       <div aria-label="Customer reviews" className="mt-7 flex flex-col gap-4 sm:mt-9 sm:gap-5">
-        <MarqueeRow items={testimonials.slice(0, half)} direction="left" />
-        <MarqueeRow items={testimonials.slice(half)} direction="right" />
+        <div data-row>
+          <MarqueeRow items={testimonials.slice(0, half)} direction="left" />
+        </div>
+        <div data-row>
+          <MarqueeRow items={testimonials.slice(half)} direction="right" />
+        </div>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ import BrandsSection from "@/components/sections/brands/BrandsSection";
 import TestimonialsSection from "@/components/sections/testimonials/TestimonialsSection";
 import ServiceAreas from "@/components/sections/service-areas/ServiceAreas";
 import AboutSection from "@/components/sections/about/AboutSection";
+import InspectionSection from "@/components/sections/inspection/InspectionSection";
 import WorkshopLiveSection from "@/components/sections/workshop-live/WorkshopLiveSection";
 import WorkGallery from "@/components/sections/work-gallery/WorkGallery";
 import { useBookService } from "@/lib/hooks/useBookService";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <BenefitsSection />
       <ServiceAreas onBook={book} />
       <AboutSection onBook={book} />
+      <InspectionSection onBook={book} />
       <WorkshopLiveSection onBook={book} />
       <WorkGallery />
       <TestimonialsSection />

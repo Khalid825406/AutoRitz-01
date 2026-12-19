@@ -1,5 +1,8 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, type Variants } from "motion/react";
 import { BadgeCheck } from "lucide-react";
 
@@ -9,7 +12,11 @@ import OriginSpotlight from "./OriginSpotlight";
 import { brands, type Brand } from "@/data/brands";
 
 import TextReveal from "@/components/motion/TextReveal";
+import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp: Variants = {
@@ -58,11 +65,12 @@ function BrandLogo({ brand }: { brand: Brand }) {
   );
 }
 
-function BrandPill({ brand }: { brand: Brand }) {
+function BrandPill({ brand, hidden }: { brand: Brand; hidden: boolean }) {
   return (
     // Logo only — the brand name stays available as a tooltip and for screen readers.
     <motion.div
       role="img"
+      aria-hidden={hidden}
       aria-label={brand.name}
       title={brand.name}
       whileHover={{ scale: 1.1, rotate: -3, y: -4 }}
@@ -74,7 +82,30 @@ function BrandPill({ brand }: { brand: Brand }) {
   );
 }
 
+/** Logo rows + German / American spotlight. Scrolling the page pushes the logo rows sideways, each its own way. */
 export default function BrandsSection() {
+  const rows = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = rows.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray<HTMLElement>(el.children).forEach((row, i) => {
+        // the rows are 12% wider than the screen on each side, so the push never shows an empty edge
+        const push = (ROWS[i].direction === "left" ? 1 : -1) * 8;
+        gsap.fromTo(
+          row,
+          { xPercent: push },
+          { xPercent: -push, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } },
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
+  useScrollRefresh(rows);
+
   return (
     <section
       id="brands"
@@ -104,6 +135,7 @@ export default function BrandsSection() {
 
       {/* three marquee rows: left, right, left */}
       <motion.div
+        ref={rows}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={REVEAL_VIEWPORT}
@@ -113,11 +145,12 @@ export default function BrandsSection() {
         dir="ltr"
       >
         {ROWS.map((row, i) => (
-          <Marquee key={i} direction={row.direction} duration={row.duration} gap={40}>
-            {row.items.map((b) => (
-              <BrandPill key={b.name} brand={b} />
-            ))}
-          </Marquee>
+          <div key={i} className="-mx-[12%]">
+            {/* logos twice (and twice the time, so the same speed): one set is too short for wide screens */}
+            <Marquee direction={row.direction} duration={row.duration * 2} gap={40}>
+              {[0, 1].flatMap((set) => row.items.map((b) => <BrandPill key={`${set}-${b.name}`} brand={b} hidden={set === 1} />))}
+            </Marquee>
+          </div>
         ))}
       </motion.div>
 

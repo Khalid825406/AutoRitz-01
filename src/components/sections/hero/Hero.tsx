@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BadgeCheck, CalendarDays, MapPin, Phone, SprayCan, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
 
 import { CONTACT } from "@/config/site";
 import { REVIEW_SUMMARY } from "@/data/testimonials";
 import HeroVideo from "./HeroVideo";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroProps {
   onBook?: (service?: string) => void;
@@ -52,12 +56,30 @@ const TRUST: { icon: LucideIcon; label: string }[] = [
  * - tablets + desktop: the clip fills the whole hero behind a solid dark veil. Left: chips, headline, line and two
  *   buttons. Right (lg+): the "Free Inspection" card and the service list, opened on "Detailing & Body" to match
  *   the footage.
+ * Scrolling away (GSAP): the footage lags behind and moves closer while the text lifts off and fades.
  * Solid colours only — no gradients. Buttons are logo blue, no shadows.
  */
 export default function Hero({ onBook }: HeroProps) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(DETAILING);
   const [paused, setPaused] = useState(false);
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
+        .fromTo(q("[data-hero-bg]"), { yPercent: 0, scale: 1 }, { yPercent: 14, scale: 1.16, duration: 1 }, 0)
+        .fromTo(q("[data-hero-text]"), { y: 0 }, { y: -90, duration: 1 }, 0)
+        // stays fully readable for the first third of the way, so the buttons never look disabled
+        .fromTo(q("[data-hero-text]"), { opacity: 1 }, { opacity: 0, duration: 0.5 }, 0.35);
+    });
+    return () => mm.revert();
+  }, []);
 
   useEffect(() => {
     if (reduce || paused) return;
@@ -67,7 +89,7 @@ export default function Hero({ onBook }: HeroProps) {
 
   return (
     // no fade on the whole section: an invisible (opacity 0) hero delays the first meaningful paint
-    <section id="home" className="relative isolate min-h-[100svh] overflow-hidden bg-black">
+    <section ref={root} id="home" className="relative isolate min-h-[100svh] overflow-hidden bg-black">
       {/* ---------- detailing video: full screen on every device ---------- */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -75,13 +97,15 @@ export default function Hero({ onBook }: HeroProps) {
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
         className="absolute inset-0 z-0"
       >
-        <HeroVideo className="absolute inset-0" />
+        <div data-hero-bg className="absolute inset-0">
+          <HeroVideo className="absolute inset-0" />
+        </div>
         {/* solid veil so the text stays crisp over the bright paint reflections */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/40 sm:bg-black/45 lg:bg-black/40" />
       </motion.div>
 
       {/* phones: headline at the top, polisher visible in the middle, buttons at the bottom */}
-      <div className="relative z-10">
+      <div data-hero-text className="relative z-10">
         <div className="site-container flex min-h-[100svh] flex-col pb-7 pt-[132px] sm:justify-end sm:pb-14 sm:pt-40 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pb-12">
           {/* ---------- LEFT: chips, headline, buttons ---------- */}
           <motion.div

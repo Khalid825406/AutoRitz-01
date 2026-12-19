@@ -42,7 +42,7 @@ export default function MobileServices({ onBook }: { onBook: (service?: string) 
 
                 <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
                   {s.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-[13px] font-medium text-[#0E1116]">
+                    <li key={f} data-pop className="flex items-center gap-2 text-[13px] font-medium text-[#0E1116]">
                       <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4]">
                         <Check size={11} strokeWidth={3} />
                       </span>

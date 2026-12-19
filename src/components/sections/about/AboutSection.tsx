@@ -1,14 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "motion/react";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, type Variants } from "motion/react";
 import {
   Activity,
   ArrowRight,
@@ -26,11 +22,14 @@ import {
 } from "lucide-react";
 import { CONTACT } from "@/config/site";
 
-
-
+import CountUp from "@/components/motion/CountUp";
 import TextReveal from "@/components/motion/TextReveal";
+import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { REVIEW_SUMMARY } from "@/data/testimonials";
+
+gsap.registerPlugin(ScrollTrigger);
+
 /* ---------------------------------------------------------
    DATA
 --------------------------------------------------------- */
@@ -93,31 +92,103 @@ const focusRing =
    COMPONENT
 --------------------------------------------------------- */
 
+/** Text whose words darken one after another while scrolling (see the "words" timeline below). */
+function Words({ children }: { children: string }) {
+  return children.split(" ").map((w, i) => (
+    <span key={i} data-word>
+      {i ? " " : ""}
+      {w}
+    </span>
+  ));
+}
+
+/** Slats of the garage door in front of the photo. */
+const SLATS = 9;
+
 interface AboutSectionProps {
   onBook?: (service?: string) => void;
   /** path of the garage photo inside /public */
   image?: string;
 }
 
+/**
+ * About + "why choose us". Tied to the scroll with GSAP (scrolling back plays it backwards): a garage door
+ * rolls up in front of the photo, the two small cards slide out, the text fills in word by word, the tiles
+ * tip in, and the dark panel widens before its four cards rise. Reduced motion shows everything in place.
+ */
 export default function AboutSection({
   onBook,
   image = "/images/home/about-rolls-royce.webp",
 }: AboutSectionProps) {
-  const reduce = useReducedMotion();
   const router = useRouter();
-  const imgBox = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
 
-  // gentle parallax inside the photo frame
-  const { scrollYProgress } = useScroll({
-    target: imgBox,
-    offset: ["start end", "end start"],
-  });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const photo = q("[data-photo]")[0];
+      const img = q("[data-photo] img");
+
+      // gentle parallax inside the photo frame
+      gsap.fromTo(
+        img,
+        { yPercent: -6 },
+        { yPercent: 6, ease: "none", scrollTrigger: { trigger: photo, start: "top bottom", end: "bottom top", scrub: true } },
+      );
+
+      // garage door rolls up, the car comes forward, then the small cards slide out
+      gsap
+        .timeline({ scrollTrigger: { trigger: photo, start: "top 82%", end: "top 22%", scrub: 0.5 } })
+        .fromTo(q("[data-door]"), { y: 0, yPercent: 0 }, { y: 0, yPercent: -101, duration: 0.7, ease: "power1.inOut" }, 0) // y: 0 clears the parked CSS position
+        .fromTo(img, { scale: 1.4 }, { scale: 1.15, duration: 0.8, ease: "none" }, 0)
+        .fromTo(q("[data-frame]"), { x: 0, y: 0 }, { x: 16, y: 16, duration: 0.4, ease: "power1.out" }, 0.3)
+        .fromTo(q("[data-caption] > *"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.07, ease: "power1.out" }, 0.5)
+        .fromTo(q("[data-float=left]"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.6)
+        .fromTo(q("[data-float=right]"), { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.72);
+
+      const words = q("[data-words]")[0];
+      gsap.fromTo(
+        q("[data-word]"),
+        { opacity: 0.22 },
+        { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: words, start: "top 88%", end: "bottom 58%", scrub: 0.3 } },
+      );
+
+      const tiles = q("[data-tiles]")[0];
+      gsap.fromTo(
+        q("[data-tile]"),
+        { x: (i) => (i % 2 ? 50 : -50), y: 30, rotation: (i) => (i % 2 ? 4 : -4), opacity: 0.1 },
+        { x: 0, y: 0, rotation: 0, opacity: 1, ease: "power1.out", stagger: 0.15, scrollTrigger: { trigger: tiles, start: "top 96%", end: "top 62%", scrub: 0.4 } },
+      );
+
+      // dark panel widens to its full size
+      const panel = q("[data-panel]")[0];
+      gsap.fromTo(
+        panel,
+        { clipPath: "inset(6% 10% 6% 10% round 56px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: panel, start: "top 98%", end: "top 50%", scrub: 0.4 } },
+      );
+
+      const features = q("[data-features]")[0];
+      gsap
+        .timeline({ scrollTrigger: { trigger: features, start: "top 96%", end: "top 56%", scrub: 0.5 } })
+        .fromTo(q("[data-feature]"), { y: 90, opacity: 0.05 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.14, ease: "power1.out" }, 0)
+        .fromTo(q("[data-feature-icon] svg"), { rotation: -180, scale: 0.2 }, { rotation: 0, scale: 1, duration: 0.4, stagger: 0.14, ease: "back.out(1.6)" }, 0.2);
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useScrollRefresh(root);
 
   return (
       <section
+        ref={root}
         id="about"
-        className="w-full scroll-mt-32 bg-[#F7FAFD] section-y"
+        className="w-full overflow-x-clip scroll-mt-32 bg-[#F7FAFD] section-y"
       >
         <div className="site-container">
           {/* ===================================================
@@ -125,24 +196,22 @@ export default function AboutSection({
           =================================================== */}
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
             {/* ---------- PHOTO ---------- */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ duration: 0.8, ease: EASE }}
+            <div
               className="relative mx-auto w-full max-w-[600px] pb-6 pl-0 lg:mx-0 lg:pl-4"
             >
               {/* offset frame */}
               <div
+                data-frame
                 aria-hidden="true"
                 className="absolute inset-y-6 right-0 left-6 -z-0 translate-x-4 translate-y-4 rounded-3xl bg-[#EAF4FC] lg:left-10"
               />
 
               <div
-                ref={imgBox}
+                data-photo
                 className="relative aspect-[5/5.4] w-full overflow-hidden rounded-3xl skeleton shadow-[0_24px_60px_rgba(14,17,22,0.18)]"
               >
-                <motion.img
+                {/* eslint-disable-next-line @next/next/no-img-element -- already optimised webp */}
+                <img
                   src={image}
                   alt="White Rolls-Royce inside the Ritz Auto Care workshop in Dubai"
                   loading="lazy"
@@ -150,14 +219,13 @@ export default function AboutSection({
                   width={1086}
                   height={1448}
                   draggable={false}
-                  style={{ y: reduce ? 0 : parallaxY, scale: 1.15 }}
                   className="h-full w-full object-cover object-bottom"
                 />
 
                 <div className="absolute inset-0 bg-[#0E1116]/25" />
 
                 {/* caption */}
-                <div className="absolute inset-x-0 bottom-0 p-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.75),0_2px_16px_rgba(0,0,0,0.6)] sm:p-8">
+                <div data-caption className="absolute inset-x-0 bottom-0 p-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.75),0_2px_16px_rgba(0,0,0,0.6)] sm:p-8">
                   <h3 className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                     Driven by excellence.
                   </h3>
@@ -165,14 +233,21 @@ export default function AboutSection({
                     Every vehicle that enters our workshop gets the same care we would give our own.
                   </p>
                 </div>
+
+                {/* garage door: parked above the photo unless the scroll animation lowers it */}
+                <div data-door aria-hidden="true" className="absolute inset-0 flex -translate-y-[101%] flex-col bg-[#1B2129]">
+                  {Array.from({ length: SLATS }, (_, i) => (
+                    <span key={i} className="flex-1 border-b-2 border-[#0E1116] border-t border-t-white/10" />
+                  ))}
+                  <span className="flex h-7 shrink-0 items-center justify-center bg-[#0563B4]">
+                    <span className="h-1.5 w-16 rounded-full bg-white/80" />
+                  </span>
+                </div>
               </div>
 
               {/* floating card — top left */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 14 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{ delay: 0.45, type: "spring", stiffness: 220, damping: 18 }}
+              <div
+                data-float="left"
                 className="absolute left-0 top-8 z-10 flex items-center gap-3 rounded-xl bg-white py-3 pl-3 pr-5 shadow-[0_14px_36px_rgba(14,17,22,0.18)] sm:-left-2"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF4FC] text-[#0563B4]">
@@ -186,14 +261,11 @@ export default function AboutSection({
                     Every repair double-checked
                   </span>
                 </span>
-              </motion.div>
+              </div>
 
               {/* floating card — bottom right */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 14 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{ delay: 0.6, type: "spring", stiffness: 220, damping: 18 }}
+              <div
+                data-float="right"
                 className="absolute -bottom-0 right-2 z-10 flex items-center gap-3 rounded-xl bg-[#0563B4] py-3 pl-3 pr-5 text-white shadow-[0_14px_36px_rgba(5,99,180,0.4)] sm:-right-4"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15">
@@ -205,8 +277,8 @@ export default function AboutSection({
                     Expert mechanics
                   </span>
                 </span>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* ---------- TEXT ---------- */}
             <motion.div
@@ -230,18 +302,18 @@ export default function AboutSection({
                 </span>
               </TextReveal>
 
-              <motion.p
-                variants={riseV}
-                className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:mt-5 sm:text-[15px]"
-              >
-                Ritz Auto Care delivers professional maintenance and repair across Dubai, backed by trained technicians and modern diagnostic equipment. We find the real problem and fix it properly the first time.
-              </motion.p>
-              <motion.p
-                variants={riseV}
-                className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:text-[15px]"
-              >
-                From a routine service to a roadside emergency, you get clear advice, fair pricing and work you can trust.
-              </motion.p>
+              <div data-words>
+                <p
+                  className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:mt-5 sm:text-[15px]"
+                >
+                  <Words>{"Ritz Auto Care delivers professional maintenance and repair across Dubai, backed by trained technicians and modern diagnostic equipment. We find the real problem and fix it properly the first time."}</Words>
+                </p>
+                <p
+                  className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-slate-600 sm:text-[15px]"
+                >
+                  <Words>{"From a routine service to a roadside emergency, you get clear advice, fair pricing and work you can trust."}</Words>
+                </p>
+              </div>
 
               {/* STATS STRIP */}
               <motion.ul
@@ -250,31 +322,29 @@ export default function AboutSection({
               >
                 {STATS.map(({ value, label }) => (
                   <li key={label} className="px-2 text-center">
-                    <span className="block font-display text-[22px] font-bold leading-none text-[#0563B4] sm:text-[26px]">{value}</span>
+                    <span className="block font-display text-[22px] font-bold leading-none text-[#0563B4] sm:text-[26px]"><CountUp value={value} /></span>
                     <span className="mt-1.5 block text-[11px] font-medium leading-tight text-slate-500 sm:text-[12px]">{label}</span>
                   </li>
                 ))}
               </motion.ul>
 
               {/* CHECKLIST — 2 × 2 icon tiles */}
-              <motion.ul
-                variants={riseV}
-                className="mt-4 grid grid-cols-2 gap-3 sm:mt-5"
-              >
+              <ul data-tiles className="mt-4 grid grid-cols-2 gap-3 sm:mt-5">
                 {CHECKS.map(({ icon: Icon, label }) => (
-                  <li
-                    key={label}
-                    className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)] sm:flex-row sm:items-center"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform duration-300 group-hover:scale-105">
-                      <Icon size={19} />
-                    </span>
-                    <span className="text-[13px] font-semibold leading-snug text-[#0E1116] sm:text-[14px]">
-                      {label}
-                    </span>
+                  <li key={label} data-tile>
+                    <div
+                      className="group flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)] sm:flex-row sm:items-center"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform duration-300 group-hover:scale-105">
+                        <Icon size={19} />
+                      </span>
+                      <span className="text-[13px] font-semibold leading-snug text-[#0E1116] sm:text-[14px]">
+                        {label}
+                      </span>
+                    </div>
                   </li>
                 ))}
-              </motion.ul>
+              </ul>
 
               {/* BUTTONS */}
               <motion.div
@@ -285,7 +355,7 @@ export default function AboutSection({
                   type="button"
                   onClick={() => router.push("/contact-us/")}
                   whileTap={{ scale: 0.97 }}
-                  className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-4 text-[14px] sm:px-6 font-semibold text-white transition-colors hover:bg-[#0E1116] ${focusRing}`}
+                  className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-4 text-[14px] sm:px-6 font-semibold text-white transition-colors hover:bg-[#033f73] ${focusRing}`}
                 >
                   Get in touch
                   <ArrowRight
@@ -309,7 +379,7 @@ export default function AboutSection({
           {/* ===================================================
               PART 2 — WHY CHOOSE US
           =================================================== */}
-          <div className="relative mt-12 overflow-hidden rounded-3xl bg-[#0E1116] px-5 py-9 sm:mt-20 sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
+          <div data-panel className="relative mt-12 overflow-hidden rounded-3xl bg-[#0E1116] px-5 py-9 sm:mt-20 sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
             {/* subtle dotted texture */}
             <div
               aria-hidden="true"
@@ -365,40 +435,32 @@ export default function AboutSection({
             </motion.div>
 
             {/* feature cards */}
-            <motion.ul
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
-              }}
-              initial="hidden"
-              whileInView="show"
-              viewport={REVEAL_VIEWPORT}
+            <ul
+              data-features
               className="relative mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4"
             >
               {FEATURES.map(({ icon: Icon, title, text }) => (
-                <motion.li
-                  key={title}
-                  variants={riseV}
-                  whileHover={{ y: -6 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-colors sm:p-6 duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
-                >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform sm:h-12 sm:w-12 duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                    <Icon size={22} />
-                  </span>
+                <li key={title} data-feature>
+                  <div
+                    className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-[translate,background-color,border-color] hover:-translate-y-1.5 sm:p-6 duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
+                  >
+                    <span data-feature-icon className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform sm:h-12 sm:w-12 duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                      <Icon size={22} />
+                    </span>
 
-                  <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-tight text-white sm:mt-5 sm:text-lg">
-                    {title}
-                  </h3>
-                  <p className="mt-1.5 text-[12.5px] leading-snug text-white/70 sm:mt-2 sm:text-[14px] sm:leading-relaxed">
-                    {text}
-                  </p>
+                    <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-tight text-white sm:mt-5 sm:text-lg">
+                      {title}
+                    </h3>
+                    <p className="mt-1.5 text-[12.5px] leading-snug text-white/70 sm:mt-2 sm:text-[14px] sm:leading-relaxed">
+                      {text}
+                    </p>
 
-                  {/* accent line on hover */}
-                  <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />
-                </motion.li>
+                    {/* accent line on hover */}
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />
+                  </div>
+                </li>
               ))}
-            </motion.ul>
+            </ul>
           </div>
         </div>
       </section>
