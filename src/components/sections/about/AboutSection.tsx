@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, type Variants } from "motion/react";
@@ -54,21 +55,33 @@ const FEATURES = [
   {
     icon: Activity,
     title: "Engine diagnostics",
+    image: "/images/pages/complimentary-vehicle-inspection/diagnostics.webp",
+    alt: "Diagnostic tablet connected inside a customer's car",
+    focus: "30% 50%",
     text: "Advanced diagnostic tools to accurately identify and resolve your vehicle’s problems.",
   },
   {
     icon: BadgeCheck,
     title: "Certified technicians",
+    image: "/images/pages/our-work-gallery/work-05.webp",
+    alt: "Engine taken out of a car for an overhaul in the Ritz Auto Care workshop",
+    focus: "50% 45%",
     text: "Highly trained technicians with years of hands-on experience on every make.",
   },
   {
     icon: Wrench,
     title: "Modern equipment",
+    image: "/images/services/workshop/car-ac-services-machine.webp",
+    alt: "AC service machine next to a car in the workshop",
+    focus: "25% 60%",
     text: "State-of-the-art tools that make every repair faster, cleaner and more reliable.",
   },
   {
     icon: Car,
     title: "Complete vehicle care",
+    image: "/images/pages/about-us/intro-2.webp",
+    alt: "Cars on the lifts in the Ritz Auto Care workshop",
+    focus: "50% 55%",
     text: "Comprehensive repair and maintenance to keep your vehicle running safely.",
   },
 ];
@@ -150,18 +163,27 @@ export default function AboutSection({
         .fromTo(q("[data-float=left]"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.6)
         .fromTo(q("[data-float=right]"), { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.72);
 
-      const words = q("[data-words]")[0];
-      gsap.fromTo(
-        q("[data-word]"),
-        { opacity: 0.22 },
-        { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: words, start: "top 88%", end: "bottom 58%", scrub: 0.3 } },
-      );
-
       const tiles = q("[data-tiles]")[0];
       gsap.fromTo(
         q("[data-tile]"),
         { x: (i) => (i % 2 ? 50 : -50), y: 30, rotation: (i) => (i % 2 ? 4 : -4), opacity: 0.1 },
         { x: 0, y: 0, rotation: 0, opacity: 1, ease: "power1.out", stagger: 0.15, scrollTrigger: { trigger: tiles, start: "top 96%", end: "top 62%", scrub: 0.4 } },
+      );
+
+      const features = q("[data-features]")[0];
+      gsap
+        .timeline({ scrollTrigger: { trigger: features, start: "top 96%", end: "top 56%", scrub: 0.5 } })
+        .fromTo(q("[data-feature]"), { y: 90, opacity: 0.05 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.14, ease: "power1.out" }, 0)
+        .fromTo(q("[data-feature-icon] svg"), { rotation: -180, scale: 0.2 }, { rotation: 0, scale: 1, duration: 0.4, stagger: 0.14, ease: "back.out(1.6)" }, 0.2);
+    });
+
+    // too many separate layers / too large an area to redraw per frame on phones
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const words = q("[data-words]")[0];
+      gsap.fromTo(
+        q("[data-word]"),
+        { opacity: 0.22 },
+        { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: words, start: "top 88%", end: "bottom 58%", scrub: 0.3 } },
       );
 
       // dark panel widens to its full size
@@ -171,12 +193,11 @@ export default function AboutSection({
         { clipPath: "inset(6% 10% 6% 10% round 56px)" },
         { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: panel, start: "top 98%", end: "top 50%", scrub: 0.4 } },
       );
-
-      const features = q("[data-features]")[0];
-      gsap
-        .timeline({ scrollTrigger: { trigger: features, start: "top 96%", end: "top 56%", scrub: 0.5 } })
-        .fromTo(q("[data-feature]"), { y: 90, opacity: 0.05 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.14, ease: "power1.out" }, 0)
-        .fromTo(q("[data-feature-icon] svg"), { rotation: -180, scale: 0.2 }, { rotation: 0, scale: 1, duration: 0.4, stagger: 0.14, ease: "back.out(1.6)" }, 0.2);
+    });
+    mm.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
+      q<HTMLElement>("[data-words] > p").forEach((p) => {
+        gsap.fromTo(p, { y: 24, opacity: 0.2 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: p, start: "top 96%", end: "top 76%", scrub: 0.3 } });
+      });
     });
 
     return () => mm.revert();
@@ -380,16 +401,15 @@ export default function AboutSection({
               PART 2 — WHY CHOOSE US
           =================================================== */}
           <div data-panel className="relative mt-12 overflow-hidden rounded-3xl bg-[#0E1116] px-5 py-9 sm:mt-20 sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
-            {/* subtle dotted texture */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage:
-                  "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
-                backgroundSize: "22px 22px",
-              }}
+            {/* the Ritz workshop behind everything, dimmed with a solid dark layer so the text and photo cards stay clear */}
+            <Image
+              src="/images/home/about-workshop.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="pointer-events-none object-cover object-[50%_40%]"
             />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0E1116]/80" />
 
             {/* header row */}
             <motion.div
@@ -439,21 +459,33 @@ export default function AboutSection({
               data-features
               className="relative mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4"
             >
-              {FEATURES.map(({ icon: Icon, title, text }) => (
+              {FEATURES.map(({ icon: Icon, title, text, image, alt, focus }) => (
                 <li key={title} data-feature>
                   <div
-                    className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-[translate,background-color,border-color] hover:-translate-y-1.5 sm:p-6 duration-300 hover:border-[#3FA9F5]/60 hover:bg-white/[0.10]"
+                    className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[#0E1116] transition-[translate,border-color] hover:-translate-y-1.5 duration-300 hover:border-[#3FA9F5]/60"
                   >
-                    <span data-feature-icon className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform sm:h-12 sm:w-12 duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                      <Icon size={22} />
-                    </span>
-
-                    <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-tight text-white sm:mt-5 sm:text-lg">
-                      {title}
-                    </h3>
-                    <p className="mt-1.5 text-[12.5px] leading-snug text-white/70 sm:mt-2 sm:text-[14px] sm:leading-relaxed">
-                      {text}
-                    </p>
+                    {/* real photo from the workshop filling the card; the text sits on it in a dark glass panel */}
+                    <div className="relative aspect-[3/4] h-full sm:aspect-[4/5]">
+                      <Image
+                        src={image}
+                        alt={alt}
+                        fill
+                        sizes="(min-width: 1024px) 22vw, 45vw"
+                        style={{ objectPosition: focus }}
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span data-feature-icon className="absolute left-2 top-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#0563B4] text-white transition-transform duration-300 group-hover:-rotate-6 sm:left-3 sm:top-3 sm:h-11 sm:w-11 sm:rounded-xl">
+                        <Icon size={20} />
+                      </span>
+                      <div className="absolute inset-x-2 bottom-2 rounded-xl border border-white/20 bg-[#0E1116]/75 p-2.5 sm:inset-x-3 sm:bottom-3 sm:p-4 lg:bg-[#0E1116]/60 lg:backdrop-blur-md">
+                        <h3 className="text-[14px] font-semibold leading-snug tracking-tight text-white sm:text-lg">
+                          {title}
+                        </h3>
+                        <p className="mt-1 text-[11.5px] leading-snug text-white/80 sm:mt-1.5 sm:text-[14px] sm:leading-relaxed">
+                          {text}
+                        </p>
+                      </div>
+                    </div>
 
                     {/* accent line on hover */}
                     <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />

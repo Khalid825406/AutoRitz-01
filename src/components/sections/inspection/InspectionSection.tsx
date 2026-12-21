@@ -29,7 +29,7 @@ const SCAN_S = 4;
 const REST_S = 3;
 
 /**
- * Free inspection: a car drives onto a blue stage and a scan line passes over it (GSAP); each check lights up
+ * Free inspection: a car drives into a photo studio and a scan line passes over it (GSAP); each check lights up
  * on the car and in the list as the line reaches it. Runs only while on screen. With reduced motion the car
  * and all four points are simply shown.
  */
@@ -52,7 +52,7 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
         () => {
           setScanned(0);
           // cut the scan tint to the car's outline, using the photo that is already loaded
-          const photo = q<HTMLImageElement>("img")[0]?.currentSrc;
+          const photo = q<HTMLImageElement>("[data-body] img")[0]?.currentSrc;
           if (photo) gsap.set(q("[data-tint]"), { maskImage: `url("${photo}")`, webkitMaskImage: `url("${photo}")`, opacity: 1 });
         },
         undefined,
@@ -99,23 +99,32 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
         {/* ================= SCAN STAGE ================= */}
         <div
           ref={stage}
-          className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-[#0563B4] sm:aspect-[16/10] sm:rounded-3xl lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="@container relative isolate aspect-[16/11] overflow-hidden rounded-2xl bg-[#E9EEF4] sm:aspect-[16/10] sm:rounded-3xl lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[30%] bg-[#04538F]" />
-          <div aria-hidden className="absolute bottom-[12%] left-[7%] h-[16%] w-[86%] rounded-[50%] border border-white/25 bg-[#0563B4]" />
+          {/* photo studio, same as the brand cards: lit back wall, floor, soft light where they meet
+              (blurred solid shapes, no gradients) */}
+          <div aria-hidden className="absolute max-lg:hidden left-[18%] top-[4%] h-[60%] w-[64%] rounded-[50%] bg-white opacity-90 blur-[7cqw]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[30%] bg-[#DCE3EC]" />
+          <div aria-hidden className="absolute max-lg:hidden inset-x-[-5%] bottom-[27%] h-[6%] bg-[#F3F6FA] blur-[1.6cqw]" />
+          <div aria-hidden className="absolute max-lg:hidden bottom-[6%] left-[16%] h-[20%] w-[68%] rounded-[50%] bg-[#EAEFF5] blur-[3cqw]" />
 
-          <div className="absolute inset-x-4 top-4 flex items-center justify-between text-white sm:inset-x-6 sm:top-6">
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between text-[#0E1116] sm:inset-x-6 sm:top-6">
             <span className="inline-flex items-center gap-2 text-[12px] font-semibold sm:text-[14px]">
-              <ScanSearch size={16} />
+              <ScanSearch size={16} className="text-[#0563B4]" />
               {done === CHECKS.length ? "All points covered" : "Scanning the car"}
             </span>
-            <span className="text-[12px] font-semibold tabular-nums text-white/80 sm:text-[14px]">
+            <span className="rounded-full bg-[#0563B4] px-2.5 py-0.5 text-[12px] font-semibold tabular-nums text-white sm:text-[13px]">
               {done}/{CHECKS.length}
             </span>
           </div>
 
           <div data-car dir="ltr" className="absolute inset-x-[7%] bottom-[15%]">
-            <div aria-hidden className="absolute bottom-[3%] left-[10%] h-[10%] w-[80%] rounded-[50%] bg-[#0E1116]/40 blur-md" />
+            {/* reflection in the glossy floor (the photo has 20 of 1200 px under the wheels) and the car's shadows */}
+            <div aria-hidden className="absolute max-lg:hidden inset-x-0 top-[calc(100%-2.6cqw)] h-[10cqw] overflow-hidden opacity-[0.13] blur-[0.25cqw]">
+              <Image src="/images/brands/german-cars/mercedes-cla-v3.webp" alt="" width={1200} height={554} sizes="(min-width: 1024px) 48vw, 80vw" className="block h-auto w-full -scale-y-100" />
+            </div>
+            <div aria-hidden className="absolute max-lg:hidden bottom-[-0.6cqw] left-[3%] h-[4.5cqw] w-[94%] rounded-[50%] bg-[#0E1116]/20 blur-[1.5cqw]" />
+            <div aria-hidden className="absolute bottom-[0.8cqw] left-[9%] h-[1.6cqw] w-[82%] rounded-[50%] bg-[#0E1116]/55 blur-[0.6cqw]" />
             <div data-body className="relative origin-bottom">
               <Image
                 src="/images/brands/german-cars/mercedes-cla-v3.webp"
@@ -141,7 +150,7 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
 
             {/* scan line, a little taller than the car */}
             <div data-sweep aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-[4%] -top-[8%]">
-              <span data-line className="absolute inset-y-0 left-0 w-[2px] bg-white opacity-0" />
+              <span data-line className="absolute inset-y-0 left-0 w-[2px] bg-[#0563B4] opacity-0" />
             </div>
 
             {CHECKS.map((c, i) => (

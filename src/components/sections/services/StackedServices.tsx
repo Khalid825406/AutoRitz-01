@@ -21,6 +21,10 @@ const HEIGHT = 424;
 const GAP = 16;
 const TOP = 86;
 const DECK = 9;
+/** Space between the glass box and the card's edge. */
+const INSET = 12;
+/** Small, already blurred copy of a photo: looks like frosted glass, but costs nothing while scrolling. */
+const blurred = (src: string) => src.replace(/\/([^/]+)$/, "/blur/$1");
 
 /**
  * Services on phones: full-photo cards that stack while the page scrolls normally. Each card stops under the
@@ -37,16 +41,11 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
     const mm = gsap.matchMedia();
 
     mm.add("(max-width: 639.98px) and (prefers-reduced-motion: no-preference)", () => {
-      cards.forEach((card, i) => {
+      cards.forEach((_, i) => {
         // measured from the list, not from the cards: those are sticky, so their own position keeps changing
         const place = i * (HEIGHT + GAP);
         const stops = TOP + i * DECK;
 
-        gsap.fromTo(
-          card.querySelector("img"),
-          { scale: 1.18 },
-          { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: `top+=${place} bottom`, end: `top+=${place} ${stops}px`, scrub: true } },
-        );
         if (i === 0) return;
         gsap
           .timeline({
@@ -73,7 +72,21 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
               <article data-card className="relative h-full origin-top overflow-hidden rounded-[28px] bg-[#0E1116] ring-1 ring-white">
                 <Image src={s.image} alt={s.title} fill sizes="90vw" className="object-cover" />
 
-                <div className="absolute inset-x-3 bottom-3 rounded-[20px] border border-white/30 bg-[#0E1116]/40 p-4 backdrop-blur-lg backdrop-saturate-150 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
+                <div
+                  style={{ left: INSET, right: INSET, bottom: INSET }}
+                  className="absolute isolate overflow-hidden rounded-[20px] p-4 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]"
+                >
+                  {/* frosted glass: the blurred photo lies exactly over the sharp one */}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- about 2 KB, already the right size */}
+                  <img
+                    src={blurred(s.image)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ height: HEIGHT, width: `calc(100% + ${INSET * 2}px)`, left: -INSET, bottom: -INSET }}
+                    className="absolute -z-10 max-w-none object-cover"
+                  />
+                  <span aria-hidden className="absolute inset-0 -z-10 rounded-[20px] border border-white/30 bg-[#0E1116]/40" />
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white">
                       <Icon size={19} strokeWidth={1.9} />

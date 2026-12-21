@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, type Variants } from "motion/react";
@@ -26,23 +27,44 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
+/** Photos are Ritz Auto Care's own (number plates already blurred). */
 const BENEFITS = [
-  { icon: Truck, title: "Free Pick-up & Drop-off", text: "Convenient vehicle collection and delivery from your home or office." },
-  { icon: ShieldCheck, title: "Free General Inspection", text: "A detailed multi-point check to help identify potential vehicle issues." },
-  { icon: Droplets, title: "Free Exterior Car Wash", text: "A fresh, clean finish with every service booking." },
+  {
+    icon: Truck,
+    title: "Free Pick-up & Drop-off",
+    text: "Convenient vehicle collection and delivery from your home or office.",
+    image: "/images/roadside/hero.webp",
+    alt: "Customer's Audi on a Ritz Auto Care flatbed truck",
+    focus: "50% 70%",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Free General Inspection",
+    text: "A detailed multi-point check to help identify potential vehicle issues.",
+    image: "/images/services/workshop/vehicle-inspection.webp",
+    alt: "Diagnostic tablet connected to a car during an inspection",
+    focus: "60% 50%",
+  },
+  {
+    icon: Droplets,
+    title: "Free Exterior Car Wash",
+    text: "A fresh, clean finish with every service booking.",
+    image: "/images/services/workshop/car-detailing.webp",
+    alt: "Freshly washed black Porsche Panamera in the Ritz Auto Care workshop",
+    focus: "50% 35%",
+  },
 ];
 
-/** Icon pops in, the "Free" label lands like a stamp, then text and line follow. Added to `tl` from `at` on. */
+/** Icon pops in, the "Free" label lands like a stamp, then the text follows. Added to `tl` from `at` on. */
 function openCard(tl: gsap.core.Timeline, card: Element, at: number) {
   const q = gsap.utils.selector(card);
   tl.fromTo(q("[data-icon]"), { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, at)
     .fromTo(q("[data-stamp]"), { scale: 2, rotation: -14, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.2, ease: "power2.in" }, at + 0.12)
-    .fromTo(q("[data-text]"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.06, ease: "power1.out" }, at + 0.15)
-    .fromTo(q("[data-rule]"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "none" }, at + 0.35);
+    .fromTo(q("[data-text]"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.06, ease: "power1.out" }, at + 0.15);
 }
 
 /**
- * Three free extras. Tied to the scroll with GSAP (scrolling back plays it backwards): the cards
+ * Three free extras, each with a real photo from the workshop. Tied to the scroll with GSAP (scrolling back plays it backwards): the cards
  * start as a fanned pile in the middle and deal out to their places, side by side or, on phones, up and down.
  */
 export default function BenefitsSection() {
@@ -98,26 +120,36 @@ export default function BenefitsSection() {
             ref={list}
             className="relative mt-8 grid grid-cols-1 gap-3 sm:mt-14 sm:gap-6 md:grid-cols-3"
           >
-            {BENEFITS.map(({ icon: Icon, title, text }, i) => (
+            {BENEFITS.map(({ icon: Icon, title, text, image, alt, focus }, i) => (
               <li key={title}>
                 <div data-move className="h-full">
-                  <div
-                    className="group relative flex h-full items-start gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] sm:p-7 md:block transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)]"
-                  >
-                    <span className="pointer-events-none absolute right-5 top-4 hidden text-4xl md:block font-bold leading-none text-slate-100 tabular-nums sm:right-6 sm:top-5 sm:text-5xl transition-colors group-hover:text-[#EAF4FC]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span data-icon className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white sm:h-14 sm:w-14 sm:rounded-2xl">
-                      <Icon size={24} strokeWidth={1.8} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <span data-stamp className="inline-flex items-center gap-1 rounded-full border border-[#0563B4]/20 bg-[#EAF4FC] px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#0563B4] md:mt-6 md:gap-1.5 md:px-3 md:py-1 md:text-[10px]">
+                  {/* real photo filling the card; the text sits on it in a dark glass panel */}
+                  <div className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#0E1116] transition-transform duration-300 hover:-translate-y-1 md:aspect-[4/3]">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(min-width: 768px) 32vw, 92vw"
+                      style={{ objectPosition: focus }}
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-3 top-3 flex items-center justify-between">
+                      <span data-stamp className="inline-flex items-center gap-1 rounded-full bg-[#0563B4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                         <Check size={11} strokeWidth={3} />
                         Free
                       </span>
-                      <h3 data-text className="mt-1.5 text-[15px] font-semibold leading-snug text-[#0E1116] md:mt-4 md:text-lg">{title}</h3>
-                      <p data-text className="mt-1 text-[13px] leading-snug text-slate-600 md:mt-2 md:text-[14px] md:leading-relaxed">{text}</p>
-                      <span data-rule className="mt-6 hidden h-[2px] w-8 origin-left bg-[#0563B4] transition-[width] duration-500 group-hover:w-16 md:block" />
+                      <span className="rounded-full bg-[#0E1116]/70 px-2.5 py-1 text-[11px] font-bold tabular-nums text-white">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0E1116]/70 p-3 lg:bg-[#0E1116]/55 lg:backdrop-blur-md sm:p-3.5">
+                      <span data-icon className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0563B4] text-white">
+                        <Icon size={18} strokeWidth={1.8} />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 data-text className="text-[15px] font-semibold leading-snug text-white sm:text-base">{title}</h3>
+                        <p data-text className="mt-0.5 text-[12.5px] leading-snug text-white/80 sm:text-[13px]">{text}</p>
+                      </div>
                     </div>
                   </div>
                 </div>

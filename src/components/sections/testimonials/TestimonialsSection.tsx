@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -20,6 +21,7 @@ import GlassPill from "@/components/ui/GlassPill";
 import GoogleLogo from "@/components/ui/GoogleLogo";
 import { SHOWROOM_CLIPS } from "@/components/ui/showroom-clips";
 import CountUp from "@/components/motion/CountUp";
+import { useDesktop } from "@/components/motion/useDesktop";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { REVIEW_SUMMARY, testimonials, type Testimonial } from "@/data/testimonials";
@@ -122,13 +124,16 @@ const MAX_BOOST = 7;
 /**
  * Endless auto-sliding row. The list is rendered twice and the track wraps every copy-width, so the loop is
  * seamless. "left": cards travel right→left; "right": left→right. Pauses on hover/focus. Visitors who prefer
- * reduced motion get a still row. Scrolling the page speeds the row up and leans the cards a little.
+ * reduced motion get a still row. On desktop, scrolling the page speeds the row up and leans the cards a little.
  */
 function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "left" | "right" }) {
   const reduce = useReducedMotion();
   const copy = useRef<HTMLUListElement>(null);
   const width = useRef(0);
   const paused = useRef(false);
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box); // rest while off screen
+  const desktop = useDesktop();
   const offset = useMotionValue(0);
   const { scrollY } = useScroll();
   const scrollSpeed = useSpring(useVelocity(scrollY), { stiffness: 120, damping: 30 }); // px per second, smoothed
@@ -154,14 +159,15 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
   }, [offset]);
 
   useAnimationFrame((_, delta) => {
-    if (reduce || paused.current) return;
-    const boost = Math.min(MAX_BOOST, 1 + Math.abs(scrollSpeed.get()) / 300);
+    if (reduce || !inView || paused.current) return;
+    const boost = !desktop ? 1 : Math.min(MAX_BOOST, 1 + Math.abs(scrollSpeed.get()) / 300);
     const step = (SPEED * boost * Math.min(delta, 50)) / 1000; // capped: no jump after returning to the tab
     offset.set(offset.get() + (direction === "left" ? -step : step));
   });
 
   return (
     <div
+      ref={box}
       dir="ltr"
       className="flex overflow-hidden"
       onMouseEnter={() => (paused.current = true)}
@@ -178,7 +184,7 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
             className="flex shrink-0 items-stretch gap-4 pr-4"
           >
             {row.map((t, i) => (
-              <motion.li key={`${c}-${i}`} style={{ skewX: reduce ? 0 : lean }} className="w-[300px] shrink-0 sm:w-[400px]">
+              <motion.li key={`${c}-${i}`} style={desktop && !reduce ? { skewX: lean } : undefined} className="w-[300px] shrink-0 sm:w-[400px]">
                 <ReviewCard t={t} hidden={c === 1} />
               </motion.li>
             ))}
@@ -205,12 +211,6 @@ export default function TestimonialsSection() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        q("[data-bg]"),
-        { scale: 1.3 },
-        { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } },
-      );
-
       const stats = q("[data-stats]")[0];
       gsap
         .timeline({ scrollTrigger: { trigger: stats, start: "top 96%", end: "top 60%", scrub: 0.4 } })
@@ -224,6 +224,15 @@ export default function TestimonialsSection() {
           { xPercent: 0, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: row, start: "top 98%", end: "top 58%", scrub: 0.5 } },
         );
       });
+    });
+
+    // zooming a playing video is too heavy for phones
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        q("[data-bg]"),
+        { scale: 1.3 },
+        { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } },
+      );
     });
 
     return () => mm.revert();

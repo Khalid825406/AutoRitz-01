@@ -70,13 +70,16 @@ export default function Hero({ onBook }: HeroProps) {
     if (!el) return;
     const q = gsap.utils.selector(el);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap
+    mm.add({ desktop: "(min-width: 1024px)", motion: "(prefers-reduced-motion: no-preference)" }, (ctx) => {
+      const { desktop, motion: allowed } = ctx.conditions as { desktop: boolean; motion: boolean };
+      if (!allowed) return;
+      const tl = gsap
         .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
-        .fromTo(q("[data-hero-bg]"), { yPercent: 0, scale: 1 }, { yPercent: 14, scale: 1.16, duration: 1 }, 0)
         .fromTo(q("[data-hero-text]"), { y: 0 }, { y: -90, duration: 1 }, 0)
         // stays fully readable for the first third of the way, so the buttons never look disabled
         .fromTo(q("[data-hero-text]"), { opacity: 1 }, { opacity: 0, duration: 0.5 }, 0.35);
+      // moving and zooming a playing video is too heavy for phones
+      if (desktop) tl.fromTo(q("[data-hero-bg]"), { yPercent: 0, scale: 1 }, { yPercent: 14, scale: 1.16, duration: 1 }, 0);
     });
     return () => mm.revert();
   }, []);

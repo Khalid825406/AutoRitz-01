@@ -4,10 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Loader2, Maximize2, Radio, Video } from "lucide-react";
 
 import TextReveal from "@/components/motion/TextReveal";
+import { useDesktop } from "@/components/motion/useDesktop";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { SOCIAL_LINKS, WORKSHOP_CAMERAS } from "@/config/site";
@@ -94,12 +95,16 @@ function PreviewBadge({ size = "md" }: { size?: "sm" | "md" }) {
 
 /** The workshop photo of a camera, slowly drifting with grain — used for previews. */
 function PhotoFeed({ cam, big, reduce, dim }: { cam: Camera; big?: boolean; reduce: boolean | null; dim?: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box);
+  const desktop = useDesktop();
   return (
     <>
+      <div ref={box} aria-hidden className="absolute inset-0" />
       <motion.div
         className="absolute inset-0"
-        animate={reduce ? undefined : { scale: [1.02, 1.1], x: ["0%", "-2.5%"], y: ["0%", "-1.5%"] }}
-        transition={{ duration: big ? 22 : 30, ease: "linear", repeat: Infinity, repeatType: "mirror" }}
+        animate={reduce || !inView || !(desktop || big) ? { scale: 1.02, x: "0%", y: "0%" } : { scale: [1.02, 1.1], x: ["0%", "-2.5%"], y: ["0%", "-1.5%"] }}
+        transition={reduce || !inView || !(desktop || big) ? { duration: 0 } : { duration: big ? 22 : 30, ease: "linear", repeat: Infinity, repeatType: "mirror" }}
       >
         <Image
           src={cam.poster}
@@ -110,7 +115,7 @@ function PhotoFeed({ cam, big, reduce, dim }: { cam: Camera; big?: boolean; redu
         />
       </motion.div>
       <div aria-hidden className={`absolute inset-0 ${dim ? "bg-black/75" : "bg-black/20"}`} />
-      <div aria-hidden className="absolute inset-0 opacity-[0.10] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
+      <div aria-hidden className="absolute inset-0 opacity-[0.10] mix-blend-overlay max-lg:hidden" style={{ backgroundImage: GRAIN }} />
     </>
   );
 }
@@ -139,12 +144,20 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
     if (!el) return;
     const q = gsap.utils.selector(el);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // the switch-on effect re-clips the whole screen on every frame: too heavy for phones
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap
         .timeline({ scrollTrigger: { trigger: el, start: "top 82%", end: "top 28%", scrub: 0.4 } })
         .fromTo(q("[data-monitor]"), { clipPath: "inset(49.4% 46% 49.4% 46%)" }, { clipPath: "inset(49.4% 0% 49.4% 0%)", duration: 0.25, ease: "power1.in" }, 0)
         .to(q("[data-monitor]"), { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out" }, 0.25)
         .fromTo(q("[data-flash]"), { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 0.3);
+    });
+    mm.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 96%", end: "top 55%", scrub: 0.4 } })
+        .fromTo(q("[data-monitor]"), { y: 50, scale: 0.94, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1 }, 0);
+    });
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const wall = q("[data-wall]")[0];
       gsap.fromTo(
         q("[data-wall] > li"),

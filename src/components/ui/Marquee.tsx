@@ -34,7 +34,14 @@ export default function Marquee({
     if (!track.current) return;
     const x = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
     controls.current = animate(track.current, { x }, { duration, ease: "linear", repeat: Infinity });
-    return () => controls.current?.stop();
+    // rest while off screen
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? controls.current?.play() : controls.current?.pause()));
+    const box = track.current.parentElement;
+    if (box) io.observe(box);
+    return () => {
+      io.disconnect();
+      controls.current?.stop();
+    };
   }, [direction, duration]);
 
   return (

@@ -99,8 +99,9 @@ const SPEED_LINES = [
 
 /**
  * Car slider on a light studio stage, animated with GSAP. On every change the old car drives off to the right
- * and the next one drives in from the left: speed lines, a small nose-dive as it brakes, a ring on the
- * turntable where it stops, the brand name rising letter by letter, then a light passing over the bodywork.
+ * and the next one drives in from the left: speed lines, a small nose-dive as it brakes, the brand name rising
+ * letter by letter, then a light passing over the bodywork. The stage is a photo studio: lit back wall, floor,
+ * soft light where they meet, and under each car its shadow and a faint reflection in the glossy floor.
  * With a mouse, car and brand name shift slightly against each other for depth.
  * Visitors who prefer reduced motion just see the next car.
  */
@@ -149,7 +150,6 @@ function CarSlider({
       return;
     }
 
-    gsap.set(q("[data-ring]"), { opacity: 0 }); // hidden until the car stops
     const leaving = layer(from);
     gsap.set(others.filter((el) => el !== leaving[0]), { opacity: 0 });
 
@@ -180,10 +180,8 @@ function CarSlider({
       0.3,
     );
 
-    tl.fromTo(q("[data-ring]"), { scale: 0.7, opacity: 0.7 }, { scale: 1.18, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 0.85);
-
     // light over the bodywork, cut to the car's outline with the photo that is already loaded
-    const photo = current[0]?.querySelector("img")?.currentSrc;
+    const photo = current[0]?.querySelector<HTMLImageElement>("[data-body] img")?.currentSrc;
     if (photo) {
       const mask = `url("${photo}")`;
       gsap.set(q(`[data-car="${index}"] [data-glare]`), { maskImage: mask, webkitMaskImage: mask });
@@ -229,7 +227,10 @@ function CarSlider({
   }, [reduce]);
 
   return (
-    <div ref={stage} className="@container relative aspect-[16/10] overflow-hidden bg-[#EEF3F9] sm:aspect-[16/9]">
+    <div ref={stage} className="@container relative isolate aspect-[16/10] overflow-hidden bg-[#E9EEF4] sm:aspect-[16/9]">
+      {/* studio light on the back wall (a blurred solid shape, no gradient) */}
+      <div aria-hidden className="absolute max-lg:hidden left-[18%] top-[2%] h-[62%] w-[64%] rounded-[50%] bg-white opacity-90 blur-[7cqw]" />
+
       {/* brand name as a big, faint backdrop word */}
       <div
         data-depth-word
@@ -245,10 +246,10 @@ function CarSlider({
         ))}
       </div>
 
-      {/* studio floor: solid floor band + a turntable disc the car stands on */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[27%] bg-[#E2EAF4]" />
-      <div aria-hidden className="absolute bottom-[14%] left-[10%] h-[13%] w-[80%] rounded-[50%] border border-white bg-[#D5E0EE]" />
-      <div data-ring aria-hidden className="absolute bottom-[14%] left-[10%] h-[13%] w-[80%] rounded-[50%] border-2 border-[#0563B4] opacity-0" />
+      {/* studio floor, with a soft band of light where it meets the wall and a lit patch under the car */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[30%] bg-[#DCE3EC]" />
+      <div aria-hidden className="absolute max-lg:hidden inset-x-[-5%] bottom-[27%] h-[6%] bg-[#F3F6FA] blur-[1.6cqw]" />
+      <div aria-hidden className="absolute max-lg:hidden bottom-[6%] left-[16%] h-[20%] w-[68%] rounded-[50%] bg-[#EAEFF5] blur-[3cqw]" />
 
       {SPEED_LINES.map((l) => (
         <span
@@ -272,8 +273,14 @@ function CarSlider({
               aria-hidden={!on}
               className={`relative col-start-1 row-start-1 w-full will-change-transform ${on ? "" : "pointer-events-none opacity-0"}`}
             >
-              {/* contact shadow travels with the car */}
-              <div aria-hidden className="absolute bottom-[1.7cqw] left-[13%] h-[3.4cqw] w-[74%] rounded-[50%] bg-[#0E1116]/25 blur-md" />
+              {/* reflection in the glossy floor: the photo flipped at the line the wheels stand on
+                  (every photo has 20 of 1200 px under the wheels = 1.4cqw here), clipped short and softened */}
+              <div aria-hidden className="absolute max-lg:hidden inset-x-0 top-[calc(100%-2.8cqw)] h-[11cqw] overflow-hidden opacity-[0.13] blur-[0.25cqw]">
+                <Image src={c.src} alt="" width={1200} height={c.h} sizes="(min-width: 768px) 45vw, 90vw" className="block h-auto w-full -scale-y-100" />
+              </div>
+              {/* shadows the car casts: a wide soft one and a dark line right under the tyres */}
+              <div aria-hidden className="absolute max-lg:hidden bottom-[-0.6cqw] left-[3%] h-[4.5cqw] w-[94%] rounded-[50%] bg-[#0E1116]/20 blur-[1.5cqw]" />
+              <div aria-hidden className="absolute bottom-[0.8cqw] left-[9%] h-[1.6cqw] w-[82%] rounded-[50%] bg-[#0E1116]/55 blur-[0.6cqw]" />
               <div data-body className="relative origin-bottom">
                 <Image
                   src={c.src}

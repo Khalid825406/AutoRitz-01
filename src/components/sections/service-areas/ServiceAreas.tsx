@@ -2,19 +2,18 @@
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AnimatePresence,
   motion,
   type Variants,
-  useInView,
 } from "motion/react";
 import {
   ArrowRight,
   BadgeCheck,
   CalendarDays,
-  Car,
   Check,
   House,
   MapPin,
@@ -33,6 +32,7 @@ import { GlobeSkeleton, MapSkeleton } from "./AreaSkeletons";
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import CountUp from "@/components/motion/CountUp";
+import { useNearIdle } from "@/components/motion/useNearIdle";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -91,13 +91,21 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
     const q = gsap.utils.selector(el);
     const mm = gsap.matchMedia();
 
+    // reduced motion: the car simply waits at the customer's door
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(q("[data-route-car]"), { left: "100%", xPercent: -100 });
+      gsap.set(q("[data-route-home]"), { backgroundColor: "#0563B4" });
+    });
+
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const panel = q("[data-panel]")[0];
+      // tied to the route itself (it sits at the very bottom of the panel): the car sets off as the route comes
+      // into view and reaches the house when the route is a third of the way down the screen
+      const route = q("[data-route]")[0];
       gsap
-        .timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: panel, start: "top 70%", end: "bottom 62%", scrub: 0.5 } })
+        .timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: route, start: "top bottom", end: "top 35%", scrub: 0.5 } })
         .fromTo(q("[data-route-fill]"), { scaleX: 0 }, { scaleX: 1 }, 0)
-        .fromTo(q("[data-route-car]"), { left: "0%" }, { left: "100%" }, 0)
-        .fromTo(q("[data-route-home]"), { scale: 0.6, opacity: 0.4 }, { scale: 1.15, opacity: 1, duration: 0.15, ease: "back.out(3)" }, 0.9);
+        .fromTo(q("[data-route-car]"), { left: "0%", xPercent: 0 }, { left: "100%", xPercent: -100 }, 0)
+        .fromTo(q("[data-route-home]"), { scale: 1, backgroundColor: "rgba(255,255,255,0.1)" }, { scale: 1.1, backgroundColor: "#0563B4", duration: 0.1, ease: "back.out(3)" }, 0.9);
 
       const stats = q("[data-stats]")[0];
       gsap
@@ -116,6 +124,10 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
       gsap
         .timeline({ scrollTrigger: { trigger: maps, start: "top 94%", end: "top 40%", scrub: 0.5 } })
         .fromTo(q("[data-globe]"), { x: -110, opacity: 0.1 }, { x: 0, opacity: 1, duration: 0.6, ease: "power1.out" }, 0);
+    });
+
+    // clipping the whole map on every frame is too heavy for phones
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const map = q("#areas-map")[0];
       gsap.fromTo(
         map,
@@ -130,7 +142,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
   useScrollRefresh(root);
 
   const mapBox = useRef<HTMLDivElement>(null);
-  const mapNear = useInView(mapBox, { margin: "800px", once: true });
+  const mapNear = useNearIdle(mapBox, "800px");
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<string>(ALL);
   const [selected, setSelected] = useState<string | null>(null);
@@ -177,16 +189,16 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
         <div className="site-container">
           {/* ================= HERO PANEL ================= */}
           <div data-panel className="relative overflow-hidden rounded-3xl bg-[#0E1116] px-6 pb-24 pt-12 sm:px-12 sm:pt-14 lg:px-16 lg:pb-28 lg:pt-16">
-            {/* subtle dotted "map" texture */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage:
-                  "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)",
-                backgroundSize: "22px 22px",
-              }}
+            {/* the Ritz Auto Care building and recovery truck (phone number on the sign blurred),
+                dimmed with a solid dark layer so the heading and search stay clear */}
+            <Image
+              src="/images/home/ritz-building.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 90vw, 100vw"
+              className="pointer-events-none object-cover object-[50%_45%]"
             />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0E1116]/80" />
 
             <motion.div
               variants={heroV}
@@ -304,15 +316,30 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
             </motion.div>
 
             {/* route from the workshop to the customer, in the free strip above the numbers */}
-            <div aria-hidden dir="ltr" className="absolute inset-x-6 bottom-[4.25rem] flex items-center gap-2 text-white sm:inset-x-12 lg:inset-x-16 lg:bottom-[4.75rem]">
-              <Wrench size={15} className="shrink-0 text-white/70" />
+            <div data-route aria-hidden dir="ltr" className="absolute inset-x-6 bottom-[4.25rem] flex items-center gap-2 text-white sm:inset-x-12 lg:inset-x-16 lg:bottom-[4.75rem]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/80 sm:text-[12px]">
+                <Wrench size={13} />
+                Workshop
+              </span>
               <div className="relative h-0 flex-1 border-t-2 border-dashed border-white/25">
                 <span data-route-fill className="absolute inset-x-0 -top-[2px] h-[2px] origin-left bg-[#4B9DE0]" />
-                <span data-route-car className="absolute -top-[13px] left-full -ml-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#0563B4]">
-                  <Car size={14} />
+                {/* a real car photo drives the route, its front bumper level with the end of the blue line (GSAP moves it:
+                    left 0 → 100% and back by its own width); the picture has 16.3% empty space under the wheels */}
+                <span data-route-car className="absolute bottom-0 left-0 block aspect-[800/282] w-14 sm:w-[72px]">
+                  <Image
+                    src="/images/roadside/convertible-still.webp"
+                    alt=""
+                    width={800}
+                    height={282}
+                    sizes="72px"
+                    className="relative top-[16.3%] block h-auto w-full"
+                  />
                 </span>
               </div>
-              <House data-route-home size={17} className="ml-2 shrink-0" />
+              <span data-route-home className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white sm:text-[12px]">
+                <House size={13} />
+                You
+              </span>
             </div>
           </div>
 

@@ -80,12 +80,13 @@ function BeforeAfter({
   const touched = useRef(false);
   const [pos, setPos] = useState(50);
 
-  // Scrolling moves the handle from the "before" side to the middle, until the visitor takes over the slider
+  // On desktop, scrolling moves the handle from the "before" side to the middle, until the visitor takes over
+  // the slider. Not on phones: redrawing the photo on every scroll frame made scrolling stutter there.
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const follow = (self: ScrollTrigger) => {
         if (!touched.current) setPos(96 - 46 * self.progress);
       };

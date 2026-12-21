@@ -9,6 +9,7 @@ import type { GlobeConfig } from "@/components/ui/globe";
 import { globeArcs } from "@/data/globe-arcs";
 import { DUBAI_CENTER, SERVICE_AREAS } from "@/data/service-areas";
 
+import { useNearIdle } from "@/components/motion/useNearIdle";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { GlobeSkeleton } from "./AreaSkeletons";
 // Aceternity globe (three-globe + React Three Fiber) — browser only.
@@ -60,10 +61,11 @@ function ReportUnavailable({ onMount }: { onMount?: () => void }) {
 export default function DubaiGlobe({ onUnavailable }: { onUnavailable?: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   // Only render frames while the globe is on screen — saves GPU for the hero car.
-  const inView = useInView(ref, { margin: "200px" });
+  const inView = useInView(ref);
   // Don't create the globe's WebGL context until the visitor scrolls near it — on load the hero car
   // is the only 3D canvas, which keeps the GPU (and weak laptop graphics) much calmer.
-  const near = useInView(ref, { margin: "600px", once: true });
+  // It also waits for a pause in scrolling: building the globe takes the phone a moment.
+  const near = useNearIdle(ref, "600px");
 
   return (
     <motion.div
