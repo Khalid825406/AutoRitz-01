@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { motion, useInView } from "motion/react";
 
@@ -46,6 +46,27 @@ const globeConfig: GlobeConfig = {
 };
 
 
+let webglOk: boolean | undefined;
+/**
+ * Can this page get a WebGL context right now? Checked once with a throw-away canvas (released straight away).
+ * Fails e.g. when the browser has blocked WebGL for the page after repeated context losses ("Web page caused
+ * context loss and was blocked"), on old devices, or with hardware acceleration turned off. Asking first means
+ * three.js never tries, so nothing is logged as an error.
+ */
+function canUseWebGL() {
+  if (webglOk === undefined) {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2") ?? document.createElement("canvas").getContext("webgl");
+      webglOk = !!gl && !gl.isContextLost();
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      webglOk = false;
+    }
+  }
+  return webglOk;
+}
+const noSubscribe = () => () => {};
+
 /** Calls `onMount` once — used as the error fallback so the parent can hide the globe column. */
 function ReportUnavailable({ onMount }: { onMount?: () => void }) {
   useEffect(() => {
@@ -56,7 +77,7 @@ function ReportUnavailable({ onMount }: { onMount?: () => void }) {
 
 /**
  * Interactive 3D globe (Aceternity UI) that opens on Dubai and slowly rotates.
- * Uses WebGL — if it can't start, `onUnavailable` is called and nothing is rendered.
+ * Uses WebGL — if the browser can't give it a WebGL context, `onUnavailable` is called and nothing is rendered.
  */
 export default function DubaiGlobe({ onUnavailable }: { onUnavailable?: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -66,6 +87,8 @@ export default function DubaiGlobe({ onUnavailable }: { onUnavailable?: () => vo
   // is the only 3D canvas, which keeps the GPU (and weak laptop graphics) much calmer.
   // It also waits for a pause in scrolling: building the globe takes the phone a moment.
   const near = useNearIdle(ref, "600px");
+  // asked only once the globe is about to be built
+  const webgl = useSyncExternalStore(noSubscribe, () => (near ? canUseWebGL() : true), () => true);
 
   return (
     <motion.div
@@ -80,7 +103,9 @@ export default function DubaiGlobe({ onUnavailable }: { onUnavailable?: () => vo
     >
       <ErrorBoundary name="DubaiGlobe" fallback={<ReportUnavailable onMount={onUnavailable} />}>
         {/* until the visitor scrolls near (and while three.js loads) the globe shows a skeleton */}
-        {near ? (
+        {!webgl ? (
+          <ReportUnavailable onMount={onUnavailable} />
+        ) : near ? (
           <World data={globeArcs} globeConfig={globeConfig} frameloop={inView ? "always" : "never"} />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">

@@ -60,8 +60,8 @@ export default function CallAdvisor() {
       >
         {/* label pill — tucked under the button like a speech bubble; shows "Calling…" while ringing */}
         <span
-          className={`-mr-4 grid min-w-[8.5rem] rounded-full bg-white py-2 pl-4 pr-7 text-[15px] font-medium shadow-[0_6px_20px_rgba(15,23,42,0.18)] ring-1 ring-black/5 transition-colors sm:min-w-[9.75rem] sm:py-2.5 sm:pl-5 sm:pr-8 sm:text-[17px] ${
-            ringing ? "text-[#E10600]" : "text-[#1f2937] group-hover:text-[#E10600]"
+          className={`-mr-4 grid min-w-[7rem] rounded-full bg-white py-1.5 pl-3 pr-6 text-[13px] font-medium ring-1 ring-slate-200 transition-colors sm:min-w-[9.75rem] sm:py-2.5 sm:pl-5 sm:pr-8 sm:text-[17px] ${
+            ringing ? "text-[#0563B4]" : "text-[#0E1116] group-hover:text-[#0563B4]"
           }`}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -95,16 +95,16 @@ export default function CallAdvisor() {
           </AnimatePresence>
         </span>
 
-        {/* round button with the waving advisor inside + soft red pulse */}
+        {/* round button with the waving advisor inside, a thin logo-blue ring and a calm pulse (no glow) */}
         <span className={`relative flex ${ROUND} shrink-0 items-center justify-center`}>
           <motion.span
             aria-hidden
-            className="absolute inset-0 rounded-full bg-[#FF1A1A]"
-            animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+            className="absolute inset-0 rounded-full bg-[#0563B4]"
+            animate={{ scale: [1, 1.3], opacity: [0.3, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
           />
           <span
-            className="relative h-full w-full overflow-hidden rounded-full bg-[#D6E9F9] shadow-[0_10px_24px_-6px_rgba(255,0,0,0.55)] ring-4 ring-[#FF0000] transition-transform duration-300 group-hover:scale-105 group-focus-visible:ring-[#0563B4]">
+            className="relative h-full w-full overflow-hidden rounded-full bg-[#D6E9F9] ring-[3px] ring-[#0563B4] transition-transform duration-300 group-hover:scale-105 group-focus-visible:ring-[#0563B4]">
             {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP must not be re-encoded by next/image */}
             <img
               src="/images/advisor/advisor-128.webp"
@@ -124,7 +124,7 @@ export default function CallAdvisor() {
             initial={false}
             animate={ringing ? { scale: [0, 0, 1.25, 1] } : { scale: 1 }}
             transition={ringing ? { duration: 1.3, times: [0, 0.62, 0.85, 1] } : { duration: 0.2 }}
-            className="absolute -right-0.5 -top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#FF0000] text-white ring-2 ring-white sm:h-7 sm:w-7"
+            className="absolute -right-0.5 -top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#0563B4] text-white ring-2 ring-white sm:h-7 sm:w-7"
           >
             <Phone size={13} fill="currentColor" strokeWidth={0} className="sm:size-[15px]" />
           </motion.span>
@@ -137,7 +137,7 @@ export default function CallAdvisor() {
                 <motion.span
                   key={`trail-${ringId}-${i}`}
                   aria-hidden
-                  className="pointer-events-none absolute -right-0.5 -top-0.5 z-10 h-2 w-2 translate-x-2 translate-y-2 rounded-full bg-[#FF1A1A] sm:h-2.5 sm:w-2.5"
+                  className="pointer-events-none absolute -right-0.5 -top-0.5 z-10 h-2 w-2 translate-x-2 translate-y-2 rounded-full bg-[#0563B4] sm:h-2.5 sm:w-2.5"
                   initial={{ x: 0, y: 0, opacity: 0 }}
                   animate={{ x: [0, -78, -175], y: [0, -22, -125], opacity: [0, 0.7 - i * 0.18, 0] }}
                   transition={{ duration: 0.95, delay: delay + 0.05, ease: [0.3, 0, 0.4, 1], times: [0, 0.45, 1] }}
@@ -146,7 +146,7 @@ export default function CallAdvisor() {
               <motion.span
                 key={`fly-${ringId}`}
                 aria-hidden
-                className="pointer-events-none absolute -right-0.5 -top-0.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-[#FF0000] text-white shadow-[0_8px_18px_-4px_rgba(255,0,0,0.6)] ring-2 ring-white sm:h-7 sm:w-7"
+                className="pointer-events-none absolute -right-0.5 -top-0.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-[#0563B4] text-white ring-2 ring-white sm:h-7 sm:w-7"
                 initial={{ x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 }}
                 animate={{ x: [0, -78, -175], y: [0, -22, -125], scale: [1, 1.45, 0.55], rotate: [0, -22, 14], opacity: [1, 1, 0] }}
                 transition={{ duration: 0.95, ease: [0.3, 0, 0.4, 1], times: [0, 0.45, 1] }}

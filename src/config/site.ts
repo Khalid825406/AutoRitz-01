@@ -84,10 +84,8 @@ export const whatsappLink = (text = "Hi Ritz Auto Care, I need roadside assistan
 export const SITE_CONTACT = {
   phone: CONTACT.phone,
   email: "info@ritzautocare.ae",
-  /** Main WhatsApp (bookings / enquiries). */
+  /** The one WhatsApp number for every chat button (bookings, enquiries and roadside help). */
   whatsapp: "971567807979",
-  /** WhatsApp used by the roadside "Book Now" buttons on the original site. */
-  whatsappRoadside: "971507860493",
   /** Workshop address as shown on the original contact page. */
   address: "(DIP) 1 - Warehouse 35, Street 59 - near AIKO MALL - Dubai Investment Park First - Dubai",
   /** Google Maps link from the original contact page. */

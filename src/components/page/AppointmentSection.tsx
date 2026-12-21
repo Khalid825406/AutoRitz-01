@@ -81,7 +81,7 @@ export default function AppointmentSection({
   };
 
   const contacts = [
-    { icon: MessageCircle, label: "WhatsApp", value: `+${SITE_CONTACT.whatsapp}`, href: waLink(SITE_CONTACT.whatsapp), ltr: true },
+    { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: waLink(SITE_CONTACT.whatsapp), ltr: false },
     { icon: Phone, label: "Toll free", value: SITE_CONTACT.phone, href: `tel:${SITE_CONTACT.phone}`, ltr: true },
     { icon: Mail, label: "Email", value: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ltr: true },
     // workshop address — opens Google Maps

@@ -21,8 +21,6 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
 };
 
-/** "+971567807979" → "+971 567 807979" (as shown on the original page) */
-const displayPhone = `+${SITE_CONTACT.whatsapp.slice(0, 3)} ${SITE_CONTACT.whatsapp.slice(3, 6)} ${SITE_CONTACT.whatsapp.slice(6)}`;
 
 export default function AboutUsPage() {
   return (
@@ -82,7 +80,7 @@ export default function AboutUsPage() {
             </ul>
 
             <a
-              href={`tel:+${SITE_CONTACT.whatsapp}`}
+              href={`tel:${SITE_CONTACT.phone}`}
               className="group mt-8 sm:mt-10 inline-flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-[#F7FAFD] p-4 pr-6 transition-colors hover:border-[#0563B4]/40"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white">
@@ -90,7 +88,7 @@ export default function AboutUsPage() {
               </span>
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{ABOUT.callLabel}</span>
-                <span className="block text-lg font-bold text-[#0E1116]">{displayPhone}</span>
+                <span dir="ltr" className="block text-lg font-bold text-[#0E1116]">Toll free {SITE_CONTACT.phone}</span>
               </span>
             </a>
           </motion.div>

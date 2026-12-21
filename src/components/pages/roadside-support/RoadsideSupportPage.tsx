@@ -60,7 +60,7 @@ export default function RoadsideSupportPage() {
             Call {SITE_CONTACT.phone}
           </a>
           <a
-            href={waLink(SITE_CONTACT.whatsappRoadside, "Hi Ritz Auto Care, I need roadside assistance.")}
+            href={waLink(SITE_CONTACT.whatsapp, "Hi Ritz Auto Care, I need roadside assistance.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
@@ -122,7 +122,7 @@ export default function RoadsideSupportPage() {
                   </span>
                   <h3 className="relative mt-6 text-xl font-semibold text-[#0E1116]">{name}</h3>
                   <a
-                    href={waLink(SITE_CONTACT.whatsappRoadside, `Hi Ritz Auto Care, I need ${name}.`)}
+                    href={waLink(SITE_CONTACT.whatsapp, `Hi Ritz Auto Care, I need ${name}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0563B4] transition-colors hover:text-[#0E1116]"

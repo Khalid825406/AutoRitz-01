@@ -188,7 +188,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={waLink(SITE_CONTACT.whatsappRoadside, `Hi Ritz Auto Care, I'd like to book a service for my ${detail.fullName}.`)}
+                  href={waLink(SITE_CONTACT.whatsapp, `Hi Ritz Auto Care, I'd like to book a service for my ${detail.fullName}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#D9DEE5]"

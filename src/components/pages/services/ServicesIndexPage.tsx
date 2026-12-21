@@ -47,7 +47,8 @@ export default function ServicesIndexPage() {
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#D9DEE5]"
           >
-            <MessageCircle size={16} />+{SITE_CONTACT.whatsapp}
+            <MessageCircle size={16} />
+            WhatsApp
           </a>
           <a
             href={`tel:${SITE_CONTACT.phone}`}

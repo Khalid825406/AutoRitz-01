@@ -249,7 +249,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="text-[13px] text-[#A3ABB6] transition-colors hover:text-white"
                   >
-                    +{SITE_CONTACT.whatsapp}
+                    Chat on WhatsApp
                   </a>
                 </div>
               </div>

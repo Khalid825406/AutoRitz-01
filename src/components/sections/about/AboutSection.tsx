@@ -155,7 +155,15 @@ export default function AboutSection({
 
       // garage door rolls up, the car comes forward, then the small cards slide out
       gsap
-        .timeline({ scrollTrigger: { trigger: photo, start: "top 82%", end: "top 22%", scrub: 0.5 } })
+        // on phones it starts as soon as the photo peeks in and is fully open by mid-screen
+        .timeline({
+          scrollTrigger: {
+            trigger: photo,
+            start: () => (window.innerWidth < 1024 ? "top bottom" : "top 82%"),
+            end: () => (window.innerWidth < 1024 ? "top 50%" : "top 22%"),
+            scrub: 0.4,
+          },
+        })
         .fromTo(q("[data-door]"), { y: 0, yPercent: 0 }, { y: 0, yPercent: -101, duration: 0.7, ease: "power1.inOut" }, 0) // y: 0 clears the parked CSS position
         .fromTo(img, { scale: 1.4 }, { scale: 1.15, duration: 0.8, ease: "none" }, 0)
         .fromTo(q("[data-frame]"), { x: 0, y: 0 }, { x: 16, y: 16, duration: 0.4, ease: "power1.out" }, 0.3)

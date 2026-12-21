@@ -23,8 +23,6 @@ const TAGS = [
   { icon: Award, label: "Quality Service" },
 ];
 
-/** "+971567807979" → "+971 5678 07979" (as shown on the original page) */
-const displayWhatsapp = `+${SITE_CONTACT.whatsapp.slice(0, 3)} ${SITE_CONTACT.whatsapp.slice(3, 7)} ${SITE_CONTACT.whatsapp.slice(7)}`;
 
 export default function CustomerReviewsPage() {
   return (
@@ -48,11 +46,11 @@ export default function CustomerReviewsPage() {
         </ul>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href={`tel:+${SITE_CONTACT.whatsapp}`}
+            href={`tel:${SITE_CONTACT.phone}`}
             className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#D9DEE5]"
           >
             <Phone size={16} />
-            {displayWhatsapp}
+            Toll free <span dir="ltr">{SITE_CONTACT.phone}</span>
           </a>
           <a
             href={waLink(SITE_CONTACT.whatsapp)}

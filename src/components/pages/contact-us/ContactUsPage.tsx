@@ -72,7 +72,7 @@ const HELP_OPTIONS: HelpOption[] = [
     title: "Roadside emergency",
     text: "Breakdown, flat tyre or dead battery? Our roadside team arrives within 30–45 minutes.",
     cta: "Get roadside help",
-    href: waLink(SITE_CONTACT.whatsappRoadside, "Hi Ritz Auto Care, I need roadside assistance."),
+    href: waLink(SITE_CONTACT.whatsapp, "Hi Ritz Auto Care, I need roadside assistance."),
     external: true,
     urgent: true,
   },

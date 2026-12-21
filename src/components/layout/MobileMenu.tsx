@@ -165,7 +165,7 @@ export default function MobileMenu({
           <ul className="mt-8 grid gap-2 text-[15px]">
             {[
               { icon: Phone, label: `Toll free ${SITE_CONTACT.phone}`, href: `tel:${SITE_CONTACT.phone}` },
-              { icon: MessageCircle, label: `WhatsApp +${SITE_CONTACT.whatsapp}`, href: waLink(SITE_CONTACT.whatsapp) },
+              { icon: MessageCircle, label: "Chat on WhatsApp", href: waLink(SITE_CONTACT.whatsapp) },
               { icon: Mail, label: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}` },
             ].map(({ icon: Icon, label, href }) => (
               <li key={href}>
