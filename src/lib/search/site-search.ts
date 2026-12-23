@@ -117,19 +117,6 @@ const PAGE_NAMES_AR: Record<string, string> = {
   "/contact-us/": "اتصل بنا",
 };
 
-/** Page each homepage service card (src/data/services.ts, by id) leads to. */
-const HOME_SERVICE_HREF: Record<string, string> = {
-  "01": "/service/", // Expert Car Repairs
-  "02": "/roadside-support/",
-  "03": "/buy-car-batteries/",
-  "04": "/buy-car-tires/",
-  "05": "/service/#service-car-oil-change", // Periodic Maintenance
-  "06": "/service-contract/",
-  "07": "/service/#service-car-ac-repair-service",
-  "08": "/complimentary-vehicle-inspection/",
-  "09": "/service/#service-car-polishing-detailing",
-};
-
 /* ------------------------------------------------------------------ */
 /* Index                                                               */
 /* ------------------------------------------------------------------ */
@@ -150,9 +137,9 @@ function buildIndex(): SearchItem[] {
     return services.find((s) => normalize(s.title).includes(n));
   };
 
-  // Homepage service cards ("Battery Services", "Car AC Services"…) — each opens its closest page.
+  // Homepage service cards ("Brake Repair & Replacement", "Car AC Repair & Service"…) — each opens its closest page.
   for (const card of HOME_SERVICES) {
-    const href = HOME_SERVICE_HREF[card.id] ?? "/service/";
+    const href = card.href;
     const words = [card.title, card.category, ...card.features].join(" ");
     const existing = services.find((s) => s.href === href);
     if (existing) existing.keywords += ` ${words}`;

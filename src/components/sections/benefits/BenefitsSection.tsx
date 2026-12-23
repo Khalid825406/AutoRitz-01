@@ -134,7 +134,7 @@ export default function BenefitsSection() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-x-3 top-3 flex items-center justify-between">
-                      <span data-stamp className="inline-flex items-center gap-1 rounded-full bg-[#0563B4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                      <span data-stamp className="inline-flex items-center gap-1 rounded-full bg-[#0066B1] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                         <Check size={11} strokeWidth={3} />
                         Free
                       </span>
@@ -143,7 +143,7 @@ export default function BenefitsSection() {
                       </span>
                     </div>
                     <div className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0E1116]/70 p-3 lg:bg-[#0E1116]/55 lg:backdrop-blur-md sm:p-3.5">
-                      <span data-icon className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0563B4] text-white">
+                      <span data-icon className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0066B1] text-white">
                         <Icon size={18} strokeWidth={1.8} />
                       </span>
                       <div className="min-w-0">

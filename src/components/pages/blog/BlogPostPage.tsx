@@ -63,7 +63,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
 
               <Link
                 href="/blog/"
-                className="mt-8 sm:mt-12 inline-flex items-center gap-2 text-sm font-semibold text-[#0563B4] hover:text-[#0E1116]"
+                className="mt-8 sm:mt-12 inline-flex items-center gap-2 text-sm font-semibold text-[#0066B1] hover:text-[#0E1116]"
               >
                 <ArrowLeft size={16} />
                 Back to all posts
@@ -98,16 +98,16 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
 
             {post.related && post.related.length > 0 && (
               <div className="rounded-3xl border border-slate-200/80 bg-white p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0563B4]">Related services</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0066B1]">Related services</p>
                 <ul className="mt-4 space-y-1">
                   {post.related.map((r) => (
                     <li key={r.href}>
                       <Link
                         href={r.href}
-                        className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium text-[#0E1116] hover:bg-[#F2F8FD] hover:text-[#0563B4]"
+                        className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium text-[#0E1116] hover:bg-[#F2F8FD] hover:text-[#0066B1]"
                       >
                         {r.label}
-                        <ArrowUpRight size={15} className="text-slate-300 transition-colors group-hover:text-[#0563B4]" />
+                        <ArrowUpRight size={15} className="text-slate-300 transition-colors group-hover:text-[#0066B1]" />
                       </Link>
                     </li>
                   ))}
@@ -117,11 +117,11 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
 
             {more.length > 0 && (
               <div className="rounded-3xl border border-slate-200/80 bg-white p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0563B4]">More posts</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0066B1]">More posts</p>
                 <ul className="mt-4 space-y-4">
                   {more.map((m) => (
                     <li key={m.slug}>
-                      <Link href={`/blog/${m.slug}/`} className="text-[15px] font-medium leading-snug text-[#0E1116] hover:text-[#0563B4]">
+                      <Link href={`/blog/${m.slug}/`} className="text-[15px] font-medium leading-snug text-[#0E1116] hover:text-[#0066B1]">
                         {m.title}
                       </Link>
                     </li>

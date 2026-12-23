@@ -19,7 +19,7 @@ const fadeUp: Variants = {
 };
 
 const field =
-  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[15px] text-[#0E1116] outline-hidden transition placeholder:text-slate-400 focus:border-[#0563B4] focus:ring-4 focus:ring-[#0563B4]/10";
+  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[15px] text-[#0E1116] outline-hidden transition placeholder:text-slate-400 focus:border-[#0066B1] focus:ring-4 focus:ring-[#0066B1]/10";
 
 const HIGHLIGHTS = [
   { icon: Wrench, label: "Seasoned technicians" },
@@ -60,19 +60,19 @@ export default function CareersPage() {
         <div className="site-container grid gap-8 sm:gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           {/* left: story + photo */}
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
               <Briefcase size={14} />
               We&apos;re hiring
             </span>
             <TextReveal className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
-              {CAREERS.heading} <span className="block text-[#0563B4]">{CAREERS.highlight}</span>
+              {CAREERS.heading} <span className="block text-[#0066B1]">{CAREERS.highlight}</span>
             </TextReveal>
             <p className="mt-5 text-[15px] leading-relaxed text-slate-600">{CAREERS.text}</p>
 
             <ul className="mt-8 flex flex-wrap gap-3">
               {HIGHLIGHTS.map(({ icon: Icon, label }) => (
                 <li key={label} className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FC] px-4 py-2 text-sm font-medium text-[#0E1116]">
-                  <Icon size={15} className="text-[#0563B4]" />
+                  <Icon size={15} className="text-[#0066B1]" />
                   {label}
                 </li>
               ))}
@@ -138,15 +138,15 @@ export default function CareersPage() {
 
             <button
               type="submit"
-              className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0563B4] text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+              className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0066B1] text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
             >
               Submit
               <Send size={16} className="transition-transform group-hover:translate-x-0.5" />
             </button>
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <Mail size={13} className="text-[#0563B4]" />
+              <Mail size={13} className="text-[#0066B1]" />
               Or email your CV to{" "}
-              <a href={`mailto:${SITE_CONTACT.email}`} className="font-semibold text-[#0563B4] hover:underline">
+              <a href={`mailto:${SITE_CONTACT.email}`} className="font-semibold text-[#0066B1] hover:underline">
                 {SITE_CONTACT.email}
               </a>
             </p>

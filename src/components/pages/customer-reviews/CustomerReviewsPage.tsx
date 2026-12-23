@@ -68,7 +68,7 @@ export default function CustomerReviewsPage() {
         <div className="site-container">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <TextReveal className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[#0E1116] sm:text-3xl">
-              Customer reviews <Heart size={24} className="fill-[#0563B4] text-[#0563B4]" />
+              Customer reviews <Heart size={24} className="fill-[#0066B1] text-[#0066B1]" />
             </TextReveal>
             <p className="flex items-center gap-1.5 text-[14px] font-medium text-slate-600">
               <span className="flex text-amber-400">
@@ -107,7 +107,7 @@ export default function CustomerReviewsPage() {
                         <Image src={r.photo} alt={r.name} fill sizes="48px" className="object-cover" />
                       </span>
                     ) : (
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-lg font-bold text-white">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-lg font-bold text-white">
                         {r.name.charAt(0).toUpperCase()}
                       </span>
                     )}
@@ -133,7 +133,7 @@ export default function CustomerReviewsPage() {
               href={waLink(SITE_CONTACT.whatsapp, "Hi Ritz Auto Care, I'd like to share my feedback.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0563B4]"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0066B1]"
             >
               <MessageCircle size={16} />
               Share your feedback

@@ -153,8 +153,8 @@ export default function OurWorkGalleryPage() {
         <div className="site-container">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <TextReveal className="flex items-center gap-3 text-2xl font-bold tracking-tight text-[#0E1116] sm:text-3xl">
-              <Images size={26} className="text-[#0563B4]" />
-              Inside our workshop <span className="text-[#0563B4]">({GALLERY.length})</span>
+              <Images size={26} className="text-[#0066B1]" />
+              Inside our workshop <span className="text-[#0066B1]">({GALLERY.length})</span>
             </TextReveal>
             <p className="text-[14px] text-slate-500">Tap a photo to view it full size.</p>
           </div>
@@ -176,7 +176,7 @@ export default function OurWorkGalleryPage() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`Open photo: ${g.alt}`}
-                  className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                  className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                 >
                   <RevealImage
                     src={g.src}
@@ -199,7 +199,7 @@ export default function OurWorkGalleryPage() {
               href="https://www.instagram.com/ritzautocare/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0563B4]"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0066B1]"
             >
               <Instagram size={16} />
               See more on Instagram

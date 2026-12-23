@@ -27,7 +27,7 @@ import CountUp from "@/components/motion/CountUp";
 import TextReveal from "@/components/motion/TextReveal";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
-import { REVIEW_SUMMARY } from "@/data/testimonials";
+import { useReviewSummary } from "@/lib/useGoogleReviews";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,9 +45,9 @@ const CHECKS = [
 ];
 
 /** Quick numbers under the intro (phones show them as a 3-column strip). */
-const STATS = [
+const statsFor = (rating: number) => [
   { icon: Users, value: "20+", label: "Expert mechanics" },
-  { icon: Star, value: `${REVIEW_SUMMARY.rating.toFixed(1)}★`, label: "Google rating" },
+  { icon: Star, value: `${rating.toFixed(1)}★`, label: "Google rating" },
   { icon: CalendarDays, value: "7 days", label: "Open every week" },
 ];
 
@@ -99,7 +99,7 @@ const riseV: Variants = {
 };
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]";
 
 /* ---------------------------------------------------------
    COMPONENT
@@ -134,6 +134,7 @@ export default function AboutSection({
   image = "/images/home/about-rolls-royce.webp",
 }: AboutSectionProps) {
   const router = useRouter();
+  const reviews = useReviewSummary();
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -268,7 +269,7 @@ export default function AboutSection({
                   {Array.from({ length: SLATS }, (_, i) => (
                     <span key={i} className="flex-1 border-b-2 border-[#0E1116] border-t border-t-white/10" />
                   ))}
-                  <span className="flex h-7 shrink-0 items-center justify-center bg-[#0563B4]">
+                  <span className="flex h-7 shrink-0 items-center justify-center bg-[#0066B1]">
                     <span className="h-1.5 w-16 rounded-full bg-white/80" />
                   </span>
                 </div>
@@ -279,7 +280,7 @@ export default function AboutSection({
                 data-float="left"
                 className="absolute left-0 top-8 z-10 flex items-center gap-3 rounded-xl bg-white py-3 pl-3 pr-5 shadow-[0_14px_36px_rgba(14,17,22,0.18)] sm:-left-2"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF4FC] text-[#0563B4]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF4FC] text-[#0066B1]">
                   <ShieldCheck size={20} />
                 </span>
                 <span className="leading-tight">
@@ -295,7 +296,7 @@ export default function AboutSection({
               {/* floating card — bottom right */}
               <div
                 data-float="right"
-                className="absolute -bottom-0 right-2 z-10 flex items-center gap-3 rounded-xl bg-[#0563B4] py-3 pl-3 pr-5 text-white shadow-[0_14px_36px_rgba(5,99,180,0.4)] sm:-right-4"
+                className="absolute -bottom-0 right-2 z-10 flex items-center gap-3 rounded-xl bg-[#0066B1] py-3 pl-3 pr-5 text-white shadow-[0_14px_36px_rgba(0, 102, 177,0.4)] sm:-right-4"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15">
                   <Users size={20} />
@@ -318,7 +319,7 @@ export default function AboutSection({
             >
               <motion.span
                 variants={riseV}
-                className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FC] px-4 py-1.5 text-[13px] font-semibold text-[#0563B4]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FC] px-4 py-1.5 text-[13px] font-semibold text-[#0066B1]"
               >
                 <Wrench size={14} />
                 About Ritz Auto Care
@@ -326,7 +327,7 @@ export default function AboutSection({
 
               <TextReveal className="mt-5 text-[28px] font-semibold leading-tight tracking-tight text-[#0E1116] sm:text-4xl lg:text-[44px]">
                 More than just car maintenance.
-                <span className="block text-[#0563B4]">
+                <span className="block text-[#0066B1]">
                   We care about your drive.
                 </span>
               </TextReveal>
@@ -349,9 +350,9 @@ export default function AboutSection({
                 variants={riseV}
                 className="mt-6 grid grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-[#F7FAFD] py-4 sm:mt-8"
               >
-                {STATS.map(({ value, label }) => (
+                {statsFor(reviews.rating).map(({ value, label }) => (
                   <li key={label} className="px-2 text-center">
-                    <span className="block font-display text-[22px] font-bold leading-none text-[#0563B4] sm:text-[26px]"><CountUp value={value} /></span>
+                    <span className="block font-display text-[22px] font-bold leading-none text-[#0066B1] sm:text-[26px]"><CountUp key={value} value={value} /></span>
                     <span className="mt-1.5 block text-[11px] font-medium leading-tight text-slate-500 sm:text-[12px]">{label}</span>
                   </li>
                 ))}
@@ -362,9 +363,9 @@ export default function AboutSection({
                 {CHECKS.map(({ icon: Icon, label }) => (
                   <li key={label} data-tile>
                     <div
-                      className="group flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)] sm:flex-row sm:items-center"
+                      className="group flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0066B1]/50 hover:shadow-[0_10px_24px_rgba(14,17,22,0.08)] sm:flex-row sm:items-center"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white transition-transform duration-300 group-hover:scale-105">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066B1] text-white transition-transform duration-300 group-hover:scale-105">
                         <Icon size={19} />
                       </span>
                       <span className="text-[13px] font-semibold leading-snug text-[#0E1116] sm:text-[14px]">
@@ -384,7 +385,7 @@ export default function AboutSection({
                   type="button"
                   onClick={() => router.push("/contact-us/")}
                   whileTap={{ scale: 0.97 }}
-                  className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-4 text-[14px] sm:px-6 font-semibold text-white transition-colors hover:bg-[#033f73] ${focusRing}`}
+                  className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0066B1] px-4 text-[14px] sm:px-6 font-semibold text-white transition-colors hover:bg-[#004C85] ${focusRing}`}
                 >
                   Get in touch
                   <ArrowRight
@@ -395,7 +396,7 @@ export default function AboutSection({
 
                 <a
                   href={`tel:${PHONE}`}
-                  className={`inline-flex h-12 items-center justify-center gap-2 rounded-md border border-slate-200 px-4 text-[14px] sm:px-5 font-semibold text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4] ${focusRing}`}
+                  className={`inline-flex h-12 items-center justify-center gap-2 rounded-md border border-slate-200 px-4 text-[14px] sm:px-5 font-semibold text-[#0E1116] transition-colors hover:border-[#0066B1] hover:text-[#0066B1] ${focusRing}`}
                 >
                   <Phone size={16} />
                   <span className="sm:hidden">Call us</span>
@@ -430,7 +431,7 @@ export default function AboutSection({
               <div className="max-w-[560px]">
                 <motion.span
                   variants={riseV}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0563B4]/25 px-3.5 py-1.5 text-[12px] font-semibold text-[#7cc0f5] sm:px-4 sm:text-[13px]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0066B1]/25 px-3.5 py-1.5 text-[12px] font-semibold text-[#7cc0f5] sm:px-4 sm:text-[13px]"
                 >
                   <BadgeCheck size={14} />
                   Why choose us
@@ -451,7 +452,7 @@ export default function AboutSection({
                   type="button"
                   onClick={() => onBook?.()}
                   whileTap={{ scale: 0.97 }}
-                  className="group mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0563B4] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0066B1] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Book a service
                   <ArrowRight
@@ -482,7 +483,7 @@ export default function AboutSection({
                         style={{ objectPosition: focus }}
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <span data-feature-icon className="absolute left-2 top-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#0563B4] text-white transition-transform duration-300 group-hover:-rotate-6 sm:left-3 sm:top-3 sm:h-11 sm:w-11 sm:rounded-xl">
+                      <span data-feature-icon className="absolute left-2 top-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#0066B1] text-white transition-transform duration-300 group-hover:-rotate-6 sm:left-3 sm:top-3 sm:h-11 sm:w-11 sm:rounded-xl">
                         <Icon size={20} />
                       </span>
                       <div className="absolute inset-x-2 bottom-2 rounded-xl border border-white/20 bg-[#0E1116]/75 p-2.5 sm:inset-x-3 sm:bottom-3 sm:p-4 lg:bg-[#0E1116]/60 lg:backdrop-blur-md">
@@ -496,7 +497,7 @@ export default function AboutSection({
                     </div>
 
                     {/* accent line on hover */}
-                    <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0066B1] transition-transform duration-500 group-hover:scale-x-100" />
                   </div>
                 </li>
               ))}

@@ -125,7 +125,7 @@ export default function SwipeRow({ label, count, children }: { label: string; co
         </span>
         <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-slate-200">
           <span
-            className="absolute inset-y-0 start-0 rounded-full bg-[#0563B4] transition-[width] duration-300"
+            className="absolute inset-y-0 start-0 rounded-full bg-[#0066B1] transition-[width] duration-300"
             style={{ width: `${((active + 1) / count) * 100}%` }}
           />
         </span>

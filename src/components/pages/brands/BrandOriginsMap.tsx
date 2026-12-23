@@ -77,7 +77,7 @@ export default function BrandOriginsMap() {
                     <MapPin size={15} className="shrink-0 text-[#7cc0f5]" />
                     <span className="truncate">{o.label}</span>
                   </span>
-                  <span className="shrink-0 rounded-full bg-[#0B6FC2]/40 px-2.5 py-0.5 text-xs font-semibold text-[#cfe6fb]">
+                  <span className="shrink-0 rounded-full bg-[#0066B1]/40 px-2.5 py-0.5 text-xs font-semibold text-[#cfe6fb]">
                     {o.brands.length} {o.brands.length === 1 ? "brand" : "brands"}
                   </span>
                 </div>

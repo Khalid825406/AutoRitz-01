@@ -1,21 +1,17 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, type Variants } from "motion/react";
-import { BadgeCheck } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 
-import Marquee from "@/components/ui/Marquee";
-import SafeImage from "@/components/ui/SafeImage";
+import BrandCategoryTabs, { ALL_BRANDS, BrandGroupHeading } from "@/components/page/BrandCategoryTabs";
+import { groupsForTab, type BrandMenuItem } from "@/data/pages/brand-menu";
 import OriginSpotlight from "./OriginSpotlight";
-import { brands, type Brand } from "@/data/brands";
 
 import TextReveal from "@/components/motion/TextReveal";
-import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -24,87 +20,33 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-/** Split the brand list into three roughly equal rows. */
-const third = Math.ceil(brands.length / 3);
-const ROWS: { items: Brand[]; direction: "left" | "right"; duration: number }[] = [
-  { items: brands.slice(0, third), direction: "left", duration: 45 },
-  { items: brands.slice(third, third * 2), direction: "right", duration: 50 },
-  { items: brands.slice(third * 2), direction: "left", duration: 42 },
-];
-
-/** Text logo — last resort when no logo image loads. */
-function Wordmark({ name }: { name: string }) {
+/** Compact logo tile: brand's own page if it has one, otherwise its logo on the /brands/ page. */
+function BrandTile({ b }: { b: BrandMenuItem }) {
   return (
-    <span className="px-1.5 text-center text-[11px] font-extrabold uppercase leading-tight tracking-wide text-[#0E1116] sm:text-xs">
-      {name}
-    </span>
+    <motion.li variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.35 } } }}>
+      <Link
+        href={b.href}
+        title={b.name}
+        className="group flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] sm:aspect-auto sm:h-[104px] sm:w-[96px] sm:gap-1.5 sm:rounded-2xl sm:p-2"
+      >
+        <span className="relative block h-[42%] w-[58%] sm:h-12 sm:w-12">
+          <Image src={b.logo} alt="" fill sizes="48px" className="object-contain transition-transform duration-500 group-hover:scale-110" />
+        </span>
+        <span className="max-w-full truncate text-[10px] font-semibold text-[#0E1116] sm:text-[12px]">{b.name}</span>
+      </Link>
+    </motion.li>
   );
 }
 
-/** Logo tile from /public/images/brands — the brand name shows as text only if the file is missing. */
-function BrandLogo({ brand }: { brand: Brand }) {
-  return (
-    <span className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_8px_24px_-12px_rgba(14,17,22,0.25)] sm:h-24 sm:w-24">
-      <span className="relative flex h-14 w-14 items-center justify-center sm:h-[72px] sm:w-[72px]">
-        <SafeImage
-          src={brand.logo}
-          alt=""
-          fill
-          sizes="72px"
-          // eager: lazy loading leaves blank tiles in a moving marquee
-          loading="eager"
-          className="object-contain"
-          fallback={
-            <span className="absolute -inset-2 flex items-center justify-center">
-              <Wordmark name={brand.name} />
-            </span>
-          }
-        />
-      </span>
-    </span>
-  );
-}
-
-function BrandPill({ brand, hidden }: { brand: Brand; hidden: boolean }) {
-  return (
-    // Logo only — the brand name stays available as a tooltip and for screen readers.
-    <motion.div
-      role="img"
-      aria-hidden={hidden}
-      aria-label={brand.name}
-      title={brand.name}
-      whileHover={{ scale: 1.1, rotate: -3, y: -4 }}
-      transition={{ type: "spring", stiffness: 400, damping: 15 }}
-      className="shrink-0 py-2"
-    >
-      <BrandLogo brand={brand} />
-    </motion.div>
-  );
-}
-
-/** Logo rows + German / American spotlight. Scrolling the page pushes the logo rows sideways, each its own way. */
+/**
+ * Brands by home country, the same categories and headings as the /brands/ page: tabs on top, then each
+ * country's logos under its own "GERMAN BRANDS 6" heading. Small groups sit side by side, so the full list
+ * stays short. Every screen opens on all brands. Then the German / American car spotlight.
+ */
 export default function BrandsSection() {
-  const rows = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const el = rows.current;
-    if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray<HTMLElement>(el.children).forEach((row, i) => {
-        // the rows are 12% wider than the screen on each side, so the push never shows an empty edge
-        const push = (ROWS[i].direction === "left" ? 1 : -1) * 8;
-        gsap.fromTo(
-          row,
-          { xPercent: push },
-          { xPercent: -push, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } },
-        );
-      });
-    });
-    return () => mm.revert();
-  }, []);
-
-  useScrollRefresh(rows);
+  // opens on all brands; the tabs narrow it to one category
+  const [tab, setTab] = useState<string>(ALL_BRANDS);
+  const groups = groupsForTab(tab, ALL_BRANDS);
 
   return (
     <section
@@ -119,40 +61,61 @@ export default function BrandsSection() {
           viewport={REVEAL_VIEWPORT}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
             <BadgeCheck size={14} />
-            Our automotive brands
+            Brands we service
           </span>
           <TextReveal className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
-            Experts in Every
-            <span className="block text-[#0563B4]">Automotive Brand.</span>
+            We work on
+            <span className="block text-[#0066B1]">all major brands</span>
           </TextReveal>
           <p className="mx-auto mt-5 max-w-xl text-[14px] leading-relaxed text-slate-600 sm:text-[15px]">
-            From German and American cars to British, Italian, Japanese and Korean brands, our Dubai experts deliver professional care for all leading automotive brands.
+            Mercedes, BMW, Toyota, Nissan, Land Rover and many more, serviced at our workshop in Dubai Investment Park.
           </p>
         </motion.div>
-      </div>
 
-      {/* three marquee rows: left, right, left */}
-      <motion.div
-        ref={rows}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={REVEAL_VIEWPORT}
-        transition={{ duration: 0.8 }}
-        className="relative mt-10 sm:mt-14 flex flex-col gap-6 sm:gap-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-        aria-label="Car brands we service"
-        dir="ltr"
-      >
-        {ROWS.map((row, i) => (
-          <div key={i} className="-mx-[12%]">
-            {/* logos twice (and twice the time, so the same speed): one set is too short for wide screens */}
-            <Marquee direction={row.direction} duration={row.duration * 2} gap={40}>
-              {[0, 1].flatMap((set) => row.items.map((b) => <BrandPill key={`${set}-${b.name}`} brand={b} hidden={set === 1} />))}
-            </Marquee>
-          </div>
-        ))}
-      </motion.div>
+        <BrandCategoryTabs value={tab} onChange={setTab} layoutId="home-brands-tab" className="mt-8 sm:mt-10" />
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-6 sm:mt-8 sm:gap-x-10 sm:gap-y-8"
+          >
+            {groups.map((g) => (
+              <div key={g.label} className="w-full min-w-0 sm:w-auto sm:max-w-full">
+                <BrandGroupHeading label={g.label} count={g.brands.length} />
+                <motion.ul
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={REVEAL_VIEWPORT}
+                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}
+                  // phones: a neat 4-column grid across the full width; wider screens: fixed-size tiles that wrap
+                  className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:gap-3"
+                  aria-label={g.label}
+                >
+                  {g.brands.map((b) => (
+                    <BrandTile key={b.slug} b={b} />
+                  ))}
+                </motion.ul>
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="mt-8 text-center sm:mt-10">
+          <Link
+            href="/brands/"
+            className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0066B1] hover:text-[#004C85]"
+          >
+            View all brands
+            <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </div>
 
       {/* German + American spotlight */}
       <OriginSpotlight />

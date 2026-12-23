@@ -12,9 +12,8 @@ import { services } from "@/data/services";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Left out on phones to keep the page short: roadside and inspection have their own homepage sections. */
-const SKIP = ["Roadside Assistance", "Vehicle Inspection", "Service Contracts"];
-const CARDS = services.filter((s) => !SKIP.includes(s.title));
+/** Every homepage service, in the same order as on desktop. */
+const CARDS = services;
 
 /** Card height, space between cards, distance from the top of the screen (fixed header), deck offset — in px. */
 const HEIGHT = 424;
@@ -50,9 +49,9 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
         gsap
           .timeline({
             defaults: { ease: "none", duration: 1 },
-            scrollTrigger: { trigger: el, start: `top+=${place} ${stops + HEIGHT}px`, end: `top+=${place} ${stops}px`, scrub: true },
+            scrollTrigger: { trigger: el, start: `top+=${place} ${stops + HEIGHT}px`, end: `top+=${place} ${stops}px`, scrub: 0.3 },
           })
-          .fromTo(cards[i - 1], { scale: 1 }, { scale: 0.93 }, 0)
+          .fromTo(cards[i - 1], { scale: 1 }, { scale: 0.93, force3D: true }, 0)
           .fromTo(cards[i - 1].querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.45 }, 0);
       });
     });
@@ -69,7 +68,7 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
           const Icon = s.icon;
           return (
             <li key={s.id} className="sticky" style={{ top: TOP + i * DECK, height: HEIGHT }}>
-              <article data-card className="relative h-full origin-top overflow-hidden rounded-[28px] bg-[#0E1116] ring-1 ring-white">
+              <article data-card className="relative h-full origin-top overflow-hidden rounded-[28px] bg-[#0E1116] ring-1 ring-white will-change-transform [backface-visibility:hidden]">
                 <Image src={s.image} alt={s.title} fill sizes="90vw" className="object-cover" />
 
                 <div
@@ -88,7 +87,7 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
                   />
                   <span aria-hidden className="absolute inset-0 -z-10 rounded-[20px] border border-white/30 bg-[#0E1116]/40" />
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white">
                       <Icon size={19} strokeWidth={1.9} />
                     </span>
                     <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-white">{s.title}</h3>
@@ -98,7 +97,7 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
                     type="button"
                     onClick={() => onBook(s.title)}
                     aria-label={`Book this service: ${s.title}`}
-                    className="mt-3.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0563B4] text-[14px] font-semibold text-white [text-shadow:none] transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                    className="mt-3.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0066B1] text-[14px] font-semibold text-white [text-shadow:none] transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                   >
                     Book this service
                     <ArrowRight size={16} className="rtl:rotate-180" />
@@ -115,7 +114,7 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
 
       <Link
         href="/service/"
-        className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#0563B4] bg-white text-[14px] font-semibold text-[#0563B4] transition-colors hover:bg-[#EAF4FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+        className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#0066B1] bg-white text-[14px] font-semibold text-[#0066B1] transition-colors hover:bg-[#EAF4FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
       >
         View all services
         <ArrowRight size={16} className="rtl:rotate-180" />

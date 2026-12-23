@@ -82,7 +82,7 @@ export default function ServiceContractPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCyl(c)}
-                    className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:px-7 ${
+                    className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] sm:px-7 ${
                       active ? "text-white" : "text-slate-600 hover:text-[#0E1116]"
                     }`}
                   >
@@ -124,7 +124,7 @@ export default function ServiceContractPage() {
                     <div>
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                          premium ? "bg-[#4B9DE0]/20 text-[#7cc0f5]" : "bg-[#EAF4FC] text-[#0563B4]"
+                          premium ? "bg-[#4B9DE0]/20 text-[#7cc0f5]" : "bg-[#EAF4FC] text-[#0066B1]"
                         }`}
                       >
                         {premium ? <Crown size={12} /> : <ShieldCheck size={12} />}
@@ -151,7 +151,7 @@ export default function ServiceContractPage() {
                       <li key={f} className="flex items-start gap-3 text-[15px]">
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                            premium ? "bg-[#4B9DE0] text-white" : "bg-[#0563B4] text-white"
+                            premium ? "bg-[#4B9DE0] text-white" : "bg-[#0066B1] text-white"
                           }`}
                         >
                           <Check size={12} strokeWidth={3} />
@@ -168,7 +168,7 @@ export default function ServiceContractPage() {
                     className={`group relative mt-8 sm:mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
  premium
  ?"bg-white text-[#0E1116] hover:bg-[#D9DEE5] focus-visible:outline-white"
- : "bg-[#0E1116] text-white hover:bg-[#0563B4] focus-visible:outline-[#0563B4]"
+ : "bg-[#0E1116] text-white hover:bg-[#0066B1] focus-visible:outline-[#0066B1]"
  }`}
                   >
                     Book Now
@@ -200,7 +200,7 @@ export default function ServiceContractPage() {
                 <tr className="border-b border-slate-100">
                   <th scope="col" className="px-6 py-5 font-semibold text-slate-500">What&apos;s included</th>
                   <th scope="col" className="px-6 py-5 font-bold text-[#0E1116]">Basic</th>
-                  <th scope="col" className="bg-[#EAF4FC] px-6 py-5 font-bold text-[#0563B4]">Signature</th>
+                  <th scope="col" className="bg-[#EAF4FC] px-6 py-5 font-bold text-[#0066B1]">Signature</th>
                 </tr>
               </thead>
               <tbody>

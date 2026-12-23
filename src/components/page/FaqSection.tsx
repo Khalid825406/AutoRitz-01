@@ -46,21 +46,21 @@ export default function FaqSection({ items, eyebrow, title }: {
                 viewport={REVEAL_VIEWPORT}
                 transition={{ duration: 0.5, ease: EASE, delay: i * 0.05 }}
                 className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
-                  isOpen ? "border-[#0563B4]/30 shadow-[0_16px_36px_-18px_rgba(14,17,22,0.3)]" : "border-slate-200/80"
+                  isOpen ? "border-[#0066B1]/30 shadow-[0_16px_36px_-18px_rgba(14,17,22,0.3)]" : "border-slate-200/80"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0563B4]"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0066B1]"
                 >
                   <span className="text-[16px] font-semibold text-[#0E1116]">{f.q}</span>
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.25 }}
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                      isOpen ? "bg-[#0563B4] text-white" : "bg-[#EAF4FC] text-[#0563B4]"
+                      isOpen ? "bg-[#0066B1] text-white" : "bg-[#EAF4FC] text-[#0066B1]"
                     }`}
                   >
                     <Plus size={16} />

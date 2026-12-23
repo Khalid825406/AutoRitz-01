@@ -28,7 +28,7 @@ export default function ServiceCard({ service, index = 0, onBook, ref }: Service
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12, transition: { duration: 0.2 } }}
       transition={{ duration: 0.5, ease: EASE, delay: (index % 3) * 0.06 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)]"
     >
       {/* Image */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -52,7 +52,7 @@ export default function ServiceCard({ service, index = 0, onBook, ref }: Service
       {/* Body */}
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1] transition-colors duration-300 group-hover:bg-[#0066B1] group-hover:text-white">
             <Icon size={22} strokeWidth={1.8} />
           </span>
           <h3 className="text-lg font-semibold leading-snug tracking-tight text-[#0E1116]">
@@ -65,7 +65,7 @@ export default function ServiceCard({ service, index = 0, onBook, ref }: Service
         <ul className="mt-5 space-y-2.5">
           {service.features.map((f) => (
             <li key={f} className="flex items-center gap-2.5 text-sm text-slate-700">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0563B4]/10 text-[#0563B4]">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0066B1]/10 text-[#0066B1]">
                 <Check size={12} strokeWidth={3} />
               </span>
               {f}
@@ -77,7 +77,7 @@ export default function ServiceCard({ service, index = 0, onBook, ref }: Service
           <button
             type="button"
             onClick={() => onBook(service.title)}
-            className="group/btn flex w-full items-center justify-between border-t border-slate-100 pt-5 text-sm font-semibold text-[#0563B4] transition-colors hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0563B4]"
+            className="group/btn flex w-full items-center justify-between border-t border-slate-100 pt-5 text-sm font-semibold text-[#0066B1] transition-colors hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B1]"
           >
             Book this service
             <ArrowRight size={18} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -86,7 +86,7 @@ export default function ServiceCard({ service, index = 0, onBook, ref }: Service
       </div>
 
       {/* Accent line */}
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0066B1] transition-transform duration-500 group-hover:scale-x-100" />
     </motion.article>
   );
 }

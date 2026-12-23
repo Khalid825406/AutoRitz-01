@@ -60,7 +60,7 @@ const riseV: Variants = {
 };
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]";
 
 /* ---------------------------------------------------------
    BEFORE / AFTER SLIDER
@@ -165,7 +165,7 @@ function BeforeAfter({
       <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#0E1116] shadow-xs">
         Before
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#0563B4] px-3 py-1 text-[12px] font-semibold text-white shadow-xs">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#0066B1] px-3 py-1 text-[12px] font-semibold text-white shadow-xs">
         After
       </span>
 
@@ -174,7 +174,7 @@ function BeforeAfter({
         className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.35)]"
         style={{ left: `${pos}%` }}
       >
-        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0563B4] text-white shadow-[0_8px_20px_rgba(14,17,22,0.35)]">
+        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0066B1] text-white shadow-[0_8px_20px_rgba(14,17,22,0.35)]">
           <ChevronsLeftRight size={20} />
         </span>
       </div>
@@ -261,7 +261,7 @@ export default function WorkGallery({
             <div className="max-w-[640px]">
               <motion.span
                 variants={riseV}
-                className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FC] px-4 py-1.5 text-[13px] font-semibold text-[#0563B4]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FC] px-4 py-1.5 text-[13px] font-semibold text-[#0066B1]"
               >
                 <Images size={14} />
                 Our work
@@ -269,7 +269,7 @@ export default function WorkGallery({
 
               <TextReveal className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[#0E1116] sm:text-4xl lg:text-[44px]">
                 Visible results.
-                <span className="block text-[#0563B4]">
+                <span className="block text-[#0066B1]">
                   Real transformations.
                 </span>
               </TextReveal>
@@ -321,7 +321,7 @@ export default function WorkGallery({
                         {work.text}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#EAF4FC] px-3 py-1 text-[12px] font-semibold text-[#0563B4]">
+                    <span className="shrink-0 rounded-full bg-[#EAF4FC] px-3 py-1 text-[12px] font-semibold text-[#0066B1]">
                       {work.tag}
                     </span>
                   </div>

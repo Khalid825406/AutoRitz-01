@@ -75,7 +75,7 @@ export default function ServicesIndexPage() {
           </Suspense>
 
           <p className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-center text-[14px] text-slate-500">
-            <Wrench size={15} className="text-[#0563B4]" />
+            <Wrench size={15} className="text-[#0066B1]" />
             Don&apos;t see what you need? Call {SITE_CONTACT.phone} — we likely do it.
           </p>
         </div>
@@ -96,7 +96,7 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
     <>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <TextReveal key={query} className="text-2xl font-bold tracking-tight text-[#0E1116] sm:text-3xl">
-          {query ? "Results" : "All services"} <span className="text-[#0563B4]">({items.length})</span>
+          {query ? "Results" : "All services"} <span className="text-[#0066B1]">({items.length})</span>
         </TextReveal>
         {query ? (
           <p className="flex flex-wrap items-center gap-2 text-[14px] text-slate-500">
@@ -105,7 +105,7 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
             <Link
               href="/service/"
               scroll={false}
-              className="inline-flex items-center gap-1 rounded-full bg-[#EAF4FC] px-3 py-1.5 text-xs font-semibold text-[#0563B4] transition-colors hover:bg-[#0563B4] hover:text-white"
+              className="inline-flex items-center gap-1 rounded-full bg-[#EAF4FC] px-3 py-1.5 text-xs font-semibold text-[#0066B1] transition-colors hover:bg-[#0066B1] hover:text-white"
             >
               <X size={13} />
               Show all
@@ -118,7 +118,7 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
 
       {items.length === 0 ? (
         <div className="mt-8 sm:mt-10 flex flex-col items-center rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center">
-          <SearchX size={36} className="text-[#0563B4]" />
+          <SearchX size={36} className="text-[#0066B1]" />
           <p className="mt-4 text-[15px] font-semibold text-[#0E1116]">No service matches “{query}”</p>
           <p className="mt-1 max-w-md text-[14px] text-slate-600">
             We may still be able to help — call {SITE_CONTACT.phone} or browse all our services.
@@ -126,7 +126,7 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
           <Link
             href="/service/"
             scroll={false}
-            className="mt-6 inline-flex h-11 items-center rounded-full bg-[#0563B4] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0E1116]"
+            className="mt-6 inline-flex h-11 items-center rounded-full bg-[#0066B1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0E1116]"
           >
             View all services
           </Link>
@@ -149,13 +149,13 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
                 <span className="pointer-events-none absolute right-5 top-4 text-4xl font-bold leading-none text-slate-100 tabular-nums transition-colors group-hover:text-[#EAF4FC]">
                   {String(number).padStart(2, "0")}
                 </span>
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1] transition-colors duration-300 group-hover:bg-[#0066B1] group-hover:text-white">
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
                 <h3 className="relative mt-5 text-[17px] font-semibold leading-snug text-[#0E1116]">{s.title}</h3>
                 <span
                   className={`relative mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold ${
-                    ready ? "text-[#0563B4]" : "text-slate-400"
+                    ready ? "text-[#0066B1]" : "text-slate-400"
                   }`}
                 >
                   {ready ? "View Details" : "Page coming soon"}
@@ -163,21 +163,21 @@ function ServiceGrid({ items, query = "" }: { items: ServiceItem[]; query?: stri
                     <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   )}
                 </span>
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0563B4] transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#0066B1] transition-transform duration-500 group-hover:scale-x-100" />
               </>
             );
             const cls =
-              "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]";
+              "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]";
             return (
               <motion.li
                 key={s.slug}
                 variants={fadeUp}
                 // header menu links land here: /service/#service-<slug> scrolls to the card and highlights it
                 id={`service-${s.slug}`}
-                className="scroll-mt-40 rounded-2xl target:ring-4 target:ring-[#0563B4]/40"
+                className="scroll-mt-40 rounded-2xl target:ring-4 target:ring-[#0066B1]/40"
               >
                 {ready ? (
-                  <Link href={`/service/${s.slug}/`} className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]`}>
+                  <Link href={`/service/${s.slug}/`} className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]`}>
                     {body}
                   </Link>
                 ) : (

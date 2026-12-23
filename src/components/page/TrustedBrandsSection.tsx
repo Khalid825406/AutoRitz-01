@@ -8,7 +8,7 @@ import { BadgeCheck } from "lucide-react";
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import BrandCategoryTabs, { ALL_BRANDS, BrandGroupHeading } from "@/components/page/BrandCategoryTabs";
-import { BRAND_MENU, type BrandMenuGroup } from "@/data/pages/brand-menu";
+import { groupsForTab, type BrandMenuGroup } from "@/data/pages/brand-menu";
 
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -29,7 +29,7 @@ export default function TrustedBrandsSection({
   description = "We proudly service premium and luxury vehicles.",
 }: TrustedBrandsSectionProps) {
   const [tab, setTab] = useState<string>(ALL_BRANDS);
-  const groups = tab === ALL_BRANDS ? BRAND_MENU : BRAND_MENU.filter((g) => g.nationality === tab);
+  const groups = groupsForTab(tab, ALL_BRANDS);
 
   return (
     <section className="w-full bg-white section-y">
@@ -87,12 +87,12 @@ function BrandGroup({ group, showHeading }: { group: BrandMenuGroup; showHeading
           <motion.li
             key={b.slug}
             variants={{ hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1, transition: { duration: 0.35 } } }}
-            className="aspect-square rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_12px_24px_-12px_rgba(14,17,22,0.3)]"
+            className="aspect-square rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_12px_24px_-12px_rgba(14,17,22,0.3)]"
           >
             <Link
               href={b.href}
               title={b.name}
-              className="block h-full w-full rounded-2xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#0563B4] sm:p-3"
+              className="block h-full w-full rounded-2xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#0066B1] sm:p-3"
             >
               <span className="relative block h-full w-full">
                 <Image src={b.logo} alt={b.name} fill sizes="96px" className="object-contain" />

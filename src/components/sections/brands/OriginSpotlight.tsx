@@ -237,7 +237,7 @@ function CarSlider({
         aria-hidden
         dir="ltr"
         translate="no"
-        className="notranslate pointer-events-none absolute inset-x-0 top-[13%] select-none whitespace-nowrap text-center font-display text-[15cqw] font-bold uppercase leading-none tracking-tight text-[#0563B4]/[0.07]"
+        className="notranslate pointer-events-none absolute inset-x-0 top-[13%] select-none whitespace-nowrap text-center font-display text-[15cqw] font-bold uppercase leading-none tracking-tight text-[#0066B1]/[0.07]"
       >
         {[...car.brand].map((ch, i) => (
           <span key={`${car.brand}-${i}`} data-letter className="inline-block">
@@ -257,7 +257,7 @@ function CarSlider({
           data-line
           aria-hidden
           style={{ top: l.top, width: l.width }}
-          className="pointer-events-none absolute left-0 h-[2px] rounded-full bg-[#0563B4]/35 opacity-0"
+          className="pointer-events-none absolute left-0 h-[2px] rounded-full bg-[#0066B1]/35 opacity-0"
         />
       ))}
 
@@ -304,7 +304,7 @@ function CarSlider({
         <span className="inline-flex items-center rounded-full bg-[#0E1116] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
           {country}
         </span>
-        <span className="rounded-full bg-[#0563B4] px-3 py-1 text-[11px] font-semibold text-white">{count} brands</span>
+        <span className="rounded-full bg-[#0066B1] px-3 py-1 text-[11px] font-semibold text-white">{count} brands</span>
       </div>
 
       {/* bottom bar: model name + slide dots */}
@@ -330,7 +330,7 @@ function CarSlider({
               aria-label={`Show ${c.model}`}
               aria-current={i === index}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? "w-6 bg-[#0563B4]" : "w-1.5 bg-[#0E1116]/20 hover:bg-[#0E1116]/40"
+                i === index ? "w-6 bg-[#0066B1]" : "w-1.5 bg-[#0E1116]/20 hover:bg-[#0E1116]/40"
               }`}
             />
           ))}
@@ -371,20 +371,20 @@ function SpotlightCard({ s, delay }: { s: Spotlight; delay: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={{ duration: 0.7, ease: EASE, delay }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[border-color] duration-300 hover:border-[#0563B4]/40 sm:rounded-3xl"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[border-color] duration-300 hover:border-[#0066B1]/40 sm:rounded-3xl"
     >
       <CarSlider cars={cars} index={index} country={s.group.country} count={s.group.brands.length} onPick={setIndex} />
 
       {/* body */}
       <div className="flex flex-1 flex-col p-4 sm:p-6">
         <h3 className="text-[20px] font-bold leading-tight tracking-tight text-[#0E1116] sm:text-[24px]">
-          {s.nationality} car <span className="text-[#0563B4]">specialists</span>
+          {s.nationality} car <span className="text-[#0066B1]">specialists</span>
         </h3>
         <p className="mt-2 text-[14px] leading-relaxed text-slate-600">{s.text}</p>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
           {s.points.map((p) => (
             <li key={p} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0E1116]">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#0563B4] text-white">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#0066B1] text-white">
                 <Check size={10} strokeWidth={3.5} />
               </span>
               {p}
@@ -409,8 +409,8 @@ function SpotlightCard({ s, delay }: { s: Spotlight; delay: number }) {
                   onMouseEnter={() => show(b.name)}
                   onFocus={() => show(b.name)}
                   onBlur={() => setHold(false)}
-                  className={`relative flex aspect-square items-center justify-center rounded-xl border bg-white p-2 transition-colors hover:border-[#0563B4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
-                    on ? "border-[#0563B4] ring-2 ring-[#0563B4]/20" : "border-slate-200/80"
+                  className={`relative flex aspect-square items-center justify-center rounded-xl border bg-white p-2 transition-colors hover:border-[#0066B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] ${
+                    on ? "border-[#0066B1] ring-2 ring-[#0066B1]/20" : "border-slate-200/80"
                   }`}
                 >
                   <span className="relative h-full w-full">
@@ -424,7 +424,7 @@ function SpotlightCard({ s, delay }: { s: Spotlight; delay: number }) {
 
         <Link
           href="/brands/"
-          className="group/link mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-[#0563B4] hover:text-[#033f73]"
+          className="group/link mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-[#0066B1] hover:text-[#004C85]"
         >
           All {s.nationality} brands
           <ArrowUpRight size={16} className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />

@@ -37,13 +37,13 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
             viewport={REVEAL_VIEWPORT}
             className="lg:sticky lg:top-32"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
               <CalendarCheck size={14} />
               Simple service process
             </span>
             <TextReveal className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
               Four Easy Steps to
-              <span className="block text-[#0563B4]">Better Car Care.</span>
+              <span className="block text-[#0066B1]">Better Car Care.</span>
             </TextReveal>
             <p className="mt-5 max-w-md text-[14px] leading-relaxed text-slate-600">
               Enjoy a simple and hassle-free car servicing experience anywhere in Dubai. From booking to delivery, we make every step smooth, transparent and convenient.
@@ -53,14 +53,14 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
               <button
                 type="button"
                 onClick={() => onBook()}
-                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-[#0563B4] px-6 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-[#0066B1] px-6 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
               >
                 Book Your Service
                 <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
               <a
                 href={`tel:${CONTACT.phone}`}
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-[#0E1116] transition hover:border-[#0563B4] hover:text-[#0563B4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="inline-flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-[#0E1116] transition hover:border-[#0066B1] hover:text-[#0066B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
               >
                 <Phone size={16} />
                 Call Us
@@ -83,7 +83,7 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
             {/* vertical line */}
             <span
               aria-hidden
-              className="absolute bottom-10 left-6 top-10 w-px bg-[#0563B4]/40 sm:left-7"
+              className="absolute bottom-10 left-6 top-10 w-px bg-[#0066B1]/40 sm:left-7"
             />
             {STEPS.map(({ icon: Icon, title, text }, i) => (
               <motion.li
@@ -94,18 +94,18 @@ export default function ProcessSection({ onBook }: ProcessSectionProps) {
                 transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
                 className="relative flex gap-5 pb-6 last:pb-0 sm:gap-8"
               >
-                <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white shadow-[0_10px_20px_-6px_rgba(23,102,174,0.6)] ring-4 ring-white sm:h-14 sm:w-14">
+                <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0066B1] text-white shadow-[0_10px_20px_-6px_rgba(23,102,174,0.6)] ring-4 ring-white sm:h-14 sm:w-14">
                   <Icon size={22} strokeWidth={1.8} />
                 </span>
 
-                <div className="group relative flex-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-16px_rgba(14,17,22,0.18)]">
+                <div className="group relative flex-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#0066B1]/30 hover:shadow-[0_20px_40px_-16px_rgba(14,17,22,0.18)]">
                   <span className="pointer-events-none absolute right-5 top-3 text-5xl font-bold leading-none text-slate-100 tabular-nums transition-colors group-hover:text-[#EAF4FC]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0563B4]">Step {i + 1}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0066B1]">Step {i + 1}</p>
                   <h3 className="mt-2 text-lg font-semibold text-[#0E1116]">{title}</h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">{text}</p>
-                  <span className="mt-4 block h-[2px] w-8 bg-[#0563B4] transition-all duration-500 group-hover:w-16" />
+                  <span className="mt-4 block h-[2px] w-8 bg-[#0066B1] transition-all duration-500 group-hover:w-16" />
                 </div>
               </motion.li>
             ))}

@@ -60,12 +60,12 @@ export default function ServiceAreasPage() {
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.6, ease: EASE }}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
                 <MapPin size={14} />
                 {PAGE_AREAS.length} areas
               </span>
               <TextReveal className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
-                We Serve <span className="text-[#0563B4]">Across Dubai.</span>
+                We Serve <span className="text-[#0066B1]">Across Dubai.</span>
               </TextReveal>
             </motion.div>
 
@@ -74,8 +74,8 @@ export default function ServiceAreasPage() {
               <label htmlFor="area-page-search" className="sr-only">
                 Search your area
               </label>
-              <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-xs transition focus-within:border-[#0563B4] focus-within:ring-4 focus-within:ring-[#0563B4]/10">
-                <Search size={18} className="shrink-0 text-[#0563B4]" />
+              <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-xs transition focus-within:border-[#0066B1] focus-within:ring-4 focus-within:ring-[#0066B1]/10">
+                <Search size={18} className="shrink-0 text-[#0066B1]" />
                 <input
                   id="area-page-search"
                   value={query}
@@ -119,15 +119,15 @@ export default function ServiceAreasPage() {
                         type="button"
                         onClick={() => setSelected(active ? null : a)}
                         aria-pressed={active}
-                        className={`group flex h-full min-h-[64px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
+                        className={`group flex h-full min-h-[64px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] ${
                           active
                             ? "border-[#0E1116] bg-[#0E1116] text-white shadow-[0_12px_24px_-12px_rgba(14,17,22,0.6)]"
-                            : "border-slate-200/80 bg-white text-[#0E1116] hover:border-[#0563B4]/40 hover:bg-[#F2F8FD]"
+                            : "border-slate-200/80 bg-white text-[#0E1116] hover:border-[#0066B1]/40 hover:bg-[#F2F8FD]"
                         }`}
                       >
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                            active ? "bg-white/15 text-white" : "bg-[#EAF4FC] text-[#0563B4] group-hover:bg-[#0563B4] group-hover:text-white"
+                            active ? "bg-white/15 text-white" : "bg-[#EAF4FC] text-[#0066B1] group-hover:bg-[#0066B1] group-hover:text-white"
                           }`}
                         >
                           {active ? <Check size={15} /> : <MapPin size={15} />}
@@ -145,7 +145,7 @@ export default function ServiceAreasPage() {
               <p className="mt-1 text-[14px] text-slate-600">We may still reach you — call us and we will confirm your location.</p>
               <a
                 href={`tel:${SITE_CONTACT.phone}`}
-                className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl bg-[#0563B4] px-5 text-sm font-semibold text-white hover:bg-[#0E1116]"
+                className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl bg-[#0066B1] px-5 text-sm font-semibold text-white hover:bg-[#0E1116]"
               >
                 <Phone size={16} />
                 Call {SITE_CONTACT.phone}
@@ -164,7 +164,7 @@ export default function ServiceAreasPage() {
                 className="sticky bottom-4 z-[9995] mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14,17,22,0.22)] sm:flex-row sm:items-center sm:justify-between"
               >
                 <p className="flex items-center gap-3 text-[14px] text-slate-600">
-                  <Truck size={20} className="shrink-0 text-[#0563B4]" />
+                  <Truck size={20} className="shrink-0 text-[#0066B1]" />
                   <span>
                     <span className="block font-semibold text-[#0E1116]">We serve {selected}</span>
                     Free pick-up & drop-off from your location.
@@ -174,7 +174,7 @@ export default function ServiceAreasPage() {
                   href={waLink(SITE_CONTACT.whatsapp, `Hi Ritz Auto Care, I'd like to book a service in ${selected}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0563B4] px-5 text-sm font-semibold text-white hover:bg-[#0E1116]"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0066B1] px-5 text-sm font-semibold text-white hover:bg-[#0E1116]"
                 >
                   <MessageCircle size={16} />
                   Book in {selected}

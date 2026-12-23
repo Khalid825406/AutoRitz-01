@@ -70,7 +70,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
         <div className="site-container">
           <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT}>
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0563B4] text-white shadow-[0_10px_20px_-8px_rgba(23,102,174,0.6)]">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0066B1] text-white shadow-[0_10px_20px_-8px_rgba(23,102,174,0.6)]">
                 <Icon size={26} />
               </span>
               <TextReveal className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl">{process.title}</TextReveal>
@@ -154,7 +154,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
             >
               {features.items.map((f) => (
                 <motion.li key={f.title} variants={fadeUp} className="flex gap-3 rounded-2xl border border-slate-200/80 bg-white p-5">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white">
                     <Check size={14} strokeWidth={3} />
                   </span>
                   <span>
@@ -168,7 +168,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
               href="https://www.instagram.com/ritzautocare/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0563B4]"
+              className="group mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0066B1]"
             >
               <Camera size={16} />
               Check Our Instagram Portfolio

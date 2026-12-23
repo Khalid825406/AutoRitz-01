@@ -193,7 +193,7 @@ export default function BookingJourneyModal({ whatsappUrl, submit, onClose }: Jo
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
           >
             <X size={18} />
           </button>
@@ -202,7 +202,7 @@ export default function BookingJourneyModal({ whatsappUrl, submit, onClose }: Jo
         {/* overall progress */}
         <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden>
           <motion.div
-            className={`h-full w-full origin-left rounded-full rtl:origin-right ${view === "error" ? "bg-red-400" : redirecting ? "bg-[#25D366]" : "bg-[#0563B4]"}`}
+            className={`h-full w-full origin-left rounded-full rtl:origin-right ${view === "error" ? "bg-red-400" : redirecting ? "bg-[#25D366]" : "bg-[#0066B1]"}`}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: redirecting ? 1 : PROGRESS[view] + (waiting ? 0.04 : 0) }}
             transition={{ duration: 0.6, ease: EASE }}
@@ -237,7 +237,7 @@ export default function BookingJourneyModal({ whatsappUrl, submit, onClose }: Jo
               </p>
           </motion.div>
           {waiting && (
-            <p className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#0563B4]">
+            <p className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#0066B1]">
               <Loader2 size={14} className="animate-spin" />
               Confirming your booking…
             </p>
@@ -256,7 +256,7 @@ export default function BookingJourneyModal({ whatsappUrl, submit, onClose }: Jo
             <button
               type="button"
               onClick={retry}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0E1116] text-sm font-semibold text-white transition-colors hover:bg-[#0563B4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0E1116] text-sm font-semibold text-white transition-colors hover:bg-[#0066B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
             >
               <RotateCcw size={16} />
               Try again
@@ -391,7 +391,7 @@ function AdvisorScene() {
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="h-2.5 w-2.5 rounded-full bg-[#0563B4]"
+            className="h-2.5 w-2.5 rounded-full bg-[#0066B1]"
             animate={{ y: [0, -6, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }}
           />
@@ -415,7 +415,7 @@ function ServiceChipsOverlay() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 * i, duration: 0.25 }}
-            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-[#0563B4] shadow-sm sm:text-[11px]"
+            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-[#0066B1] shadow-sm sm:text-[11px]"
           >
             {c}
           </motion.span>
@@ -472,7 +472,7 @@ function StepTracker({ done, muted }: { done: number; muted: boolean }) {
             {i < STEPS.length - 1 && (
               <span className="absolute start-[calc(50%+22px)] end-[calc(-50%+22px)] top-[19px] h-[2px] rounded-full bg-slate-200 sm:top-[21px]" aria-hidden>
                 <motion.span
-                  className="block h-full rounded-full bg-[#0563B4]"
+                  className="block h-full rounded-full bg-[#0066B1]"
                   initial={false}
                   animate={{ width: isDone ? "100%" : "0%" }}
                   transition={{ duration: 0.35, delay: 0.1 * i }}
@@ -484,13 +484,13 @@ function StepTracker({ done, muted }: { done: number; muted: boolean }) {
                 isDone
                   ? "border-[#16a34a] bg-[#16a34a] text-white"
                   : isActive
-                    ? "border-[#0563B4] bg-[#EAF4FC] text-[#0563B4]"
+                    ? "border-[#0066B1] bg-[#EAF4FC] text-[#0066B1]"
                     : "border-slate-200 bg-white text-slate-400"
               }`}
             >
               {isActive && (
                 <motion.span
-                  className="absolute inset-0 rounded-full border-2 border-[#0563B4]"
+                  className="absolute inset-0 rounded-full border-2 border-[#0066B1]"
                   animate={{ scale: [1, 1.35], opacity: [0.7, 0] }}
                   transition={{ duration: 1, repeat: Infinity }}
                   aria-hidden

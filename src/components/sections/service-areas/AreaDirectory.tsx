@@ -97,7 +97,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                   type="button"
                   onClick={() => setPicked(region)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
+                  className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] ${
                     isActive ? "text-[#0E1116]" : "text-slate-600 hover:bg-white/70 hover:text-[#0E1116]"
                   }`}
                 >
@@ -111,8 +111,8 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                   <span
                     className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                       isActive
-                        ? "bg-[#0563B4] text-white"
-                        : "bg-white text-[#0563B4] ring-1 ring-slate-200"
+                        ? "bg-[#0066B1] text-white"
+                        : "bg-white text-[#0066B1] ring-1 ring-slate-200"
                     }`}
                   >
                     <Icon size={17} />
@@ -126,7 +126,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                   <ChevronRight
                     size={16}
                     className={`relative hidden shrink-0 transition-transform lg:block ${
-                      isActive ? "translate-x-0.5 text-[#0563B4]" : "text-slate-300"
+                      isActive ? "translate-x-0.5 text-[#0066B1]" : "text-slate-300"
                     }`}
                   />
                 </button>
@@ -149,7 +149,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
             {/* header */}
             <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EAF4FC] text-[#0563B4]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EAF4FC] text-[#0066B1]">
                   <ActiveIcon size={22} />
                 </span>
                 <div>
@@ -170,7 +170,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                   <button
                     type="button"
                     onClick={() => onBook(`Service in ${active.region}`)}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-[#0563B4] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                    className="group inline-flex items-center gap-1.5 rounded-full bg-[#0066B1] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0E1116] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                   >
                     Book here
                     <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -194,17 +194,17 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                       type="button"
                       onClick={() => onSelect(a.name)}
                       aria-pressed={isSel}
-                      className={`group flex h-full w-full items-center gap-2 rounded-lg border-b border-dashed px-1.5 py-2.5 text-start text-[13px] leading-snug transition-colors sm:gap-3 sm:px-2 sm:text-[14px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0563B4] ${
+                      className={`group flex h-full w-full items-center gap-2 rounded-lg border-b border-dashed px-1.5 py-2.5 text-start text-[13px] leading-snug transition-colors sm:gap-3 sm:px-2 sm:text-[14px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0066B1] ${
                         isSel
                           ? "border-transparent bg-[#0E1116] font-semibold text-white"
-                          : "border-slate-200 text-slate-700 hover:border-transparent hover:bg-[#F2F8FD] hover:text-[#0563B4]"
+                          : "border-slate-200 text-slate-700 hover:border-transparent hover:bg-[#F2F8FD] hover:text-[#0066B1]"
                       }`}
                     >
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors ${
                           isSel
                             ? "bg-white text-[#0E1116]"
-                            : "bg-[#EAF4FC] text-[#0563B4] group-hover:bg-[#0563B4] group-hover:text-white"
+                            : "bg-[#EAF4FC] text-[#0066B1] group-hover:bg-[#0066B1] group-hover:text-white"
                         }`}
                       >
                         <Check size={11} strokeWidth={3} />
@@ -229,7 +229,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
                   type="button"
                   onClick={() => setExpandedRegion(expandedRegion === active.region ? null : active.region)}
                   aria-expanded={expandedRegion === active.region}
-                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-[#0563B4]/25 bg-[#EAF4FC] px-5 text-[13px] font-semibold text-[#0563B4] transition-colors hover:bg-[#0563B4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:text-sm"
+                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-[#0066B1]/25 bg-[#EAF4FC] px-5 text-[13px] font-semibold text-[#0066B1] transition-colors hover:bg-[#0066B1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] sm:text-sm"
                 >
                   {expandedRegion === active.region ? "Show less" : `Show ${hiddenCount} more ${areasWord(hiddenCount)}`}
                   <ChevronDown
@@ -241,7 +241,7 @@ export default function AreaDirectory({ areas, selected, onSelect, searching, on
             )}
 
             <p className="mt-6 flex items-center gap-2 text-xs text-slate-500">
-              <MapPin size={13} className="text-[#0563B4]" />
+              <MapPin size={13} className="text-[#0066B1]" />
               Tap an area to see it on the map.
             </p>
           </motion.div>

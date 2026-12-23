@@ -54,14 +54,14 @@ export default function BlogIndexPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                      <CalendarDays size={13} className="text-[#0563B4]" />
+                      <CalendarDays size={13} className="text-[#0066B1]" />
                       <time dateTime={p.date}>{formatDate(p.date)}</time>
                     </p>
                     <h2 className="mt-3 text-lg font-semibold leading-snug text-[#0E1116]">{p.title}</h2>
                     <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-slate-600">{p.excerpt}</p>
                     <span
                       className={`mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold ${
-                        ready ? "text-[#0563B4]" : "text-slate-400"
+                        ready ? "text-[#0066B1]" : "text-slate-400"
                       }`}
                     >
                       {ready ? "Read More" : "Post coming soon"}
@@ -73,13 +73,13 @@ export default function BlogIndexPage() {
                 </>
               );
               const cls =
-                "group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-20px_rgba(14,17,22,0.3)]";
+                "group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_24px_48px_-20px_rgba(14,17,22,0.3)]";
               return (
                 <motion.li key={p.slug} variants={fadeUp}>
                   {ready ? (
                     <Link
                       href={`/blog/${p.slug}/`}
-                      className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]`}
+                      className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]`}
                     >
                       {card}
                     </Link>

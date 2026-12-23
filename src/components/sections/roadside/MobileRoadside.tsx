@@ -35,7 +35,7 @@ export default function MobileRoadside({ onBook }: { onBook: (service?: string) 
 
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-center gap-3">
-                  <span data-pop className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4]">
+                  <span data-pop className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1]">
                     <Icon size={20} strokeWidth={1.8} />
                   </span>
                   <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-[#0E1116]">
@@ -48,7 +48,7 @@ export default function MobileRoadside({ onBook }: { onBook: (service?: string) 
                     type="button"
                     onClick={() => onBook("Roadside Support")}
                     aria-label={`Request assistance: ${s.title}`}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0563B4] text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0066B1] text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                   >
                     Request assistance
                     <ArrowRight size={16} className="rtl:rotate-180" />

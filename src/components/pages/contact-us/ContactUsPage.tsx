@@ -271,9 +271,9 @@ function HelpCard({ option: o }: { option: HelpOption }) {
   const Icon = o.icon;
   const accent = o.urgent
     ? { icon: "bg-red-50 text-[#E10600] group-hover:bg-[#E10600] group-hover:text-white", cta: "text-[#E10600]", line: "bg-[#E10600]" }
-    : { icon: "bg-[#EAF4FC] text-[#0563B4] group-hover:bg-[#0563B4] group-hover:text-white", cta: "text-[#0563B4]", line: "bg-[#0563B4]" };
-  const cls = `group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
-    o.urgent ? "border-red-200 hover:border-red-300" : "border-slate-200/80 hover:border-[#0563B4]/30"
+    : { icon: "bg-[#EAF4FC] text-[#0066B1] group-hover:bg-[#0066B1] group-hover:text-white", cta: "text-[#0066B1]", line: "bg-[#0066B1]" };
+  const cls = `group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] ${
+    o.urgent ? "border-red-200 hover:border-red-300" : "border-slate-200/80 hover:border-[#0066B1]/30"
   }`;
   const body = (
     <>

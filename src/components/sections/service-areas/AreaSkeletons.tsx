@@ -17,7 +17,7 @@ export function MapSkeleton() {
         "left-[38%] top-[62%]",
         "left-[72%] top-[58%]",
       ].map((pos) => (
-        <MapPin key={pos} aria-hidden size={22} className={`absolute ${pos} text-[#0563B4]/40`} />
+        <MapPin key={pos} aria-hidden size={22} className={`absolute ${pos} text-[#0066B1]/40`} />
       ))}
       <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-slate-500 shadow-sm">
         Loading map…

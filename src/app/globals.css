@@ -182,7 +182,7 @@ body {
 
   :root {
     --brand-navy: #0E1116;
-    --brand-blue: #0B6FC2;
+    --brand-blue: #0066B1;
     --brand-light-blue: #4B9DE0;
     --brand-silver: #D9DEE5;
     --brand-white: #FFFFFF;
@@ -276,7 +276,7 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50% 50% 50% 0;
-  background: #0563B4;
+  background: #0066B1;
   transform: rotate(-45deg);
   box-shadow: 0 6px 14px rgba(14, 17, 22, 0.35);
   border: 2px solid #fff;
@@ -360,14 +360,14 @@ body {
     font-family: var(--font-brand), "Arial Black", sans-serif;
     font-weight: 400;
     letter-spacing: 0.02em;
-    -webkit-text-stroke: 0.06em #033f73;
+    -webkit-text-stroke: 0.06em #004C85;
     paint-order: stroke fill;
     text-shadow: 0.05em 0.06em 0 rgba(3, 63, 115, 0.35);
   }
   /* on dark backgrounds (footer, menus): white face, brand-blue outline + shadow */
   .brand-wordmark-dark {
-    -webkit-text-stroke-color: #0563B4;
-    text-shadow: 0.05em 0.06em 0 rgba(5, 99, 180, 0.55);
+    -webkit-text-stroke-color: #0066B1;
+    text-shadow: 0.05em 0.06em 0 rgba(0, 102, 177, 0.55);
   }
   /* silver tagline, solid colour (no gradients on the site) */
   .brand-tagline {
@@ -387,7 +387,7 @@ body {
     scale: 0.97;
   }
   ::selection {
-    background: rgba(5, 99, 180, 0.18);
+    background: rgba(0, 102, 177, 0.18);
     color: #0e1116;
   }
 }

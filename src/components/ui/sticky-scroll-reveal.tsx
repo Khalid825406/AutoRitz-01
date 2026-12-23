@@ -36,6 +36,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function StickyScroll({ content, className = "" }: StickyScrollProps) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  /** Photos are built up to one past the furthest row reached, so all 15 don't download and decode at once. */
+  const [reach, setReach] = useState(1);
 
   const shown = useRef(0);
   const change = useRef<gsap.core.Timeline | null>(null);
@@ -52,13 +54,17 @@ export function StickyScroll({ content, className = "" }: StickyScrollProps) {
           trigger: row,
           start: "top center",
           end: "bottom center",
-          onToggle: (self) => self.isActive && setActive(i),
+          onToggle: (self) => {
+            if (!self.isActive) return;
+            setActive(i);
+            setReach((r) => Math.max(r, i + 1));
+          },
         });
       });
       gsap.fromTo(
         q("[data-rail-fill]"),
         { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: { trigger: q("[data-rail]")[0], start: "top center", end: "bottom center", scrub: true } },
+        { scaleY: 1, ease: "none", scrollTrigger: { trigger: q("[data-rail]")[0], start: "top center", end: "bottom center", scrub: 0.4 } },
       );
     });
     return () => mm.revert();
@@ -93,7 +99,7 @@ export function StickyScroll({ content, className = "" }: StickyScrollProps) {
       {/* text column with progress rail */}
       <div className="relative pl-14">
         <div data-rail aria-hidden className="absolute bottom-[25vh] left-[19px] top-[25vh] w-[2px] rounded-full bg-slate-200">
-          <div data-rail-fill className="h-full w-full origin-top rounded-full bg-[#0563B4]" />
+          <div data-rail-fill className="h-full w-full origin-top rounded-full bg-[#0066B1]" />
         </div>
 
         {content.map((item, i) => (
@@ -102,9 +108,9 @@ export function StickyScroll({ content, className = "" }: StickyScrollProps) {
               aria-hidden
               className={`absolute -left-14 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 text-xs font-bold tabular-nums transition-all duration-300 ${
                 i === active
-                  ? "scale-110 border-[#0563B4] bg-[#0563B4] text-white ring-[6px] ring-[#0563B4]/15"
+                  ? "scale-110 border-[#0066B1] bg-[#0066B1] text-white ring-[6px] ring-[#0066B1]/15"
                   : i < active
-                    ? "border-[#0563B4] bg-white text-[#0563B4]"
+                    ? "border-[#0066B1] bg-white text-[#0066B1]"
                     : "border-slate-200 bg-white text-slate-400"
               }`}
             >
@@ -132,8 +138,8 @@ export function StickyScroll({ content, className = "" }: StickyScrollProps) {
                 aria-hidden={i !== active}
                 className={`absolute inset-0 overflow-hidden ${i === 0 ? "z-[1]" : "z-0"}`}
               >
-                <div data-photo className="absolute inset-0">
-                  {item.content}
+                <div data-photo className="absolute inset-0 will-change-transform">
+                  {i <= reach && item.content}
                 </div>
               </div>
             ))}

@@ -107,7 +107,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
               <motion.li
                 key={p.name}
                 variants={fadeUp}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-18px_rgba(14,17,22,0.3)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_24px_48px_-18px_rgba(14,17,22,0.3)]"
               >
                 <div className="relative aspect-square bg-white p-6">
                   <span className="absolute left-4 top-4 z-10 rounded-full bg-[#0E1116] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
@@ -128,7 +128,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
                     <h3 className="text-[15px] font-semibold leading-snug text-[#0E1116]">{p.name}</h3>
                     <ul className="mt-3 flex flex-wrap gap-1.5">
                       {p.specs.map((s) => (
-                        <li key={s} className="rounded-md bg-[#EAF4FC] px-2 py-1 text-[11px] font-semibold text-[#0563B4]">
+                        <li key={s} className="rounded-md bg-[#EAF4FC] px-2 py-1 text-[11px] font-semibold text-[#0066B1]">
                           {s}
                         </li>
                       ))}
@@ -153,7 +153,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
       {/* ================= BRANDS ================= */}
       <section className="w-full bg-[#F7FAFD] section-y">
         <div className="site-container">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0563B4]">{brandsLabel}</p>
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0066B1]">{brandsLabel}</p>
         </div>
         <div className="mt-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <Marquee duration={Math.max(35, brands.length * 3.5)} gap={24}>
@@ -180,7 +180,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
             className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:flex-row sm:items-center sm:p-8"
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0563B4] text-white">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0066B1] text-white">
                 <Wrench size={20} />
               </span>
               <div>
@@ -190,7 +190,7 @@ export default function ProductShopPage(props: ProductShopPageProps) {
             </div>
             <FittingLink
               href={fitting.href}
-              className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0563B4]"
+              className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0066B1]"
             >
               {fitting.label}
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

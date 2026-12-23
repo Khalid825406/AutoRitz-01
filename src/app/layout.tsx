@@ -4,6 +4,7 @@ import { Bai_Jamjuree, Cairo, Lilita_One, Montserrat, Sarabun } from "next/font/
 import BookingJourneyProvider from "@/components/booking-journey/BookingJourneyProvider";
 import CallAdvisor from "@/components/layout/CallAdvisor";
 import GoogleTranslate from "@/components/layout/GoogleTranslate";
+import OfferPopup from "@/components/layout/OfferPopup";
 import ScrollManager from "@/components/layout/ScrollManager";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import SmoothScroll from "@/components/layout/SmoothScroll";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
             <ScrollProgress />
             <CallAdvisor />
+            <OfferPopup />
             <ScrollManager />
             <SmoothScroll />
           </BookingJourneyProvider>

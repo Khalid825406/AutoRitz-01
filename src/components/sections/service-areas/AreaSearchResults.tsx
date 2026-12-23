@@ -73,7 +73,7 @@ export default function AreaSearchResults({ query, results, selected, onSelect, 
               >
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                    active ? "bg-[#0563B4] text-white" : "bg-white/10 text-[#7cc0f5]"
+                    active ? "bg-[#0066B1] text-white" : "bg-white/10 text-[#7cc0f5]"
                   }`}
                 >
                   {active ? <Check size={15} /> : <MapPin size={15} />}
@@ -86,7 +86,7 @@ export default function AreaSearchResults({ query, results, selected, onSelect, 
                 </span>
                 <span
                   className={`hidden items-center gap-1 text-xs font-semibold sm:flex ${
-                    active ? "text-[#0563B4]" : "text-white/50 group-hover:text-white"
+                    active ? "text-[#0066B1]" : "text-white/50 group-hover:text-white"
                   }`}
                 >
                   {active ? "On map" : "Show on map"}

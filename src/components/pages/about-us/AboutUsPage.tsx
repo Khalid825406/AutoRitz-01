@@ -59,7 +59,7 @@ export default function AboutUsPage() {
 
           {/* text */}
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT} className="pt-6 lg:pt-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
               <Users size={14} />
               {ABOUT.eyebrow}
             </span>
@@ -71,7 +71,7 @@ export default function AboutUsPage() {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {ABOUT.points.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-[15px] font-medium text-[#0E1116]">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white">
                     <Check size={13} strokeWidth={3} />
                   </span>
                   {p}
@@ -81,9 +81,9 @@ export default function AboutUsPage() {
 
             <a
               href={`tel:${SITE_CONTACT.phone}`}
-              className="group mt-8 sm:mt-10 inline-flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-[#F7FAFD] p-4 pr-6 transition-colors hover:border-[#0563B4]/40"
+              className="group mt-8 sm:mt-10 inline-flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-[#F7FAFD] p-4 pr-6 transition-colors hover:border-[#0066B1]/40"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0066B1] text-white">
                 <Phone size={20} />
               </span>
               <span>
@@ -110,7 +110,7 @@ export default function AboutUsPage() {
             </div>
             <div className="relative flex flex-col justify-center p-8 sm:p-12">
               <Quote size={56} className="text-[#EAF4FC]" fill="currentColor" strokeWidth={0} />
-              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0563B4]">Message from the CEO</p>
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0066B1]">Message from the CEO</p>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-700">
                 {CEO.message.map((m) => (
                   <p key={m}>{m}</p>

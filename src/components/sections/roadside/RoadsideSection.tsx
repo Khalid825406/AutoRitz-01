@@ -75,13 +75,13 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
           className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <motion.div variants={fadeUp}>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0563B4]">
-              <span className="h-px w-8 bg-[#0563B4]" />
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0066B1]">
+              <span className="h-px w-8 bg-[#0066B1]" />
               What we offer
             </p>
             <TextReveal className="mt-4 text-[28px] font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl">
               Roadside Assistance
-              <span className="block text-[#0563B4]">For Every Situation.</span>
+              <span className="block text-[#0066B1]">For Every Situation.</span>
             </TextReveal>
             <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-slate-600">
               From minor roadside issues to unexpected emergencies, our assistance services help you move forward
@@ -92,7 +92,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
             variants={fadeUp}
             className="hidden w-fit items-center gap-2 rounded-full border border-slate-200 sm:inline-flex bg-white px-4 py-2 text-xs font-semibold text-[#0E1116]"
           >
-            <span className="h-2 w-2 rounded-full bg-[#0563B4]" />
+            <span className="h-2 w-2 rounded-full bg-[#0066B1]" />
             {String(roadsideServices.length).padStart(2, "0")} Assistance Categories
           </motion.span>
         </motion.div>
@@ -112,7 +112,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
               <li key={s.id}>
                 <div data-move className="h-full">
                   <div
-                    className="group relative grid h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)] sm:grid-cols-[42%_1fr]"
+                    className="group relative grid h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(14,17,22,0.04)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_24px_48px_-12px_rgba(14,17,22,0.18)] sm:grid-cols-[42%_1fr]"
                   >
                     {/* photo */}
                     <div className="skeleton-dark relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-[220px]">
@@ -138,7 +138,7 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                     {/* content */}
                     <div className="flex flex-col p-4 sm:p-6">
                       <div className="flex items-center gap-3">
-                        <span data-icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0563B4]/15 bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white sm:h-11 sm:w-11">
+                        <span data-icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0066B1]/15 bg-[#EAF4FC] text-[#0066B1] transition-colors duration-300 group-hover:bg-[#0066B1] group-hover:text-white sm:h-11 sm:w-11">
                           <Icon size={20} strokeWidth={1.8} />
                         </span>
                         <h3 data-text className="text-base font-semibold tracking-tight text-[#0E1116] sm:text-lg">{s.title}</h3>
@@ -146,16 +146,16 @@ export default function RoadsideSection({ onBook }: RoadsideSectionProps) {
                       <p data-text className="mt-2.5 text-[14px] leading-normal text-slate-600 sm:mt-4 sm:leading-relaxed">
                         {s.description}
                       </p>
-                      <span data-rule className="mt-3 h-[2px] w-10 origin-left bg-[#0563B4] transition-[width] duration-500 group-hover:w-20 sm:mt-5" />
+                      <span data-rule className="mt-3 h-[2px] w-10 origin-left bg-[#0066B1] transition-[width] duration-500 group-hover:w-20 sm:mt-5" />
                       <div className="mt-auto flex items-center justify-between pt-3.5 sm:pt-6">
                         <button
                           type="button"
                           onClick={() => onBook("Roadside Support")}
-                          className="text-sm font-semibold text-[#0563B4] after:absolute after:inset-0 hover:text-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0563B4]"
+                          className="text-sm font-semibold text-[#0066B1] after:absolute after:inset-0 hover:text-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B1]"
                         >
                           Request Assistance
                         </button>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white sm:h-9 sm:w-9">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0066B1] transition-colors duration-300 group-hover:bg-[#0066B1] group-hover:text-white sm:h-9 sm:w-9">
                           <ArrowUpRight size={16} />
                         </span>
                       </div>

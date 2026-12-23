@@ -190,7 +190,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
           className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between"
         >
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#0563B4]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7cc0f5]">
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#0066B1]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7cc0f5]">
               <Radio size={13} />
               Live workshop camera
             </p>
@@ -226,7 +226,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                     <motion.span
                       layoutId="live-mode-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className={`absolute inset-0 rounded-full ${m === "live" ? "bg-[#E53935]" : "bg-[#0563B4]"}`}
+                      className={`absolute inset-0 rounded-full ${m === "live" ? "bg-[#E53935]" : "bg-[#0066B1]"}`}
                     />
                   )}
                   <span className="relative inline-flex items-center gap-2">
@@ -295,7 +295,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                         <button
                           type="button"
                           onClick={() => setMode("preview")}
-                          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0563B4] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:mt-4 sm:text-[13px]"
+                          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0066B1] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:mt-4 sm:text-[13px]"
                         >
                           <Eye size={14} />
                           See the camera view
@@ -416,7 +416,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                       aria-pressed={on}
                       aria-label={`${camNo(i)} — ${c.area}`}
                       className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-black ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:aspect-video sm:rounded-xl ${
-                        on ? (mode === "live" ? "ring-[#E53935]" : "ring-[#0563B4]") : "ring-white/10 hover:ring-white/30"
+                        on ? (mode === "live" ? "ring-[#E53935]" : "ring-[#0066B1]") : "ring-white/10 hover:ring-white/30"
                       }`}
                     >
                       {/* a live tile shows the camera photo only as a thumbnail; the stream plays in the big screen */}
@@ -464,7 +464,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] text-[12px] font-semibold text-white hover:border-[#0563B4] hover:bg-[#0563B4]"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] text-[12px] font-semibold text-white hover:border-[#0066B1] hover:bg-[#0066B1]"
                 >
                   <Video size={13} />
                   {s.name}
@@ -475,7 +475,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
             <button
               type="button"
               onClick={() => onBook()}
-              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0563B4] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-auto"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0066B1] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-auto"
             >
               Book a service
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

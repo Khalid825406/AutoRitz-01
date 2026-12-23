@@ -9,7 +9,7 @@ import { SITE_CONTACT, waLink } from "@/config/site";
 /** Top announcement bar (same message as the bar on ritzautocare.ae). The only number shown is the toll-free one. */
 export default function AnnouncementBar() {
   return (
-    <StickyBanner hideOnScroll className="bg-[#0563B4] text-white">
+    <StickyBanner hideOnScroll className="bg-[#0066B1] text-white">
       <div className="flex items-center justify-between gap-3 text-[12px] sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-1.5 sm:text-center sm:text-sm">
         <p className="min-w-0 truncate font-medium drop-shadow-sm sm:overflow-visible sm:whitespace-normal">
           <span className="hidden md:inline">Get a Free Pick up & Drop off, Car Wash & 360 Degree Inspection</span>

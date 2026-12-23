@@ -79,7 +79,7 @@ export default function SparePartsPage() {
         <div className="site-container grid gap-8 sm:gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT}>
             <TextReveal className="text-3xl font-bold leading-[1.1] tracking-tight text-[#0E1116] sm:text-4xl">
-              OEM & Aftermarket Parts <span className="block text-[#0563B4]">for Every Make & Model.</span>
+              OEM & Aftermarket Parts <span className="block text-[#0066B1]">for Every Make & Model.</span>
             </TextReveal>
             <p className="mt-5 text-[15px] leading-relaxed text-slate-600">{SPARE_PARTS.intro}</p>
           </motion.div>
@@ -115,9 +115,9 @@ export default function SparePartsPage() {
                 <motion.li
                   key={it.key}
                   variants={fadeUp}
-                  className="group flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
+                  className="group flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors duration-300 group-hover:bg-[#0563B4] group-hover:text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1] transition-colors duration-300 group-hover:bg-[#0066B1] group-hover:text-white">
                     <Icon size={22} strokeWidth={1.8} />
                   </span>
                   <span>

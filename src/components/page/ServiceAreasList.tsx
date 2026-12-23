@@ -42,7 +42,7 @@ export default function ServiceAreasList() {
               key={a.name}
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#0E1116]"
             >
-              <MapPin size={13} className="text-[#0563B4]" />
+              <MapPin size={13} className="text-[#0066B1]" />
               {a.name}
             </li>
           ))}

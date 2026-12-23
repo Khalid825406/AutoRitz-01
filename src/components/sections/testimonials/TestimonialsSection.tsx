@@ -24,16 +24,17 @@ import CountUp from "@/components/motion/CountUp";
 import { useDesktop } from "@/components/motion/useDesktop";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
-import { REVIEW_SUMMARY, testimonials, type Testimonial } from "@/data/testimonials";
+import { REVIEW_SUMMARY, type Testimonial } from "@/data/testimonials";
+import { useReviewSummary, useTestimonials } from "@/lib/useGoogleReviews";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Real figures only: Google rating + review count (REVIEW_SUMMARY) and the workshop facts from About. */
-const STATS = [
-  { value: REVIEW_SUMMARY.rating.toFixed(1), suffix: "★", label: "Google rating" },
-  { value: String(REVIEW_SUMMARY.count), suffix: "", label: "Google reviews" },
+/** Real figures only: Google rating + review count (live from Google when set up) and the workshop facts from About. */
+const statsFor = (rating: number, count: number) => [
+  { value: rating.toFixed(1), suffix: "★", label: "Google rating" },
+  { value: String(count), suffix: "", label: "Google reviews" },
   { value: "20+", suffix: "", label: "Expert mechanics" },
   { value: "7", suffix: " days", label: "Open every week" },
 ];
@@ -68,7 +69,7 @@ const avatarColor = (name: string) =>
 function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
   return (
     <a
-      href={REVIEW_SUMMARY.url}
+      href={t.url ?? REVIEW_SUMMARY.url}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={hidden ? -1 : undefined}
@@ -97,7 +98,7 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold leading-tight text-[#F1F3F4]">{t.name}</span>
-          <span className="mt-0.5 block text-[12px] text-[#9AA5B1]">Google review</span>
+          <span className="mt-0.5 block text-[12px] text-[#9AA5B1]">{t.time ?? "Google review"}</span>
         </span>
         <GoogleLogo size={24} className="shrink-0" />
       </span>
@@ -201,6 +202,9 @@ function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "le
  * the two rows drive in from opposite sides.
  */
 export default function TestimonialsSection() {
+  const testimonials = useTestimonials();
+  const summary = useReviewSummary();
+  const STATS = statsFor(summary.rating, summary.count);
   const half = Math.ceil(testimonials.length / 2);
   const root = useRef<HTMLElement>(null);
 
@@ -272,7 +276,7 @@ export default function TestimonialsSection() {
               <dt className="sr-only">{s.label}</dt>
               <dd className="flex flex-col items-center">
                 <span className="whitespace-nowrap font-display text-[34px] font-bold leading-none text-white tabular-nums sm:text-[44px] lg:text-[52px]">
-                  <CountUp value={s.value} />
+                  <CountUp key={s.value} value={s.value} />
                   {s.suffix}
                 </span>
                 <span data-stat-line aria-hidden className="mt-3 h-[3px] w-10 rounded-full bg-[#4B9DE0] sm:w-14" />

@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import { motion } from "motion/react";
@@ -10,7 +11,6 @@ import {
   Phone,
   Mail,
   MessageCircle,
-  ShieldCheck,
   ChevronRight,
 } from "lucide-react";
 
@@ -44,6 +44,12 @@ const services = [
 ];
 
 const SOCIAL_ICONS = { Facebook, Instagram, TikTok, YouTube: Youtube } as const;
+
+/** Workshop photos from /our-work-gallery/ shown in the footer gallery. */
+const FOOTER_GALLERY = ["work-01", "work-05", "work-09", "work-13", "work-15", "work-26", "work-42", "work-85", "work-88", "work-97", "work-112", "work-144"].map((n) => `/images/pages/our-work-gallery/${n}.webp`);
+
+/** Google map of the workshop (same place as the Contact page; no API key needed). */
+const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(SITE_CONTACT.mapQuery)}&output=embed`;
 
 export default function Footer() {
   return (
@@ -79,7 +85,7 @@ export default function Footer() {
 
             <Link
               href="/contact-us/"
-              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0563B4] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#033f73]"
+              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0066B1] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#004C85]"
             >
               Book An Appointment
               <ArrowUpRight
@@ -94,10 +100,10 @@ export default function Footer() {
       {/* Main Footer */}
       <motion.div className="site-container relative pb-12 pt-16 lg:pt-20" initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={REVEAL_VIEWPORT} transition={{ duration: 0.7 }}>
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-y-12 border-b border-white/10 pb-14 sm:gap-x-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-y-12 border-b border-white/10 pb-14 sm:gap-x-10 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr_1.1fr] lg:gap-8 xl:gap-10">
 
           {/* BRAND */}
-          <div className="col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-1">
 
             <Link href="/" className="inline-flex items-center">
               <BrandLogo size="lg" tone="dark" />
@@ -107,7 +113,27 @@ export default function Footer() {
               Ritz Auto Care LLC is committed to delivering dependable automotive solutions with professional service and attention to every detail.
             </p>
 
-            <div className="mt-7 flex items-center gap-3">
+            {/* small map of the workshop */}
+            <div className="relative mt-6 h-[150px] max-w-sm overflow-hidden rounded-lg bg-white/5 ring-1 ring-white/10">
+              <iframe
+                title="Ritz Auto Care workshop on Google Maps"
+                src={MAP_SRC}
+                className="absolute inset-0 h-full w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <a
+                href={SITE_CONTACT.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-white px-2.5 py-1.5 text-[12px] font-semibold text-[#0066B1] transition-colors hover:bg-[#EAF4FC]"
+              >
+                Maps
+                <ArrowUpRight size={13} />
+              </a>
+            </div>
+
+            <div className="mt-6 flex items-center gap-3">
               {SOCIAL_LINKS.map((s) => {
                 const Icon = SOCIAL_ICONS[s.name];
                 return (
@@ -117,7 +143,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9EB5CA] transition-all duration-300 hover:border-[#0563B4] hover:bg-[#0563B4] hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9EB5CA] transition-all duration-300 hover:border-[#0066B1] hover:bg-[#0066B1] hover:text-white"
                   >
                     <Icon size={17} />
                   </a>
@@ -127,7 +153,7 @@ export default function Footer() {
           </div>
 
           {/* QUICK LINKS */}
-          <div className="min-w-0 lg:col-span-2">
+          <div className="min-w-0">
             <h3 className="mb-5 text-xs sm:mb-7 font-bold uppercase tracking-[0.16em] text-white">
               Quick Links
             </h3>
@@ -141,7 +167,7 @@ export default function Footer() {
                   >
                     <ChevronRight
                       size={13}
-                      className="shrink-0 text-[#0B6FC2] transition-transform group-hover:translate-x-1"
+                      className="shrink-0 text-[#0066B1] transition-transform group-hover:translate-x-1"
                     />
                     {link.name}
                   </Link>
@@ -151,7 +177,7 @@ export default function Footer() {
           </div>
 
           {/* SERVICES */}
-          <div className="min-w-0 lg:col-span-3">
+          <div className="min-w-0">
             <h3 className="mb-5 text-xs sm:mb-7 font-bold uppercase tracking-[0.16em] text-white">
               Our Services
             </h3>
@@ -165,7 +191,7 @@ export default function Footer() {
                   >
                     <ChevronRight
                       size={13}
-                      className="shrink-0 text-[#0B6FC2] transition-transform group-hover:translate-x-1"
+                      className="shrink-0 text-[#0066B1] transition-transform group-hover:translate-x-1"
                     />
                     {service.name}
                   </Link>
@@ -175,7 +201,7 @@ export default function Footer() {
           </div>
 
           {/* CONTACT */}
-          <div className="col-span-2 lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="mb-7 text-xs font-bold uppercase tracking-[0.16em] text-white">
               Get In Touch
             </h3>
@@ -183,7 +209,7 @@ export default function Footer() {
             <div className="space-y-6">
 
               <div className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6FC2]/15 text-[#70B7F4]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066B1]/15 text-[#70B7F4]">
                   <MapPin size={18} />
                 </span>
                 <div>
@@ -202,7 +228,7 @@ export default function Footer() {
               </div>
 
               <div className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6FC2]/15 text-[#70B7F4]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066B1]/15 text-[#70B7F4]">
                   <Phone size={18} />
                 </span>
                 <div>
@@ -219,7 +245,7 @@ export default function Footer() {
               </div>
 
               <div className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6FC2]/15 text-[#70B7F4]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066B1]/15 text-[#70B7F4]">
                   <Mail size={18} />
                 </span>
                 <div>
@@ -236,7 +262,7 @@ export default function Footer() {
               </div>
 
               <div className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6FC2]/15 text-[#70B7F4]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066B1]/15 text-[#70B7F4]">
                   <MessageCircle size={18} />
                 </span>
                 <div>
@@ -256,29 +282,28 @@ export default function Footer() {
 
             </div>
           </div>
-        </div>
 
-        {/* TRUST STRIP */}
-        <div className="flex flex-col items-center justify-between gap-5 border-b border-white/10 py-7 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <ShieldCheck size={22} className="text-[#70B7F4]" />
-            <div>
-              <p className="text-xs font-bold text-white">
-                Professional Automotive Care
-              </p>
-              <p className="mt-1 text-[10px] text-[#8197AC]">
-                Quality, Reliability & Customer Satisfaction
-              </p>
-            </div>
+          {/* GALLERY */}
+          <div className="col-span-2 sm:col-span-1">
+            <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-white sm:mb-7">Gallery</h3>
+            <ul className="grid max-w-sm grid-cols-4 gap-1.5">
+              {FOOTER_GALLERY.map((src, i) => (
+                <li key={src}>
+                  <Link
+                    href="/our-work-gallery/"
+                    aria-label={`Workshop photo ${i + 1}, open the gallery`}
+                    className="group relative block aspect-square overflow-hidden rounded-md bg-white/5 ring-1 ring-white/10 transition-colors hover:ring-[#70B7F4]"
+                  >
+                    <Image src={src} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/our-work-gallery/" className="group mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-[#70B7F4] transition-colors hover:text-white">
+              View all photos
+              <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
-
-          <Link
-            href="/service/"
-            className="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#70B7F4] transition-colors hover:text-white"
-          >
-            Explore Our Services
-            <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </Link>
         </div>
 
         {/* COPYRIGHT */}

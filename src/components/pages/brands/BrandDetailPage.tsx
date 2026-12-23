@@ -71,7 +71,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
               href="https://www.instagram.com/ritzautocare/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0563B4]"
+              className="group mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#0E1116] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0066B1]"
             >
               <Camera size={16} />
               Check Our Instagram Portfolio
@@ -100,7 +100,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
             className="rounded-3xl border border-slate-200/80 bg-[#F7FAFD] p-6 sm:p-8"
           >
             <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0E1116]">
-              <Car size={20} className="text-[#0563B4]" />
+              <Car size={20} className="text-[#0066B1]" />
               {detail.fullName} models we service
             </h3>
             <ul className="mt-5 flex flex-wrap gap-2.5">
@@ -132,7 +132,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
                   variants={fadeUp}
                   className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1] transition-colors group-hover:bg-[#0066B1] group-hover:text-white">
                     <Icon size={22} />
                   </span>
                   <h3 className="mt-5 text-[16px] font-semibold text-[#0E1116]">{f.title}</h3>
@@ -210,7 +210,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
                 const Icon = BENEFIT_ICONS[i];
                 return (
                   <li key={b.title} className="rounded-2xl border border-white/10 bg-white/[0.05] p-6">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B6FC2]/40 text-[#7cc0f5]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0066B1]/40 text-[#7cc0f5]">
                       <Icon size={20} />
                     </span>
                     <h3 className="mt-4 text-lg font-semibold">{b.title}</h3>

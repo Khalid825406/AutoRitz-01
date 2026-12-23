@@ -14,7 +14,7 @@ import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const field =
-  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[15px] text-[#0E1116] outline-hidden transition placeholder:text-slate-400 focus:border-[#0563B4] focus:ring-4 focus:ring-[#0563B4]/10";
+  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[15px] text-[#0E1116] outline-hidden transition placeholder:text-slate-400 focus:border-[#0066B1] focus:ring-4 focus:ring-[#0066B1]/10";
 
 /**
  * "Set An Appointment Today" form (from the original site).
@@ -121,7 +121,7 @@ export default function AppointmentSection({
                     rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.08]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B6FC2]/40 text-[#7cc0f5] transition-colors group-hover:bg-[#0B6FC2] group-hover:text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0066B1]/40 text-[#7cc0f5] transition-colors group-hover:bg-[#0066B1] group-hover:text-white">
                       <Icon size={19} />
                     </span>
                     <span className="min-w-0">
@@ -192,7 +192,7 @@ export default function AppointmentSection({
               <p className="text-xs text-slate-500">Sends your request to our team on WhatsApp.</p>
               <button
                 type="submit"
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0563B4] px-7 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0066B1] px-7 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
               >
                 Book an Appointment
                 <Send size={16} className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />

@@ -56,9 +56,9 @@ export default function WhyChooseSection({
                 <motion.li
                   key={it.title}
                   variants={fadeUp}
-                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
+                  className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0563B4] text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0066B1] text-white">
                     <Icon size={20} />
                   </span>
                   <h3 className="mt-4 text-[16px] font-semibold text-[#0E1116]">{it.title}</h3>

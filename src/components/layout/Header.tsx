@@ -115,7 +115,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
   };
 
   const focusRing =
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]";
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]";
 
   return (
     <>
@@ -158,7 +158,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                 href={`tel:${PHONE}`}
                 className={`header-top-item group flex shrink-0 items-center gap-3 rounded-sm ${focusRing}`}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0066B1] transition-colors group-hover:bg-[#0066B1] group-hover:text-white">
                   <Phone size={17} />
                 </span>
                 <span className="leading-tight">
@@ -176,7 +176,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                 href={`mailto:${EMAIL}`}
                 className={`header-top-item group hidden shrink-0 items-center gap-3 rounded-sm xl:flex ${focusRing}`}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0066B1] transition-colors group-hover:bg-[#0066B1] group-hover:text-white">
                   <Mail size={17} />
                 </span>
                 <span className="leading-tight">
@@ -198,7 +198,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                 role="group"
                 aria-label="Language"
               >
-                <Globe size={17} className="text-[#0563B4]" />
+                <Globe size={17} className="text-[#0066B1]" />
                 <div className="flex rounded-full bg-slate-100 p-0.5">
                   {(["en", "ar"] as const).map((code) => (
                     <button
@@ -209,7 +209,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                       className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${focusRing} ${
                         lang === code
                           ? "bg-[#0E1116] text-white"
-                          : "text-[#0E1116] hover:text-[#0563B4]"
+                          : "text-[#0E1116] hover:text-[#0066B1]"
                       }`}
                     >
                       {code === "en" ? "EN" : "AR"}
@@ -222,7 +222,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
               <button
                 type="button"
                 onClick={handleBook}
-                className={`header-top-item flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0563B4] px-6 text-[13px] font-bold text-white transition-colors duration-300 hover:bg-[#0E1116] ${focusRing}`}
+                className={`header-top-item flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0066B1] px-6 text-[13px] font-bold text-white transition-colors duration-300 hover:bg-[#0E1116] ${focusRing}`}
               >
                 Get a free quote
               </button>
@@ -244,7 +244,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                     aria-pressed={lang === code}
                     aria-label={code === "en" ? "English" : "العربية"}
                     className={`flex h-full items-center rounded-full px-2.5 text-[11px] font-bold transition-colors max-[359px]:px-2 ${focusRing} ${
-                      lang === code ? "bg-[#0E1116] text-white" : "text-[#0E1116] hover:text-[#0563B4]"
+                      lang === code ? "bg-[#0E1116] text-white" : "text-[#0E1116] hover:text-[#0066B1]"
                     }`}
                   >
                     {code === "en" ? "EN" : "AR"}
@@ -255,7 +255,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                 type="button"
                 onClick={openSearch}
                 aria-label="Search cars & services"
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4] ${focusRing}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0E1116] transition-colors hover:border-[#0066B1] hover:text-[#0066B1] ${focusRing}`}
               >
                 <Search size={18} />
               </button>
@@ -267,7 +267,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
               onClick={() => setMenu(!menu)}
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white transition-colors hover:bg-[#0E1116] xl:hidden ${focusRing}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white transition-colors hover:bg-[#0E1116] xl:hidden ${focusRing}`}
             >
               {menu ? <X size={21} /> : <Menu size={21} />}
             </button>
@@ -387,7 +387,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                               className={`group flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left transition-colors hover:bg-[#EFF7FF] ${focusRing}`}
                             >
                               <span>
-                                <span className="block text-[14px] font-semibold text-[#0E1116] group-hover:text-[#0563B4]">
+                                <span className="block text-[14px] font-semibold text-[#0E1116] group-hover:text-[#0066B1]">
                                   {sub.label}
                                 </span>
                                 {sub.description && (
@@ -396,7 +396,7 @@ export default function Header({ onBook }: { onBook: () => void }) {
                               </span>
                               <ArrowRight
                                 size={15}
-                                className="shrink-0 text-[#0563B4] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                className="shrink-0 text-[#0066B1] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                               />
                             </Link>
                           ))}

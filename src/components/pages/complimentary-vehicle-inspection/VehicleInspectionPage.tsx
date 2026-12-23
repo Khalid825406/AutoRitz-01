@@ -70,7 +70,7 @@ export default function VehicleInspectionPage() {
         <div className="site-container grid gap-8 sm:gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={REVEAL_VIEWPORT}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0563B4] shadow-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066B1] shadow-xs">
                 <ScanSearch size={14} />
                 What we check
               </span>
@@ -93,7 +93,7 @@ export default function VehicleInspectionPage() {
                     variants={fadeUp}
                     className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-16px_rgba(14,17,22,0.25)]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0563B4] transition-colors group-hover:bg-[#0563B4] group-hover:text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#0066B1] transition-colors group-hover:bg-[#0066B1] group-hover:text-white">
                       <Icon size={20} />
                     </span>
                     <span>
@@ -115,7 +115,7 @@ export default function VehicleInspectionPage() {
           >
             <RevealImage src={INSPECTION.image} alt="Technician running a computer inspection on a car" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
             <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#0E1116] shadow-lg">
-              <ScanSearch size={14} className="text-[#0563B4]" />
+              <ScanSearch size={14} className="text-[#0066B1]" />
               Full View Inspection
             </span>
           </motion.div>
@@ -151,7 +151,7 @@ export default function VehicleInspectionPage() {
                     variants={fadeUp}
                     className="group rounded-2xl border border-slate-200/80 bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)]"
                   >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0563B4] text-white">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0066B1] text-white">
                       <Icon size={22} />
                     </span>
                     <h3 className="mt-5 text-[16px] font-semibold text-[#0E1116]">{b.title}</h3>

@@ -14,13 +14,13 @@ import FaqSection from "@/components/page/FaqSection";
 import PageHero from "@/components/page/PageHero";
 import { SITE_CONTACT, waLink } from "@/config/site";
 import { GENERAL_FAQS } from "@/data/pages/common";
-import { BRAND_COUNT, BRAND_MENU, type BrandMenuItem } from "@/data/pages/brand-menu";
+import { BRAND_COUNT, groupsForTab, type BrandMenuItem } from "@/data/pages/brand-menu";
 
 import TextReveal from "@/components/motion/TextReveal";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 export default function BrandsIndexPage() {
   const [tab, setTab] = useState<string>(ALL_BRANDS);
-  const groups = tab === ALL_BRANDS ? BRAND_MENU : BRAND_MENU.filter((g) => g.nationality === tab);
+  const groups = groupsForTab(tab, ALL_BRANDS);
 
   // Links like /brands/#brand-toyota (header Brands menu) must always find their logo: if a category tab
   // is open, switch back to "All brands" before the link scrolls to it.
@@ -84,7 +84,7 @@ export default function BrandsIndexPage() {
         <div className="site-container">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <TextReveal className="text-2xl font-bold tracking-tight text-[#0E1116] sm:text-3xl">
-              Brands we service <span className="text-[#0563B4]">({BRAND_COUNT})</span>
+              Brands we service <span className="text-[#0066B1]">({BRAND_COUNT})</span>
             </TextReveal>
             <p className="text-[14px] text-slate-500">Pick your car brand.</p>
           </div>
@@ -139,7 +139,7 @@ function BrandTile({ b }: { b: BrandMenuItem }) {
         <Image src={b.logo} alt="" fill sizes="96px" className="object-contain transition-transform duration-500 group-hover:scale-110" />
       </span>
       <span className="mt-3 block text-center text-[14px] font-semibold text-[#0E1116] sm:mt-4 sm:text-[15px]">{b.name}</span>
-      <span className={`mt-1 flex items-center justify-center gap-1 text-xs font-semibold ${b.hasPage ? "text-[#0563B4]" : "text-slate-400"}`}>
+      <span className={`mt-1 flex items-center justify-center gap-1 text-xs font-semibold ${b.hasPage ? "text-[#0066B1]" : "text-slate-400"}`}>
         {b.hasPage ? (
           <>
             View details
@@ -152,16 +152,16 @@ function BrandTile({ b }: { b: BrandMenuItem }) {
     </>
   );
   const cls =
-    "group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0563B4]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] sm:p-5";
+    "group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066B1]/30 hover:shadow-[0_20px_40px_-18px_rgba(14,17,22,0.25)] sm:p-5";
   return (
     <motion.li
       // header menu links land here: /brands/#brand-<slug> scrolls to the logo and highlights it
       id={`brand-${b.slug}`}
-      className="scroll-mt-40 rounded-2xl target:ring-4 target:ring-[#0563B4]/40"
+      className="scroll-mt-40 rounded-2xl target:ring-4 target:ring-[#0066B1]/40"
       variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
     >
       {b.hasPage ? (
-        <Link href={b.href} className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]`}>
+        <Link href={b.href} className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]`}>
           {body}
         </Link>
       ) : (

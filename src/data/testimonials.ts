@@ -18,6 +18,10 @@ export interface Testimonial {
   text: string;
   /** Customer's profile photo, when the original review had one. */
   photo?: string;
+  /** Live Google reviews only: "2 weeks ago", as Google shows it. */
+  time?: string;
+  /** Live Google reviews only: link to this review on Google Maps. */
+  url?: string;
 }
 
 /**

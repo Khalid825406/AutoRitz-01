@@ -110,10 +110,10 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
 
           <div className="absolute inset-x-4 top-4 flex items-center justify-between text-[#0E1116] sm:inset-x-6 sm:top-6">
             <span className="inline-flex items-center gap-2 text-[12px] font-semibold sm:text-[14px]">
-              <ScanSearch size={16} className="text-[#0563B4]" />
+              <ScanSearch size={16} className="text-[#0066B1]" />
               {done === CHECKS.length ? "All points covered" : "Scanning the car"}
             </span>
-            <span className="rounded-full bg-[#0563B4] px-2.5 py-0.5 text-[12px] font-semibold tabular-nums text-white sm:text-[13px]">
+            <span className="rounded-full bg-[#0066B1] px-2.5 py-0.5 text-[12px] font-semibold tabular-nums text-white sm:text-[13px]">
               {done}/{CHECKS.length}
             </span>
           </div>
@@ -150,7 +150,7 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
 
             {/* scan line, a little taller than the car */}
             <div data-sweep aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-[4%] -top-[8%]">
-              <span data-line className="absolute inset-y-0 left-0 w-[2px] bg-[#0563B4] opacity-0" />
+              <span data-line className="absolute inset-y-0 left-0 w-[2px] bg-[#0066B1] opacity-0" />
             </div>
 
             {CHECKS.map((c, i) => (
@@ -158,7 +158,7 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
                 key={c.title}
                 aria-hidden
                 style={{ left: `${c.x}%`, top: `${c.y}%` }}
-                className={`absolute -ml-3 -mt-3 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#0563B4] text-[11px] font-bold text-white transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] sm:-ml-4 sm:-mt-4 sm:h-8 sm:w-8 sm:text-[13px] ${
+                className={`absolute -ml-3 -mt-3 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#0066B1] text-[11px] font-bold text-white transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] sm:-ml-4 sm:-mt-4 sm:h-8 sm:w-8 sm:text-[13px] ${
                   i < done ? "scale-100 opacity-100" : "scale-0 opacity-0"
                 }`}
               >
@@ -177,7 +177,7 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
                 <li key={title} className="flex items-start gap-2.5 sm:gap-3">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 sm:h-10 sm:w-10 ${
-                      on ? "bg-[#0563B4] text-white" : "bg-[#EAF4FC] text-[#0563B4]"
+                      on ? "bg-[#0066B1] text-white" : "bg-[#EAF4FC] text-[#0066B1]"
                     }`}
                   >
                     {on ? <Check size={18} strokeWidth={3} /> : <Icon size={18} />}
@@ -197,13 +197,13 @@ export default function InspectionSection({ onBook }: InspectionSectionProps) {
             <button
               type="button"
               onClick={() => onBook("Car Inspection")}
-              className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0563B4] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0066B1] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] sm:w-auto"
             >
               Book free inspection
             </button>
             <Link
               href="/complimentary-vehicle-inspection/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0563B4] hover:text-[#033f73]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0066B1] hover:text-[#004C85]"
             >
               About the inspection
               <ArrowUpRight size={16} />

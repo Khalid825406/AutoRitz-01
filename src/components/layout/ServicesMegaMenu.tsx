@@ -8,7 +8,7 @@ import { SERVICE_MENU, SERVICE_MENU_EXTRAS } from "@/data/pages/service-menu";
 /** Desktop "Services" dropdown: every service we offer + quick links to the main service pages. */
 export default function ServicesMegaMenu({ onNavigate, focusRing }: { onNavigate: () => void; focusRing: string }) {
   return (
-    <div className="overflow-hidden rounded-b-2xl bg-[#0563B4] shadow-[0_24px_50px_-12px_rgba(14,17,22,0.45)]">
+    <div className="overflow-hidden rounded-b-2xl bg-[#0066B1] shadow-[0_24px_50px_-12px_rgba(14,17,22,0.45)]">
       <div className="flex items-center justify-between gap-6 border-b border-white/15 px-8 py-4">
         <p className="text-[15px] font-semibold text-white">
           Our services

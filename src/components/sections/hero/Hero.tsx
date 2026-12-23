@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BadgeCheck, CalendarDays, MapPin, Phone, SprayCan, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
 
 import { CONTACT } from "@/config/site";
-import { REVIEW_SUMMARY } from "@/data/testimonials";
+import { useReviewSummary } from "@/lib/useGoogleReviews";
 import HeroVideo from "./HeroVideo";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,6 +61,7 @@ const TRUST: { icon: LucideIcon; label: string }[] = [
  */
 export default function Hero({ onBook }: HeroProps) {
   const reduce = useReducedMotion();
+  const reviews = useReviewSummary();
   const [active, setActive] = useState(DETAILING);
   const [paused, setPaused] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -124,7 +125,7 @@ export default function Hero({ onBook }: HeroProps) {
               </p>
               <p className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/90 sm:text-[12px]">
                 <Star size={12} className="fill-[#FBBC04] text-[#FBBC04]" />
-                {REVIEW_SUMMARY.rating.toFixed(1)} · {REVIEW_SUMMARY.count} Google reviews
+                {reviews.rating.toFixed(1)} · {reviews.count} Google reviews
               </p>
             </div>
             <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.08] tracking-tight text-white min-[400px]:text-[36px] sm:mt-5 sm:text-[48px] lg:text-[clamp(44px,3.6vw,68px)]">
@@ -138,7 +139,7 @@ export default function Hero({ onBook }: HeroProps) {
               <button
                 type="button"
                 onClick={() => onBook?.()}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 lg:min-w-[190px]"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#0066B1] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 lg:min-w-[190px]"
               >
                 Book a service
               </button>

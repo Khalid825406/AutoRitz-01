@@ -67,7 +67,7 @@ const heroItemV: Variants = {
 };
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]";
 
 /* ---------------------------------------------------------
    COMPONENT
@@ -94,7 +94,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
     // reduced motion: the car simply waits at the customer's door
     mm.add("(prefers-reduced-motion: reduce)", () => {
       gsap.set(q("[data-route-car]"), { left: "100%", xPercent: -100 });
-      gsap.set(q("[data-route-home]"), { backgroundColor: "#0563B4" });
+      gsap.set(q("[data-route-home]"), { backgroundColor: "#0066B1" });
     });
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -105,7 +105,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
         .timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: route, start: "top bottom", end: "top 35%", scrub: 0.5 } })
         .fromTo(q("[data-route-fill]"), { scaleX: 0 }, { scaleX: 1 }, 0)
         .fromTo(q("[data-route-car]"), { left: "0%", xPercent: 0 }, { left: "100%", xPercent: -100 }, 0)
-        .fromTo(q("[data-route-home]"), { scale: 1, backgroundColor: "rgba(255,255,255,0.1)" }, { scale: 1.1, backgroundColor: "#0563B4", duration: 0.1, ease: "back.out(3)" }, 0.9);
+        .fromTo(q("[data-route-home]"), { scale: 1, backgroundColor: "rgba(255,255,255,0.1)" }, { scale: 1.1, backgroundColor: "#0066B1", duration: 0.1, ease: "back.out(3)" }, 0.9);
 
       const stats = q("[data-stats]")[0];
       gsap
@@ -235,7 +235,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                   Search your area
                 </label>
                 <div className="flex h-14 items-center gap-3 rounded-xl bg-white px-4 shadow-[0_12px_30px_rgba(0,0,0,0.18)] ring-2 ring-transparent transition focus-within:ring-[#3FA9F5]">
-                  <Search size={20} className="shrink-0 text-[#0563B4]" />
+                  <Search size={20} className="shrink-0 text-[#0066B1]" />
                   <input
                     id="area-search"
                     type="text"
@@ -351,7 +351,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
             >
               {stats.map(({ icon: Icon, value, label }) => (
                 <li key={label} className="flex flex-col items-center gap-2 px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:py-5 sm:text-start">
-                  <span data-stat-icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0563B4] text-white sm:h-12 sm:w-12">
+                  <span data-stat-icon className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white sm:h-12 sm:w-12">
                     <Icon size={19} />
                   </span>
                   <span className="leading-tight">
@@ -390,7 +390,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                     className={`relative shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-[14px] font-medium transition-colors ${focusRing} ${
                       active
                         ? "border-transparent text-white"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-[#0563B4] hover:text-[#0563B4]"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-[#0066B1] hover:text-[#0066B1]"
                     }`}
                   >
                     {active && (
@@ -401,7 +401,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                           stiffness: 420,
                           damping: 34,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#0563B4]"
+                        className="absolute inset-0 rounded-full bg-[#0066B1]"
                       />
                     )}
                     <span className="relative z-10">
@@ -468,7 +468,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                     </p>
                     <a
                       href={`tel:${PHONE}`}
-                      className={`mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] ${focusRing}`}
+                      className={`mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-[#0066B1] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] ${focusRing}`}
                     >
                       <Phone size={16} />
                       Call <span dir="ltr">{PHONE}</span>
@@ -501,7 +501,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                   className="pointer-events-auto flex w-full max-w-[720px] flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 pl-5 shadow-[0_20px_50px_rgba(14,17,22,0.22)] sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0066B1]">
                       <Check size={20} />
                     </span>
                     <p className="text-[14px] leading-snug text-slate-600">
@@ -516,7 +516,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
                     <button
                       type="button"
                       onClick={() => onBook?.(`Service in ${selected}`)}
-                      className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#0563B4] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] sm:flex-none ${focusRing}`}
+                      className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#0066B1] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] sm:flex-none ${focusRing}`}
                     >
                       Book now
                       <ArrowRight size={16} />

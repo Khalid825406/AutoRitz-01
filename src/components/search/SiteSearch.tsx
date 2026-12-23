@@ -127,11 +127,11 @@ export default function SiteSearch({ variant = "header", autoFocus, onDone, clas
         }}
         className={
           isHeader
-            ? "flex h-10 w-full items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 transition-colors focus-within:border-[#0563B4] focus-within:bg-white"
-            : "flex h-13 w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 transition-colors focus-within:border-[#0563B4] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#0563B4]/10"
+            ? "flex h-10 w-full items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 transition-colors focus-within:border-[#0066B1] focus-within:bg-white"
+            : "flex h-13 w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 transition-colors focus-within:border-[#0066B1] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#0066B1]/10"
         }
       >
-        <Search size={isHeader ? 17 : 20} className="shrink-0 text-[#0563B4]" aria-hidden />
+        <Search size={isHeader ? 17 : 20} className="shrink-0 text-[#0066B1]" aria-hidden />
         <input
           ref={input}
           type="search"
@@ -238,7 +238,7 @@ function Panel({
               key={b.href}
               type="button"
               onClick={() => onPick(b.href)}
-              className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-2 py-2.5 text-[12px] font-semibold text-[#0E1116] transition-colors hover:border-[#0563B4]/40 hover:bg-[#F2F8FD]"
+              className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-2 py-2.5 text-[12px] font-semibold text-[#0E1116] transition-colors hover:border-[#0066B1]/40 hover:bg-[#F2F8FD]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- small brand logo */}
               {b.logo && <img src={b.logo} alt="" width={36} height={36} decoding="async" className="h-8 w-8 object-contain" />}
@@ -253,7 +253,7 @@ function Panel({
               key={s.href}
               type="button"
               onClick={() => onPick(s.href)}
-              className="rounded-full bg-[#EAF4FC] px-3.5 py-2 text-[13px] font-semibold text-[#0563B4] transition-colors hover:bg-[#0563B4] hover:text-white"
+              className="rounded-full bg-[#EAF4FC] px-3.5 py-2 text-[13px] font-semibold text-[#0066B1] transition-colors hover:bg-[#0066B1] hover:text-white"
             >
               {s.title}
             </button>
@@ -264,10 +264,10 @@ function Panel({
           <button
             type="button"
             onClick={() => onPick("/service/")}
-            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0E1116] transition-colors hover:bg-[#F2F8FD] hover:text-[#0563B4]"
+            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0E1116] transition-colors hover:bg-[#F2F8FD] hover:text-[#0066B1]"
           >
             <span className="flex items-center gap-2">
-              <Wrench size={15} className="text-[#0563B4]" />
+              <Wrench size={15} className="text-[#0066B1]" />
               {`All ${SERVICE_COUNT} services`}
             </span>
             <ArrowRight size={14} />
@@ -275,10 +275,10 @@ function Panel({
           <button
             type="button"
             onClick={() => onPick("/brands/")}
-            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0E1116] transition-colors hover:bg-[#F2F8FD] hover:text-[#0563B4]"
+            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0E1116] transition-colors hover:bg-[#F2F8FD] hover:text-[#0066B1]"
           >
             <span className="flex items-center gap-2">
-              <CarFront size={15} className="text-[#0563B4]" />
+              <CarFront size={15} className="text-[#0066B1]" />
               {`All ${BRAND_COUNT} brands`}
             </span>
             <ArrowRight size={14} />
@@ -290,7 +290,7 @@ function Panel({
   if (ordered.length === 0)
     return (
       <div id={listId} role="listbox" className="flex flex-col items-center px-4 py-8 text-center">
-        <SearchX size={30} className="text-[#0563B4]" />
+        <SearchX size={30} className="text-[#0066B1]" />
         <p className="mt-3 text-[14px] font-semibold text-[#0E1116]">
           No results for “{query}”
         </p>
@@ -300,7 +300,7 @@ function Panel({
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <a
             href={`tel:${SITE_CONTACT.phone}`}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0563B4] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#0E1116]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0066B1] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#0E1116]"
           >
             <Phone size={14} />
             <span dir="ltr">{SITE_CONTACT.phone}</span>
@@ -308,7 +308,7 @@ function Panel({
           <button
             type="button"
             onClick={() => onPick("/service/")}
-            className="inline-flex h-10 items-center rounded-full border border-slate-200 px-4 text-[13px] font-semibold text-[#0E1116] transition-colors hover:border-[#0563B4] hover:text-[#0563B4]"
+            className="inline-flex h-10 items-center rounded-full border border-slate-200 px-4 text-[13px] font-semibold text-[#0E1116] transition-colors hover:border-[#0066B1] hover:text-[#0066B1]"
           >
             All services
           </button>
@@ -348,7 +348,7 @@ function Panel({
       <button
         type="button"
         onClick={onSubmit}
-        className="mt-1 flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0563B4] transition-colors hover:bg-[#F2F8FD]"
+        className="mt-1 flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-[13px] font-semibold text-[#0066B1] transition-colors hover:bg-[#F2F8FD]"
       >
         <span>
           Open best match for “{query}”
@@ -391,7 +391,7 @@ function ResultRow({
     >
       <span
         className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg ${
-          item.logo ? "bg-white ring-1 ring-slate-200" : active ? "bg-[#0563B4] text-white" : "bg-[#EAF4FC] text-[#0563B4]"
+          item.logo ? "bg-white ring-1 ring-slate-200" : active ? "bg-[#0066B1] text-white" : "bg-[#EAF4FC] text-[#0066B1]"
         }`}
       >
         {item.logo ? (
@@ -409,7 +409,7 @@ function ResultRow({
       </span>
       <ArrowRight
         size={15}
-        className={`shrink-0 transition-all ${active ? "translate-x-0 text-[#0563B4] opacity-100" : "-translate-x-1 opacity-0 group-hover:opacity-60"}`}
+        className={`shrink-0 transition-all ${active ? "translate-x-0 text-[#0066B1] opacity-100" : "-translate-x-1 opacity-0 group-hover:opacity-60"}`}
       />
     </button>
   );
@@ -423,7 +423,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="bg-transparent text-[#0563B4]">{text.slice(i, i + q.length)}</mark>
+      <mark className="bg-transparent text-[#0066B1]">{text.slice(i, i + q.length)}</mark>
       {text.slice(i + q.length)}
     </>
   );

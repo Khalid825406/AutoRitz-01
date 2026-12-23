@@ -2,12 +2,12 @@
 
 import { motion } from "motion/react";
 
-import { BRAND_COUNT, BRAND_MENU } from "@/data/pages/brand-menu";
+import { BRAND_CATEGORIES, BRAND_COUNT } from "@/data/pages/brand-menu";
 
 export const ALL_BRANDS = "All";
 
 /**
- * Brand category tabs (All brands · German · British · … · Chinese) with counts — shared by every brands
+ * Brand category tabs (All brands · Exotic · German · British · … · Chinese) with counts — shared by every brands
  * listing so the categories look and read the same everywhere.
  */
 export default function BrandCategoryTabs({
@@ -22,7 +22,7 @@ export default function BrandCategoryTabs({
   layoutId: string;
   className?: string;
 }) {
-  const tabs = [{ key: ALL_BRANDS, count: BRAND_COUNT }, ...BRAND_MENU.map((g) => ({ key: g.nationality, count: g.brands.length }))];
+  const tabs = [{ key: ALL_BRANDS, count: BRAND_COUNT }, ...BRAND_CATEGORIES.map((g) => ({ key: g.nationality, count: g.brands.length }))];
 
   return (
     <div
@@ -39,7 +39,7 @@ export default function BrandCategoryTabs({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(key)}
-            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4] ${
+            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1] ${
               active ? "text-white" : "bg-[#F2F7FC] text-[#0E1116] hover:bg-[#E3EFFA]"
             }`}
           >
@@ -47,11 +47,11 @@ export default function BrandCategoryTabs({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                className="absolute inset-0 rounded-full bg-[#0563B4]"
+                className="absolute inset-0 rounded-full bg-[#0066B1]"
               />
             )}
             <span className="relative">{key === ALL_BRANDS ? "All brands" : key}</span>
-            <span className={`relative text-[11px] font-bold ${active ? "text-white/75" : "text-[#0563B4]"}`}>{count}</span>
+            <span className={`relative text-[11px] font-bold ${active ? "text-white/75" : "text-[#0066B1]"}`}>{count}</span>
           </button>
         );
       })}
@@ -64,7 +64,7 @@ export function BrandGroupHeading({ label, count }: { label: string; count: numb
   return (
     <div className="mb-3 flex items-center gap-3 sm:mb-4">
       <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#0E1116]">{label}</h3>
-      <span className="rounded-full bg-[#EAF4FC] px-2 py-0.5 text-[11px] font-bold text-[#0563B4]">{count}</span>
+      <span className="rounded-full bg-[#EAF4FC] px-2 py-0.5 text-[11px] font-bold text-[#0066B1]">{count}</span>
       <span aria-hidden className="h-px flex-1 bg-slate-200" />
     </div>
   );

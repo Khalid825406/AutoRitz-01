@@ -4,14 +4,14 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 
 import SwipeRow, { SWIPE_CARD } from "@/components/ui/SwipeRow";
-import { services } from "@/data/services";
+import { homeServices as services } from "@/data/services";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Services on phones and tablets (< lg): a swipeable row of service cards — photo with category + number,
  * title, short text, what's included and a Book button — with a progress bar and counter underneath.
- * Replaces the long stack of nine cards; desktop keeps the sticky-scroll layout.
+ * Replaces a long stack of cards; desktop keeps the sticky-scroll layout.
  */
 export default function MobileServices({ onBook }: { onBook: (service?: string) => void }) {
   return (
@@ -24,7 +24,7 @@ export default function MobileServices({ onBook }: { onBook: (service?: string) 
               {/* photo */}
               <div className="skeleton-dark relative aspect-[16/10] overflow-hidden">
                 <Image src={s.image} alt={s.title} fill sizes="(min-width: 640px) 46vw, 82vw" className="object-cover" />
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#0563B4]">
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#0066B1]">
                   <Icon size={13} strokeWidth={2.2} />
                   {s.category}
                 </span>
@@ -43,7 +43,7 @@ export default function MobileServices({ onBook }: { onBook: (service?: string) 
                 <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
                   {s.features.map((f) => (
                     <li key={f} data-pop className="flex items-center gap-2 text-[13px] font-medium text-[#0E1116]">
-                      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0563B4]">
+                      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF4FC] text-[#0066B1]">
                         <Check size={11} strokeWidth={3} />
                       </span>
                       {f}
@@ -54,7 +54,7 @@ export default function MobileServices({ onBook }: { onBook: (service?: string) 
                 <button
                   type="button"
                   onClick={() => onBook(s.title)}
-                  className="group mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0563B4] text-[14px] font-semibold text-white transition-colors hover:bg-[#033f73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0563B4]"
+                  className="group mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0066B1] text-[14px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                 >
                   Book this service
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
