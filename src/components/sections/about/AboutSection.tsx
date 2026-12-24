@@ -21,7 +21,7 @@ import {
   Wrench,
   Car,
 } from "lucide-react";
-import { CONTACT } from "@/config/site";
+import { CONTACT, OPEN_DAYS } from "@/config/site";
 
 import CountUp from "@/components/motion/CountUp";
 import TextReveal from "@/components/motion/TextReveal";
@@ -48,7 +48,7 @@ const CHECKS = [
 const statsFor = (rating: number) => [
   { icon: Users, value: "20+", label: "Expert mechanics" },
   { icon: Star, value: `${rating.toFixed(1)}★`, label: "Google rating" },
-  { icon: CalendarDays, value: "7 days", label: "Open every week" },
+  { icon: CalendarDays, value: `${OPEN_DAYS} days`, label: "Open every week" },
 ];
 
 const FEATURES = [
@@ -71,9 +71,9 @@ const FEATURES = [
   {
     icon: Wrench,
     title: "Modern equipment",
-    image: "/images/services/workshop/car-ac-services-machine.webp",
-    alt: "AC service machine next to a car in the workshop",
-    focus: "25% 60%",
+    image: "/images/services/home/ac-service-dato-range-rover.webp",
+    alt: "DaTo AC service machine in front of a red Range Rover in the workshop",
+    focus: "35% 55%",
     text: "State-of-the-art tools that make every repair faster, cleaner and more reliable.",
   },
   {

@@ -24,6 +24,7 @@ import CountUp from "@/components/motion/CountUp";
 import { useDesktop } from "@/components/motion/useDesktop";
 import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
+import { OPEN_DAYS } from "@/config/site";
 import { REVIEW_SUMMARY, type Testimonial } from "@/data/testimonials";
 import { useReviewSummary, useTestimonials } from "@/lib/useGoogleReviews";
 
@@ -36,7 +37,7 @@ const statsFor = (rating: number, count: number) => [
   { value: rating.toFixed(1), suffix: "★", label: "Google rating" },
   { value: String(count), suffix: "", label: "Google reviews" },
   { value: "20+", suffix: "", label: "Expert mechanics" },
-  { value: "7", suffix: " days", label: "Open every week" },
+  { value: String(OPEN_DAYS), suffix: " days", label: "Open every week" },
 ];
 
 function Stars({ value, size = 15 }: { value: number; size?: number }) {

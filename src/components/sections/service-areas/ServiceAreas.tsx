@@ -22,7 +22,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { CONTACT } from "@/config/site";
+import { CONTACT, OPEN_DAYS } from "@/config/site";
 import { POPULAR_AREAS, REGIONS, SERVICE_AREAS } from "@/data/service-areas";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import AreaDirectory from "./AreaDirectory";
@@ -177,7 +177,7 @@ export default function ServiceAreas({ onBook }: ServiceAreasProps) {
       label: "Areas covered",
     },
     { icon: BadgeCheck, value: "Free", label: "Vehicle inspection" },
-    { icon: CalendarDays, value: "7 days", label: "Open every week" },
+    { icon: CalendarDays, value: `${OPEN_DAYS} days`, label: "Open every week" },
   ];
 
   return (

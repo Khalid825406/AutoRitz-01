@@ -5,11 +5,12 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { BadgeCheck, CalendarDays, MapPin, Phone, SprayCan, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
+import { MapPin, Phone, SprayCan, Truck, Wrench, type LucideIcon, Star } from "lucide-react";
 
-import { CONTACT } from "@/config/site";
+import { CONTACT, SITE_CONTACT } from "@/config/site";
 import { useReviewSummary } from "@/lib/useGoogleReviews";
 import HeroVideo from "./HeroVideo";
+import HeroTrustStrip from "./HeroTrustStrip";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,13 +42,6 @@ const FEATURES: { icon: LucideIcon; title: string; text: string }[] = [
 const FEATURE_MS = 5000;
 /** The list opens on "Detailing & Body" — that's what the hero footage shows. */
 const DETAILING = FEATURES.findIndex((f) => f.title === "Detailing & Body");
-
-/** Phones/tablets: quick trust points under the buttons. */
-const TRUST: { icon: LucideIcon; label: string }[] = [
-  { icon: BadgeCheck, label: "Free inspection" },
-  { icon: Truck, label: "Free pick-up & drop" },
-  { icon: CalendarDays, label: "Open 7 days" },
-];
 
 /**
  * Homepage hero, built around the detailing clip (a technician machine-polishing a black car, looping):
@@ -119,14 +113,26 @@ export default function Hero({ onBook }: HeroProps) {
             className="relative z-20 flex flex-1 flex-col sm:block sm:flex-none sm:max-w-[560px] lg:w-[38vw] lg:max-w-[620px]"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-[11px]">
+              <a
+                href={SITE_CONTACT.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open our workshop location on Google Maps"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B9DE0] sm:text-[11px]"
+              >
                 <MapPin size={12} className="text-[#4B9DE0]" />
                 Car Service · Dubai
-              </p>
-              <p className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/90 sm:text-[12px]">
+              </a>
+              <a
+                href={reviews.reviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Rated ${reviews.rating.toFixed(1)} from ${reviews.count} Google reviews — read them on Google`}
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B9DE0] sm:text-[12px]"
+              >
                 <Star size={12} className="fill-[#FBBC04] text-[#FBBC04]" />
                 {reviews.rating.toFixed(1)} · {reviews.count} Google reviews
-              </p>
+              </a>
             </div>
             <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.08] tracking-tight text-white min-[400px]:text-[36px] sm:mt-5 sm:text-[48px] lg:text-[clamp(44px,3.6vw,68px)]">
               Elevate Your Drive to <span className="text-[#4B9DE0]">Extraordinary Care</span>
@@ -153,15 +159,8 @@ export default function Hero({ onBook }: HeroProps) {
               </a>
             </div>
 
-            {/* phones/tablets: three quick trust points in one slim line instead of the desktop card + list */}
-            <ul className="mt-4 flex items-center justify-between gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2.5 sm:mt-6 sm:justify-start sm:gap-6 lg:hidden">
-              {TRUST.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-1.5 text-[11px] font-semibold leading-none text-white/90 sm:text-[12px]">
-                  <Icon size={14} className="shrink-0 text-[#4B9DE0]" />
-                  {label}
-                </li>
-              ))}
-            </ul>
+            {/* phones/tablets: three quick trust points (links + opening hours) instead of the desktop card + list */}
+            <HeroTrustStrip />
           </motion.div>
 
           {/* ---------- RIGHT (desktop only): info card + service list ---------- */}

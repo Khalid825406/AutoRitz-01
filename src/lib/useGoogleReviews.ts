@@ -48,6 +48,7 @@ export function useReviewSummary() {
     rating: d?.rating ?? REVIEW_SUMMARY.rating,
     count: d?.count ?? REVIEW_SUMMARY.count,
     url: d?.url ?? REVIEW_SUMMARY.url,
+    reviewsUrl: d?.reviewsUrl ?? REVIEW_SUMMARY.reviewsUrl,
   };
 }
 

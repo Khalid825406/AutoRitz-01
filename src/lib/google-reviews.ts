@@ -22,6 +22,8 @@ export interface LiveReviews {
   count: number;
   /** The workshop's Google Maps page. */
   url?: string;
+  /** Google's page with all of the workshop's reviews. */
+  reviewsUrl: string;
   reviews: LiveReview[];
 }
 
@@ -78,7 +80,8 @@ export async function getGoogleReviews(): Promise<LiveReviews | null> {
       }))
       .filter((r) => r.text.length > 0);
 
-    return { live: true, rating: data.rating, count: data.userRatingCount, url: data.googleMapsUri, reviews };
+    const reviewsUrl = `https://search.google.com/local/reviews?placeid=${encodeURIComponent(placeId)}`;
+    return { live: true, rating: data.rating, count: data.userRatingCount, url: data.googleMapsUri, reviewsUrl, reviews };
   } catch (err) {
     console.error("Google reviews request failed:", err);
     return null;

@@ -3,15 +3,15 @@
 import BackgroundVideo, { type VideoClips } from "@/components/ui/BackgroundVideo";
 
 /**
- * Hero background: a technician machine-polishing a black car, looping (8 s). Web encodes, no audio, made from
- * public/videos/Detailer_polishing_luxury_car.mp4 (letterbox bars cut off, clip starts 2 s in so the polisher is
- * in frame from the first frame):
- * - tablets + desktop (≥ 640 px): hero-detailing-desktop.mp4 — 1920×904, ~1.3 MB
- * - phones (< 640 px): hero-detailing-mobile.mp4 — 540×960 portrait crop around the polisher, ~0.5 MB
+ * Hero background: real footage from the Ritz Auto Care workshop (lifts, brakes, diagnostics, AC, battery,
+ * polishing), looping (47 s). Web encodes, no audio, made from public/videos/hero.mp4 (1920×1080, 68 MB):
+ * - tablets + desktop (≥ 640 px): hero-workshop-desktop.mp4 — 1600×900, ~6.7 MB
+ * - phones (< 640 px): hero-workshop-mobile.mp4 — 540×960 portrait crop from the centre, ~2.3 MB
+ * Posters are the first frame of each, so the hero never shows an empty box while the video loads.
  */
 const CLIPS: VideoClips = {
-  wide: { src: "/videos/hero-detailing-desktop.mp4", poster: "/images/home/hero-detailing-desktop.webp" },
-  phone: { src: "/videos/hero-detailing-mobile.mp4", poster: "/images/home/hero-detailing-mobile.webp" },
+  wide: { src: "/videos/hero-workshop-desktop.mp4", poster: "/images/home/hero-workshop-desktop.webp" },
+  phone: { src: "/videos/hero-workshop-mobile.mp4", poster: "/images/home/hero-workshop-mobile.webp" },
 };
 
 export default function HeroVideo({ className = "" }: { className?: string }) {

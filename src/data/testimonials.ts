@@ -10,6 +10,11 @@ export const REVIEW_SUMMARY = {
    * (its Reviews tab). Swap in the direct "Read reviews" link from Google Business Profile if you have it.
    */
   url: SITE_CONTACT.mapUrl,
+  /**
+   * Opens the workshop's Google reviews. Replaced by the direct reviews page once GOOGLE_PLACE_ID is set (see
+   * lib/google-reviews.ts); paste the "Read reviews" link from Google Business Profile here to use that instead.
+   */
+  reviewsUrl: `https://www.google.com/search?q=${encodeURIComponent("Ritz Auto Care LLC Dubai reviews")}`,
 } as const;
 
 export interface Testimonial {

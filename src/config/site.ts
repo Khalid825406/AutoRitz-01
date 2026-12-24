@@ -1,5 +1,19 @@
 export const SERVICE_TYPES = ["Car Service", "Roadside Support", "Battery Replacement", "Tire Replacement", "Service Contract", "Free Inspection", "Other"] as const;
 export const TIME_SLOTS = ["08:00 - 10:00", "10:00 - 12:00", "12:00 - 14:00", "14:00 - 16:00", "16:00 - 18:00"] as const;
+
+/** Workshop opening hours (shown under "Open 6 days" in the hero): Monday–Saturday 9 AM – 7 PM, Sunday closed. */
+export const OPENING_HOURS: { day: string; hours: string | null }[] = [
+  { day: "Monday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Tuesday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Wednesday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Thursday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Friday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Saturday", hours: "9:00 AM – 7:00 PM" },
+  { day: "Sunday", hours: null }, // closed
+];
+
+/** Days the workshop opens, for "Open 6 days" labels. */
+export const OPEN_DAYS = OPENING_HOURS.filter((d) => d.hours).length;
 export interface NavLink {
   label: string;
   /** Arabic label (Arabic site). */
