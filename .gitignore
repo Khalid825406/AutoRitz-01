@@ -15,3 +15,6 @@
 next-env.d.ts
 .DS_Store
 npm-debug.log*
+
+# Original / master videos (too big for GitHub; the site uses the small web encodes)
+public/videos/*_4K.mp4

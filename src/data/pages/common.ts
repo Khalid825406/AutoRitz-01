@@ -22,7 +22,7 @@ export const WHY_US = [
 
 /** "Quality Services" photos (technician + workshop). */
 export const QUALITY_IMAGES: [string, string] = [
-  "/images/pages/roadside-support/quality-1.webp",
+  "/images/pages/roadside-support/quality-diagnostics.webp", // real frame from the workshop video (replaced an AI photo)
   "/images/pages/roadside-support/quality-2.webp",
 ];
 

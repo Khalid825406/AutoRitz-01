@@ -157,7 +157,13 @@ const ALTS = [
   "Technician vacuuming the boot of a white SUV"
 ];
 
+/** Photos kept on disk but left out of the gallery (file numbers stay the same). 107: Range Rover in the wash bay. */
+const HIDDEN = new Set([107]);
+
 export const GALLERY = ALTS.map((alt, i) => ({
+  n: i + 1,
   src: `${IMG}/work-${String(i + 1).padStart(2, "0")}.webp`,
   alt,
-}));
+}))
+  .filter((g) => !HIDDEN.has(g.n))
+  .map(({ src, alt }) => ({ src, alt }));
