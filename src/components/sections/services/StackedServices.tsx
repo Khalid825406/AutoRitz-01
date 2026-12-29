@@ -20,10 +20,8 @@ const HEIGHT = 424;
 const GAP = 16;
 const TOP = 86;
 const DECK = 9;
-/** Space between the glass box and the card's edge. */
-const INSET = 12;
-/** Small, already blurred copy of a photo: looks like frosted glass, but costs nothing while scrolling. */
-const blurred = (src: string) => src.replace(/\/([^/]+)$/, "/blur/$1");
+/** Photo height inside the card: a 4:3 photo on a normal phone (~340 px wide), leaving room for the text below. */
+const PHOTO = 256;
 
 /**
  * Services on phones: full-photo cards that stack while the page scrolls normally. Each card stops under the
@@ -68,39 +66,29 @@ export default function StackedServices({ onBook }: { onBook: (service?: string)
           const Icon = s.icon;
           return (
             <li key={s.id} className="sticky" style={{ top: TOP + i * DECK, height: HEIGHT }}>
-              <article data-card className="relative h-full origin-top overflow-hidden rounded-[28px] bg-[#0E1116] ring-1 ring-white will-change-transform [backface-visibility:hidden]">
-                <Image src={s.image} alt={s.title} fill sizes="90vw" className="object-cover" />
+              <article data-card className="relative flex h-full origin-top flex-col overflow-hidden rounded-[28px] bg-[#0E1116] ring-1 ring-white will-change-transform [backface-visibility:hidden]">
+                {/* the whole photo, uncovered (service photos are 4:3) */}
+                <div className="relative w-full shrink-0 bg-[#151A22]" style={{ height: PHOTO }}>
+                  <Image src={s.image} alt={s.title} fill sizes="90vw" className="object-cover" />
+                </div>
 
-                <div
-                  style={{ left: INSET, right: INSET, bottom: INSET }}
-                  className="absolute isolate overflow-hidden rounded-[20px] p-4 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]"
-                >
-                  {/* frosted glass: the blurred photo lies exactly over the sharp one */}
-                  {/* eslint-disable-next-line @next/next/no-img-element -- about 2 KB, already the right size */}
-                  <img
-                    src={blurred(s.image)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    style={{ height: HEIGHT, width: `calc(100% + ${INSET * 2}px)`, left: -INSET, bottom: -INSET }}
-                    className="absolute -z-10 max-w-none object-cover"
-                  />
-                  <span aria-hidden className="absolute inset-0 -z-10 rounded-[20px] border border-white/30 bg-[#0E1116]/40" />
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white">
-                      <Icon size={19} strokeWidth={1.9} />
+                {/* text + button under the photo */}
+                <div className="flex min-h-0 flex-1 flex-col justify-center px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0066B1] text-white">
+                      <Icon size={16} strokeWidth={1.9} />
                     </span>
-                    <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-white">{s.title}</h3>
+                    <h3 className="font-display text-[17px] font-bold leading-tight tracking-tight text-white">{s.title}</h3>
                   </div>
-                  <p className="mt-2.5 text-[13.5px] leading-[1.4] font-medium text-white/95">{s.description}</p>
+                  <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.4] font-medium text-white/80">{s.description}</p>
                   <button
                     type="button"
                     onClick={() => onBook(s.title)}
                     aria-label={`Book this service: ${s.title}`}
-                    className="mt-3.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0066B1] text-[14px] font-semibold text-white [text-shadow:none] transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
+                    className="mt-2.5 inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0066B1] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#004C85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B1]"
                   >
                     Book this service
-                    <ArrowRight size={16} className="rtl:rotate-180" />
+                    <ArrowRight size={15} className="rtl:rotate-180" />
                   </button>
                 </div>
 

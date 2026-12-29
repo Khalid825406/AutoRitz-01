@@ -40,14 +40,14 @@ export const BRAND_PAGES: BrandPageItem[] = [
   { slug: "kia", name: "Kia", logo: logo("kia") },
   { slug: "toyota", name: "Toyota", logo: logo("toyota") },
   { slug: "jeep", name: "Jeep", logo: logo("jeep") },
-  { slug: "suzuki", name: "Suzuki", logo: logo("suzuki") },
+  { slug: "suzuki", name: "Suzuki", logo: logo("suzuki-v2") },
   { slug: "mazda", name: "Mazda", logo: logo("mazda") },
   { slug: "lexus", name: "Lexus", logo: logo("lexus") },
   { slug: "volkswagen", name: "Volkswagen", logo: logo("volkswagen") },
   {
     slug: "porsche",
     name: "Porsche",
-    logo: logo("porsche"),
+    logo: logo("porsche-v3"),
     detail: {
       fullName: "Porsche",
       heading: "Expert Porsche Service & Repair in Dubai",
@@ -92,7 +92,7 @@ export const BRAND_PAGES: BrandPageItem[] = [
         "Expert Porsche service and repair in Dubai — maintenance, diagnostics, PDK, brakes, suspension, AC and detailing for 911, 718 Boxster, Panamera, Cayenne, Macan and more.",
     },
   },
-  { slug: "mg", name: "MG", logo: logo("mg") },
+  { slug: "mg", name: "MG", logo: logo("mg-v2") },
   {
     slug: "audi",
     name: "Audi",
