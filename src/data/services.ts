@@ -71,7 +71,7 @@ export const services: Service[] = [
     title: "Car AC Repair & Service",
     description: "Cold air again for the Dubai heat: leak checks, repairs and gas refilling.",
     features: ["Leak detection", "Gas refilling", "Compressor repair"],
-    image: "/images/services/home/ac-service-dato-camaro.webp",
+    image: "/images/services/home/ac-service-range-rover-tech.webp",
     href: "/service/#service-car-ac-repair-service",
     icon: Snowflake,
   },
