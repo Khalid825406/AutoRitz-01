@@ -6,7 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, type Variants } from "motion/react";
 import {
+  CarFront,
   Check,
+  Clock,
   Droplets,
   ShieldCheck,
   Gift,
@@ -27,18 +29,32 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-/** Inspection and wash photos are Ritz Auto Care's own (number plates blurred); the pick-up image was supplied by the client. */
+/**
+ * Inspection and wash photos are Ritz Auto Care's own (number plates blurred); the recovery and pick-up images were supplied by the client.
+ * `badge` is the pill on the photo: "Free" for the complimentary extras, "24/7" for recovery (not advertised as free).
+ */
 const BENEFITS = [
   {
     icon: Truck,
-    title: "Free Pick-up & Drop-off",
-    text: "Convenient vehicle collection and delivery from your home or office.",
+    badge: "24/7",
+    title: "Car Recovery & Towing",
+    text: "Breakdown or accident? We recover your car from anywhere in Dubai.",
     image: "/images/roadside/pickup-flatbed-dubai.webp",
     alt: "Car secured on a flatbed truck with the Dubai skyline at sunset",
     focus: "50% 55%",
   },
   {
+    icon: CarFront,
+    badge: "Free",
+    title: "Get it done without leaving work",
+    text: "Service your car with free pick-up & drop-off from your home or office.",
+    image: "/images/roadside/pickup-key-handover.webp",
+    alt: "Customer at her office handing her car key to a technician",
+    focus: "50% 40%",
+  },
+  {
     icon: ShieldCheck,
+    badge: "Free",
     title: "Free General Inspection",
     text: "A detailed multi-point check to help identify potential vehicle issues.",
     image: "/images/services/workshop/vehicle-inspection.webp",
@@ -47,6 +63,7 @@ const BENEFITS = [
   },
   {
     icon: Droplets,
+    badge: "Free",
     title: "Free Exterior Car Wash",
     text: "A fresh, clean finish with every service booking.",
     image: "/images/services/workshop/car-detailing.webp",
@@ -64,7 +81,7 @@ function openCard(tl: gsap.core.Timeline, card: Element, at: number) {
 }
 
 /**
- * Three free extras, each with a real photo from the workshop. Tied to the scroll with GSAP (scrolling back plays it backwards): the cards
+ * Recovery plus three free extras, each with a photo from the workshop. Tied to the scroll with GSAP (scrolling back plays it backwards): the cards
  * start as a fanned pile in the middle and deal out to their places, side by side or, on phones, up and down.
  */
 export default function BenefitsSection() {
@@ -118,9 +135,9 @@ export default function BenefitsSection() {
           {/* ============ BENEFIT CARDS ============ */}
           <ul
             ref={list}
-            className="relative mt-8 grid grid-cols-1 gap-3 sm:mt-14 sm:gap-6 md:grid-cols-3"
+            className="relative mt-8 grid grid-cols-1 gap-3 sm:mt-14 sm:gap-6 md:grid-cols-2 xl:grid-cols-4"
           >
-            {BENEFITS.map(({ icon: Icon, title, text, image, alt, focus }, i) => (
+            {BENEFITS.map(({ icon: Icon, badge, title, text, image, alt, focus }, i) => (
               <li key={title}>
                 <div data-move className="h-full">
                   {/* real photo filling the card; the text sits on it in a dark glass panel */}
@@ -129,20 +146,20 @@ export default function BenefitsSection() {
                       src={image}
                       alt={alt}
                       fill
-                      sizes="(min-width: 768px) 32vw, 92vw"
+                      sizes="(min-width: 1280px) 24vw, (min-width: 768px) 48vw, 92vw"
                       style={{ objectPosition: focus }}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-x-3 top-3 flex items-center justify-between">
                       <span data-stamp className="inline-flex items-center gap-1 rounded-full bg-[#0066B1] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
-                        <Check size={11} strokeWidth={3} />
-                        Free
+                        {badge === "Free" ? <Check size={11} strokeWidth={3} /> : <Clock size={11} strokeWidth={3} />}
+                        {badge}
                       </span>
                       <span className="rounded-full bg-[#0E1116]/70 px-2.5 py-1 text-[11px] font-bold tabular-nums text-white">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <div className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0E1116]/70 p-3 lg:bg-[#0E1116]/55 lg:backdrop-blur-md sm:p-3.5">
+                    <div className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0E1116]/50 p-3 backdrop-blur-[2px] sm:p-3.5">
                       <span data-icon className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0066B1] text-white">
                         <Icon size={18} strokeWidth={1.8} />
                       </span>
