@@ -41,7 +41,7 @@ export const services: Service[] = [
     title: "Car Service & Maintenance",
     description: "Scheduled servicing that keeps your car reliable and its warranty intact.",
     features: ["Manufacturer schedule", "Multi-point check", "Genuine parts"],
-    image: "/images/services/home/service-maintenance-work.webp",
+    image: "/images/services/home/service-maintenance-golf-lift.webp",
     href: "/service/",
     icon: Wrench,
   },

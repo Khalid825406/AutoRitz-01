@@ -27,15 +27,15 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-/** Photos are Ritz Auto Care's own (number plates already blurred). */
+/** Inspection and wash photos are Ritz Auto Care's own (number plates blurred); the pick-up image was supplied by the client. */
 const BENEFITS = [
   {
     icon: Truck,
     title: "Free Pick-up & Drop-off",
     text: "Convenient vehicle collection and delivery from your home or office.",
-    image: "/images/roadside/hero.webp",
-    alt: "Customer's Audi on a Ritz Auto Care flatbed truck",
-    focus: "50% 70%",
+    image: "/images/roadside/pickup-flatbed-dubai.webp",
+    alt: "Car secured on a flatbed truck with the Dubai skyline at sunset",
+    focus: "50% 55%",
   },
   {
     icon: ShieldCheck,
