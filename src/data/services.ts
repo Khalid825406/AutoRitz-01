@@ -151,7 +151,7 @@ export const services: Service[] = [
     title: "Car Denting & Painting",
     description: "Dents and scratches removed, paint colour-matched in our paint booth.",
     features: ["Dent removal", "Colour matching", "Paint booth finish"],
-    image: "/images/services/home/denting-painting-booth-masked.webp",
+    image: "/images/services/home/denting-painting-spray-booth.webp",
     href: "/service/#service-car-denting-painting",
     icon: PaintBucket,
   },
