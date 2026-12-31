@@ -1,9 +1,12 @@
 /**
  * Brands from https://ritzautocare.ae/brands/ (all 45, same order and slugs as the original).
- * A brand gets its own page only once it has a `detail`; the others are listed but not linked yet.
+ * Porsche, Audi, BMW and Mercedes have hand-written details here; every other brand takes its detail from
+ * brand-details.ts (content of the original /brands/<slug>/ pages).
  * Long passages from the original were summarised where the full text was not readable.
  */
 import type { Faq } from "@/components/page/FaqSection";
+
+import { BRAND_DETAILS } from "./brand-details";
 
 export interface BrandDetail {
   /** Full brand name used in copy, e.g. "Mercedes-Benz" */
@@ -28,7 +31,7 @@ export interface BrandPageItem {
 const logo = (file: string) => `/images/brands/${file}.png`;
 const IMG = "/images/pages/brands";
 
-export const BRAND_PAGES: BrandPageItem[] = [
+const LIST: BrandPageItem[] = [
   { slug: "mclaren", name: "McLaren", logo: logo("mclaren") },
   { slug: "aston-martin", name: "Aston Martin", logo: logo("aston-martin") },
   { slug: "cadillac", name: "Cadillac", logo: logo("cadillac") },
@@ -266,5 +269,7 @@ export const BRAND_PAGES: BrandPageItem[] = [
   { slug: "subaru", name: "Subaru", logo: logo("subaru") },
   { slug: "volvo", name: "Volvo", logo: logo("volvo") },
 ];
+
+export const BRAND_PAGES: BrandPageItem[] = LIST.map((b) => (b.detail || !BRAND_DETAILS[b.slug] ? b : { ...b, detail: BRAND_DETAILS[b.slug] }));
 
 export const getBrandPage = (slug: string) => BRAND_PAGES.find((b) => b.slug === slug);

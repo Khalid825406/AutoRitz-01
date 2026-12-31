@@ -1,9 +1,12 @@
 /**
  * Services from https://ritzautocare.ae/service/ (all 22, same order and slugs as the original).
- * A service gets its own page only once it has a `detail` — the others are listed but not linked yet.
+ * Battery replacement has its hand-written detail here; every other service takes its detail from
+ * service-details.ts (content of the original /service/<slug>/ pages).
  * Long passages from the original were summarised where the full text was not readable.
  */
 import type { Faq } from "@/components/page/FaqSection";
+
+import { SERVICE_DETAILS } from "./service-details";
 
 export interface ServiceDetail {
   /** "Professional … Process" section */
@@ -34,7 +37,7 @@ export interface ServiceItem {
 
 const IMG = "/images/pages/services";
 
-export const SERVICES: ServiceItem[] = [
+const LIST: ServiceItem[] = [
   {
     slug: "car-battery-replacement",
     title: "Car Battery Change",
@@ -121,5 +124,7 @@ export const SERVICES: ServiceItem[] = [
   { slug: "car-upholstery", title: "Car Upholstery" },
   { slug: "auto-glass", title: "Auto Glass" },
 ];
+
+export const SERVICES: ServiceItem[] = LIST.map((s) => (s.detail || !SERVICE_DETAILS[s.slug] ? s : { ...s, detail: SERVICE_DETAILS[s.slug] }));
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);

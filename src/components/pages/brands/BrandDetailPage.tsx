@@ -142,6 +142,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
             })}
           </motion.ul>
 
+          {detail.gallery.length > 0 && (
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {detail.gallery.map((src, i) => (
               <motion.div
@@ -162,6 +163,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
               </motion.div>
             ))}
           </div>
+          )}
         </div>
       </section>
 
@@ -226,7 +228,7 @@ export default function BrandDetailPage({ name, logo, detail }: BrandDetailPageP
       <HowItWorksSection />
       <WhyChooseSection items={WHY_US} images={QUALITY_IMAGES} />
       <TrustedBrandsSection />
-      <FaqSection items={detail.faqs} />
+      {detail.faqs.length > 0 && <FaqSection items={detail.faqs} />}
       <AppointmentSection defaultBrand={name} />
       <ServiceAreasList />
     </PageShell>
