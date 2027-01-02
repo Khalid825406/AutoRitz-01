@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion, type Variants } from "motion/react";
-import { ArrowUpRight, Camera, Check, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Camera, Check, ChevronRight, Home, MessageCircle, Phone } from "lucide-react";
 
 import PageShell from "@/components/layout/PageShell";
 import AppointmentSection from "@/components/page/AppointmentSection";
@@ -25,6 +27,8 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
 };
 
+const heroStagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
+
 interface ServiceDetailPageProps {
   slug: string;
   title: string;
@@ -38,7 +42,71 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
 
   return (
     <PageShell>
-      {/* ================= HERO ================= */}
+      {/* ================= HERO =================
+          With detail.heroImage: full-width photo hero like Roadside Support (photo behind one solid dark layer, no
+          gradient, text on top on every screen size). Without it: the plain dark PageHero. */}
+      {detail.heroImage ? (
+        <section className="relative isolate flex min-h-[480px] w-full items-start overflow-hidden bg-[#0E1116] sm:min-h-[500px] lg:aspect-[5/2] lg:max-h-[640px] lg:min-h-0 lg:items-center">
+          <div className="absolute inset-0 -z-20">
+            <Image
+              src={detail.heroImage.src}
+              alt={detail.heroImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              style={
+                {
+                  "--focus-m": detail.heroImage.mobileFocus ?? "center",
+                  "--focus-d": detail.heroImage.desktopFocus ?? "center",
+                } as React.CSSProperties
+              }
+              className="object-cover object-[var(--focus-m)] lg:object-[var(--focus-d)]"
+            />
+          </div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[#0E1116]/50 lg:bg-[#0E1116]/55" />
+          <div className="site-container pt-8 sm:pt-12 lg:py-0">
+            <motion.div variants={heroStagger} initial="hidden" animate="show" className="flex max-w-2xl flex-col items-start text-left lg:mx-auto lg:max-w-3xl lg:items-center lg:text-center">
+              <motion.nav variants={fadeUp} aria-label="Breadcrumb">
+                <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-white/70 lg:justify-center">
+                  <li>
+                    <Link href="/" className="inline-flex items-center gap-1 py-1.5 transition-colors hover:text-white">
+                      <Home size={13} />
+                      Home
+                    </Link>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <ChevronRight size={13} className="text-white/35 rtl:-scale-x-100" />
+                    <Link href="/service/" className="py-1.5 transition-colors hover:text-white">
+                      Services
+                    </Link>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <ChevronRight size={13} className="text-white/35 rtl:-scale-x-100" />
+                    <span aria-current="page" className="font-medium text-white">
+                      {title}
+                    </span>
+                  </li>
+                </ol>
+              </motion.nav>
+
+              <motion.span
+                variants={fadeUp}
+                className="mt-3 hidden w-fit items-center gap-2 rounded-full border border-[#4B9DE0]/40 bg-[#4B9DE0]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7cc0f5] sm:mt-5 sm:inline-flex"
+              >
+                <Icon size={13} />
+                Our services
+              </motion.span>
+
+              <motion.h1 variants={fadeUp} className="mt-3 text-[30px] font-bold leading-[1.1] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[56px]">
+                {title}
+              </motion.h1>
+              <motion.p variants={fadeUp} className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:mt-4 sm:text-lg">
+                Get a Free Pick up &amp; Drop off, Car Wash &amp; 360 Degree Inspection
+              </motion.p>
+            </motion.div>
+          </div>
+        </section>
+      ) : (
       <PageHero
         breadcrumbs={[{ label: "Services", href: "/service/" }, { label: title }]}
         eyebrow="Our services"
@@ -64,6 +132,7 @@ export default function ServiceDetailPage({ slug, title, detail }: ServiceDetail
           </a>
         </div>
       </PageHero>
+      )}
 
       {/* ================= PROCESS ================= */}
       <section className="w-full bg-white section-y">

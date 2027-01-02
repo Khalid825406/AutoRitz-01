@@ -9,6 +9,11 @@ import type { Faq } from "@/components/page/FaqSection";
 import { SERVICE_DETAILS } from "./service-details";
 
 export interface ServiceDetail {
+  /**
+   * Optional full-width photo hero (same layout as the Roadside Support hero). Without it the page uses the plain
+   * dark PageHero. `mobileFocus` / `desktopFocus` are CSS object-position values for the photo.
+   */
+  heroImage?: { src: string; alt: string; mobileFocus?: string; desktopFocus?: string };
   /** "Professional … Process" section */
   process: {
     title: string;
@@ -42,6 +47,12 @@ const LIST: ServiceItem[] = [
     slug: "car-battery-replacement",
     title: "Car Battery Change",
     detail: {
+      heroImage: {
+        src: `${IMG}/car-battery-replacement/hero-bg.webp`,
+        alt: "Technician fitting a new car battery with the Dubai skyline behind",
+        mobileFocus: "68% center",
+        desktopFocus: "50% 50%",
+      },
       metaDescription:
         "Fast, professional car battery replacement in Dubai — battery health diagnosis, premium battery installation and full charging-system check. Done in 20–30 minutes.",
       process: {
@@ -53,7 +64,7 @@ const LIST: ServiceItem[] = [
           {
             title: "Battery Health Diagnosis",
             text: "We inspect the battery, charging system and alternator to find the real cause before replacing anything.",
-            image: `${IMG}/car-battery-replacement/diagnosis.webp`,
+            image: `${IMG}/car-battery-replacement/diagnosis-battery-closeup.webp`,
           },
           {
             title: "Premium Battery Installation",
@@ -63,13 +74,14 @@ const LIST: ServiceItem[] = [
           {
             title: "Final Performance Check",
             text: "A full charging-system test and engine start check before your car is handed back.",
+            image: `${IMG}/car-battery-replacement/final-check-start-booster.webp`,
           },
         ],
       },
       features: {
         title: "Premium Batteries We Use",
         intro: "We use batteries from trusted international brands, built for durability and reliability.",
-        image: `${IMG}/car-battery-replacement/premium-batteries.webp`,
+        image: `${IMG}/car-battery-replacement/premium-batteries-bmw-booster.webp`,
         items: [
           { title: "Battery Testing", text: "Advanced battery health and charging-performance testing." },
           { title: "Battery Replacement", text: "High-quality batteries from trusted brands." },

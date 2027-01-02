@@ -29,11 +29,11 @@ export const QUALITY_IMAGES: [string, string] = [
 /** "HOW IT WORKS — Easy Steps to Make Your Car Shine" (service pages). */
 export const HOW_IT_WORKS = [
   { title: "Book a Service", text: "Call us for booking and free inspection." },
-  { title: "Free Pick Up", text: "We pick up your car from home, office or shopping mall." },
-  { title: "Free Inspection", text: "We inspect your concerns plus a general health check." },
-  { title: "Job Approval", text: "You get a fair estimate and approve the work." },
-  { title: "Repair & Fix", text: "We repair, road test and run quality control." },
-  { title: "Deliver Back", text: "Your car is washed, cleaned inside and delivered back." },
+  { title: "Free Pick Up", text: "We pick up your car from your home, office or shopping mall." },
+  { title: "Free Inspection", text: "We inspect your car according to your concerns & general health check." },
+  { title: "Job Approval", text: "We present a fair estimation, you approve the work needed to be done." },
+  { title: "Repair & Fix", text: "We repair your car, road test & quality control." },
+  { title: "Deliver Back", text: "We wash the car, clean it from inside & deliver it back to you!" },
 ];
 
 /** Feature cards on the original brand pages. */

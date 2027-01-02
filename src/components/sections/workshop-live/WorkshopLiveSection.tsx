@@ -13,6 +13,9 @@ import { useScrollRefresh } from "@/components/motion/useScrollRefresh";
 import { REVEAL_VIEWPORT } from "@/components/motion/viewport";
 import { SOCIAL_LINKS, WORKSHOP_CAMERAS } from "@/config/site";
 
+import MyCarForm from "./MyCarForm";
+import { useMyCarLive } from "./useMyCarLive";
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface WorkshopLiveSectionProps {
@@ -128,13 +131,21 @@ function PhotoFeed({ cam, big, reduce, dim }: { cam: Camera; big?: boolean; redu
  * Opens in LIVE when at least one camera streams, otherwise in PREVIEW. Prev / next / fullscreen controls and a
  * monitor wall of all cameras. Tied to the scroll (GSAP): the monitor switches on from a bright line and the
  * small screens follow one by one. Solid colours only; buttons logo blue without shadows.
+ * "See your own car live": the visitor enters plate + mobile; when both match a car in the workshop, the big
+ * screen shows the camera that sees that car now (its private stream from /api/live/my-car) and follows it.
  */
 export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps) {
   const reduce = useReducedMotion();
   const [mode, setMode] = useState<Mode>(LIVE_COUNT ? "live" : "preview");
   const [index, setIndex] = useState(() => Math.max(0, WORKSHOP_CAMERAS.findIndex(hasStream)));
-  const cam = WORKSHOP_CAMERAS[index];
-  const streaming = mode === "live" && hasStream(cam);
+  const { state: myCar, start: findMyCar, stop: stopMyCar } = useMyCarLive();
+  const tracking = myCar.status === "tracking";
+  const carCam = tracking ? myCar.camera : null;
+  // while following the visitor's car, the big screen shows the camera that sees it
+  const view = carCam ? carCam.index : index;
+  const cam = WORKSHOP_CAMERAS[view];
+  const carStream = carCam?.streamUrl ?? null;
+  const streaming = tracking ? Boolean(carStream) : mode === "live" && hasStream(cam);
   const clock = useDubaiClock();
   const screen = useRef<HTMLDivElement>(null);
   const monitors = useRef<HTMLDivElement>(null);
@@ -217,7 +228,10 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                   type="button"
                   role="tab"
                   aria-selected={on}
-                  onClick={() => setMode(m)}
+                  onClick={() => {
+                    if (tracking) stopMyCar();
+                    setMode(m);
+                  }}
                   className={`relative inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:px-5 ${
                     on ? "text-white" : "text-white/65 hover:text-white"
                   }`}
@@ -262,14 +276,40 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
             <div ref={screen} className="skeleton-dark relative aspect-video overflow-hidden bg-black">
               <AnimatePresence initial={false}>
                 <motion.div
-                  key={`${mode}-${cam.id}`}
+                  key={tracking ? `car-${cam.id}-${carStream ?? "none"}` : `${mode}-${cam.id}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35 }}
                   className="absolute inset-0"
                 >
-                  {mode === "preview" ? (
+                  {tracking ? (
+                    carStream ? (
+                      <iframe
+                        src={carStream}
+                        title={`Your car — ${camNo(view)} ${cam.area} (live)`}
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    ) : (
+                      // the car is in the workshop, but no camera sees it now (or that camera's stream is not set up)
+                      <>
+                        <PhotoFeed cam={cam} big reduce={reduce} dim />
+                        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                          <Loader2 size={30} className="animate-spin text-white/80" />
+                          <p className="mt-3 font-mono text-[12px] font-semibold tracking-[0.18em] text-white sm:text-[14px]">
+                            {carCam ? `CONNECTING TO ${camNo(view)}…` : "WAITING FOR A CAMERA…"}
+                          </p>
+                          <p className="mt-1.5 max-w-xs text-[11px] leading-relaxed text-white/60 sm:text-[13px]">
+                            {carCam
+                              ? `Your car is at our ${cam.area.toLowerCase()}. Its live feed appears here once that camera is online.`
+                              : "Your car is in our workshop but not in front of a camera right now. This screen switches on by itself when a camera sees it."}
+                          </p>
+                        </div>
+                      </>
+                    )
+                  ) : mode === "preview" ? (
                     <PhotoFeed cam={cam} big reduce={reduce} />
                   ) : streaming ? (
                     <iframe
@@ -309,9 +349,14 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               {/* on-screen display (OSD) */}
               <div className="pointer-events-none absolute inset-0 font-mono text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
                 <div className="absolute left-3 top-3 flex items-center gap-2 sm:left-4 sm:top-4">
-                  {mode === "live" ? <LiveBadge /> : <PreviewBadge />}
+                  {tracking ? carStream && <LiveBadge /> : mode === "live" ? <LiveBadge /> : <PreviewBadge />}
+                  {tracking && (
+                    <span className="rounded bg-[#0066B1] px-2 py-0.5 text-[10px] font-bold tracking-wider sm:text-[12px]">
+                      YOUR CAR · {myCar.plate}
+                    </span>
+                  )}
                   <span className="text-[11px] font-semibold tracking-wider sm:text-[13px]">
-                    {camNo(index)}
+                    {camNo(view)}
                     <span className="hidden sm:inline"> · {cam.area.toUpperCase()}</span>
                   </span>
                 </div>
@@ -320,7 +365,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                     {clock}
                   </span>
                 )}
-                {mode === "preview" && (
+                {mode === "preview" && !tracking && (
                   <span aria-hidden className="absolute left-1/2 top-1/2 h-10 w-16 -translate-x-1/2 -translate-y-1/2 sm:h-20 sm:w-28">
                     <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-white/70" />
                     <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-white/70" />
@@ -336,7 +381,7 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                       <span className="hidden sm:inline">RITZ AUTO CARE · DIP DUBAI</span>
                     </span>
                     <span className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] tracking-wider sm:bottom-4 sm:right-4 sm:text-[12px]">
-                      {mode === "live" ? (
+                      {mode === "live" || tracking ? (
                         <>
                           <span className="live-blink h-2 w-2 rounded-full bg-[#E53935]" />
                           REC
@@ -356,28 +401,32 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
                 <button
                   type="button"
                   onClick={() => go(-1)}
+                  disabled={Boolean(carCam)}
                   aria-label="Previous camera"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
                 >
                   <ChevronLeft size={18} />
                 </button>
                 <button
                   type="button"
                   onClick={() => go(1)}
+                  disabled={Boolean(carCam)}
                   aria-label="Next camera"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
                 >
                   <ChevronRight size={18} />
                 </button>
                 <span className="ms-1 truncate text-[12px] font-semibold text-white sm:text-[13px]">
-                  {camNo(index)}{" "}
+                  {camNo(view)}{" "}
                   <span className="font-normal text-white/55">/ {String(WORKSHOP_CAMERAS.length).padStart(2, "0")}</span>
                   <span className="ms-2 hidden font-normal text-white/55 sm:inline">{cam.area}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="hidden items-center gap-1.5 text-[12px] font-semibold sm:inline-flex">
-                  {mode === "live" ? (
+                  {tracking ? (
+                    <span className="text-[#7cc0f5]">{carStream ? "Watching your car" : "Waiting for your car"}</span>
+                  ) : mode === "live" ? (
                     streaming ? (
                       <span className="inline-flex items-center gap-1.5 text-[#FF6B66]">
                         <span className="live-blink h-1.5 w-1.5 rounded-full bg-[#E53935]" />
@@ -406,13 +455,16 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
           <div className="flex min-w-0 flex-col gap-3">
             <ul data-wall className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-2" aria-label="Workshop cameras">
               {WORKSHOP_CAMERAS.map((c, i) => {
-                const on = i === index;
+                const on = i === view;
                 const cStreams = hasStream(c);
                 return (
                   <li key={c.id}>
                     <button
                       type="button"
-                      onClick={() => setIndex(i)}
+                      onClick={() => {
+                        if (tracking) stopMyCar();
+                        setIndex(i);
+                      }}
                       aria-pressed={on}
                       aria-label={`${camNo(i)} — ${c.area}`}
                       className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-black ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:aspect-video sm:rounded-xl ${
@@ -449,13 +501,8 @@ export default function WorkshopLiveSection({ onBook }: WorkshopLiveSectionProps
               })}
             </ul>
 
-            <p className="hidden rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[12px] leading-relaxed text-white/65 sm:block sm:text-[13px]">
-              {mode === "live"
-                ? LIVE_COUNT
-                  ? "Tap a camera to watch it full size. Want to see your own car? Ask our team which bay it's in."
-                  : "Our live cameras are being connected. Switch to Preview to see what each camera shows."
-                : "Preview shows a photo of what each camera sees. Switch to Live to watch the stream."}
-            </p>
+            {/* visitor's own car: plate + mobile → the camera that sees it */}
+            <MyCarForm state={myCar} onStart={findMyCar} onStop={stopMyCar} />
 
             <div className="grid grid-cols-3 gap-2 sm:hidden">
               {WATCH.map((s) => (
